@@ -62,6 +62,76 @@ function createRepresentative(idSuffix: string): RepresentativeEntry {
   };
 }
 
+function isEmailValid(email: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}
+
+function formatPhoneRu(value: string) {
+  const digits = value.replace(/\D/g, "");
+  let normalized = digits;
+
+  if (normalized.startsWith("8")) {
+    normalized = `7${normalized.slice(1)}`;
+  }
+  if (!normalized.startsWith("7")) {
+    normalized = `7${normalized}`;
+  }
+
+  const limited = normalized.slice(0, 11);
+  const country = limited.slice(0, 1);
+  const part1 = limited.slice(1, 4);
+  const part2 = limited.slice(4, 7);
+  const part3 = limited.slice(7, 9);
+  const part4 = limited.slice(9, 11);
+
+  let formatted = `+${country}`;
+  if (part1) {
+    formatted += ` (${part1}`;
+  }
+  if (part1.length === 3) {
+    formatted += ")";
+  }
+  if (part2) {
+    formatted += ` ${part2}`;
+  }
+  if (part3) {
+    formatted += `-${part3}`;
+  }
+  if (part4) {
+    formatted += `-${part4}`;
+  }
+
+  return formatted;
+}
+
+function isPhoneValid(phone: string) {
+  const digitsOnly = phone.replace(/\D/g, "");
+  return digitsOnly.length === 11 && digitsOnly.startsWith("7");
+}
+
+function isRepresentativeComplete(representative: RepresentativeEntry) {
+  return Boolean(
+    representative.fullName.trim() &&
+      representative.email.trim() &&
+      isEmailValid(representative.email) &&
+      representative.phone.trim() &&
+      isPhoneValid(representative.phone) &&
+      representative.school.trim(),
+  );
+}
+
+function isStudentComplete(student: StudentEntry) {
+  const profileValid =
+    student.fullName.trim() && student.birthDate.trim() && student.rank.trim();
+  const distancesValid =
+    student.distances.length > 0 &&
+    student.distances.every(
+      (distance) => distance.distance.trim() && distance.entryTime.trim(),
+    );
+
+  return Boolean(profileValid && distancesValid);
+}
+
 export default function RegistrationPage() {
   const [representatives, setRepresentatives] = useState<RepresentativeEntry[]>([
     createRepresentative("1"),
@@ -140,6 +210,42 @@ export default function RegistrationPage() {
     });
   };
 
+  const removeRepresentative = (representativeId: string) => {
+    setRepresentatives((prev) => {
+      const next = prev.filter((representative) => representative.id !== representativeId);
+
+      if (next.length === 0) {
+        const fallback = createRepresentative("1");
+        setActiveTab(`representative:${fallback.id}`);
+        return [fallback];
+      }
+
+      if (activeTab === `representative:${representativeId}`) {
+        setActiveTab(`representative:${next[0].id}`);
+      }
+
+      return next;
+    });
+  };
+
+  const removeStudent = (studentId: string) => {
+    setStudents((prev) => {
+      const next = prev.filter((student) => student.id !== studentId);
+
+      if (next.length === 0) {
+        const fallback = createStudent("1");
+        setActiveTab(`student:${fallback.id}`);
+        return [fallback];
+      }
+
+      if (activeTab === `student:${studentId}`) {
+        setActiveTab(`student:${next[0].id}`);
+      }
+
+      return next;
+    });
+  };
+
   const updateRepresentative = (
     representativeId: string,
     field: "fullName" | "email" | "phone" | "school",
@@ -162,6 +268,12 @@ export default function RegistrationPage() {
     ? representatives.find((representative) => representative.id === activeRepresentativeId) ??
       representatives[0]
     : null;
+  const activeRepresentativeEmailInvalid = Boolean(
+    activeRepresentative?.email.trim() && !isEmailValid(activeRepresentative.email),
+  );
+  const activeRepresentativePhoneInvalid = Boolean(
+    activeRepresentative?.phone.trim() && !isPhoneValid(activeRepresentative.phone),
+  );
 
   const activeStudentId = activeTab.startsWith("student:")
     ? activeTab.replace("student:", "")
@@ -176,26 +288,9 @@ export default function RegistrationPage() {
   const isFormValid = useMemo(() => {
     const representativeValid =
       representatives.length > 0 &&
-      representatives.every(
-        (representative) =>
-          representative.fullName.trim() &&
-          representative.email.trim() &&
-          representative.phone.trim() &&
-          representative.school.trim(),
-      );
+      representatives.every((representative) => isRepresentativeComplete(representative));
 
-    const studentsValid = students.every((student) => {
-      const profileValid =
-        student.fullName.trim() && student.birthDate.trim() && student.rank.trim();
-
-      const distancesValid =
-        student.distances.length > 0 &&
-        student.distances.every(
-          (distance) => distance.distance.trim() && distance.entryTime.trim(),
-        );
-
-      return profileValid && distancesValid;
-    });
+    const studentsValid = students.every((student) => isStudentComplete(student));
 
     const consentsValid =
       consents.regulation && consents.policy && consents.personalData;
@@ -221,35 +316,67 @@ export default function RegistrationPage() {
 
         <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           {representatives.map((representative, index) => (
-            <button
-              key={representative.id}
-              type="button"
-              onClick={() => setActiveTab(`representative:${representative.id}`)}
-              className={[
-                "rounded-full border px-4 py-2 text-sm font-medium transition",
-                activeTab === `representative:${representative.id}`
-                  ? "border-sky-500 bg-sky-500 text-white"
-                  : "border-sky-300 bg-white text-sky-800 hover:bg-sky-100",
-              ].join(" ")}
-            >
-              Представитель {index + 1}
-            </button>
+            <div key={representative.id} className="relative">
+              <button
+                type="button"
+                onClick={() => setActiveTab(`representative:${representative.id}`)}
+                className={[
+                  "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition",
+                  activeTab === `representative:${representative.id}`
+                    ? "border-sky-500 bg-sky-500 text-white"
+                    : "border-sky-300 bg-white text-sky-800 hover:bg-sky-100",
+                ].join(" ")}
+              >
+                <span
+                  className={[
+                    "h-2.5 w-2.5 rounded-full",
+                    isRepresentativeComplete(representative)
+                      ? "bg-emerald-500"
+                      : "bg-red-500",
+                  ].join(" ")}
+                />
+                <span>Представитель {index + 1}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => removeRepresentative(representative.id)}
+                className="absolute -right-1 -top-2.5 z-10 h-5 w-5 rounded-full border border-sky-300 bg-white text-xs font-semibold leading-none text-sky-800 hover:bg-sky-100"
+                aria-label={`Удалить представителя ${index + 1}`}
+              >
+                ×
+              </button>
+            </div>
           ))}
 
           {students.map((student, index) => (
-            <button
-              key={student.id}
-              type="button"
-              onClick={() => setActiveTab(`student:${student.id}`)}
-              className={[
-                "rounded-full border px-4 py-2 text-sm font-medium transition",
-                activeTab === `student:${student.id}`
-                  ? "border-sky-500 bg-sky-500 text-white"
-                  : "border-sky-300 bg-white text-sky-800 hover:bg-sky-100",
-              ].join(" ")}
-            >
-              Ребенок {index + 1}
-            </button>
+            <div key={student.id} className="relative">
+              <button
+                type="button"
+                onClick={() => setActiveTab(`student:${student.id}`)}
+                className={[
+                  "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition",
+                  activeTab === `student:${student.id}`
+                    ? "border-sky-500 bg-sky-500 text-white"
+                    : "border-sky-300 bg-white text-sky-800 hover:bg-sky-100",
+                ].join(" ")}
+              >
+                <span
+                  className={[
+                    "h-2.5 w-2.5 rounded-full",
+                    isStudentComplete(student) ? "bg-emerald-500" : "bg-red-500",
+                  ].join(" ")}
+                />
+                <span>Пловец {index + 1}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => removeStudent(student.id)}
+                className="absolute -right-1 -top-2.5 z-10 h-5 w-5 rounded-full border border-sky-300 bg-white text-xs font-semibold leading-none text-sky-800 hover:bg-sky-100"
+                aria-label={`Удалить пловца ${index + 1}`}
+              >
+                ×
+              </button>
+            </div>
           ))}
 
           <button
@@ -257,14 +384,14 @@ export default function RegistrationPage() {
             onClick={addStudent}
             className="rounded-full border border-sky-300 bg-white px-4 py-2 text-sm font-medium text-sky-800 transition hover:bg-sky-100"
           >
-            Добавить еще ребенка
+            + Пловца
           </button>
           <button
             type="button"
             onClick={addRepresentative}
             className="rounded-full border border-sky-300 bg-white px-4 py-2 text-sm font-medium text-sky-800 transition hover:bg-sky-100"
           >
-            Добавить еще представителя
+            + Представителя
           </button>
         </div>
 
@@ -298,9 +425,19 @@ export default function RegistrationPage() {
                     onChange={(e) =>
                       updateRepresentative(activeRepresentative.id, "email", e.target.value)
                     }
-                    className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
+                    className={[
+                      "rounded-lg bg-white px-3 py-2 outline-none transition focus:ring-2",
+                      activeRepresentativeEmailInvalid
+                        ? "border border-red-400 ring-red-200 focus:ring-red-300"
+                        : "border border-sky-200 ring-sky-300",
+                    ].join(" ")}
                     placeholder="name@email.com"
                   />
+                  {activeRepresentativeEmailInvalid && (
+                    <span className="text-xs text-red-600">
+                      Введите корректный email (например, name@email.com)
+                    </span>
+                  )}
                 </label>
 
                 <label className="flex flex-col gap-1">
@@ -309,11 +446,25 @@ export default function RegistrationPage() {
                     type="tel"
                     value={activeRepresentative.phone}
                     onChange={(e) =>
-                      updateRepresentative(activeRepresentative.id, "phone", e.target.value)
+                      updateRepresentative(
+                        activeRepresentative.id,
+                        "phone",
+                        formatPhoneRu(e.target.value),
+                      )
                     }
-                    className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
+                    className={[
+                      "rounded-lg bg-white px-3 py-2 outline-none transition focus:ring-2",
+                      activeRepresentativePhoneInvalid
+                        ? "border border-red-400 ring-red-200 focus:ring-red-300"
+                        : "border border-sky-200 ring-sky-300",
+                    ].join(" ")}
                     placeholder="+7 (900) 000-00-00"
                   />
+                  {activeRepresentativePhoneInvalid && (
+                    <span className="text-xs text-red-600">
+                      Введите корректный номер телефона в формате +7 (900) 000-00-00
+                    </span>
+                  )}
                 </label>
 
                 <label className="flex flex-col gap-1 sm:col-span-2">
@@ -324,9 +475,13 @@ export default function RegistrationPage() {
                     onChange={(e) =>
                       updateRepresentative(activeRepresentative.id, "school", e.target.value)
                     }
+                    list="school-options"
                     className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
                     placeholder="Название школы"
                   />
+                  <datalist id="school-options">
+                    <option value="spn" />
+                  </datalist>
                 </label>
               </div>
             </fieldset>
@@ -335,7 +490,7 @@ export default function RegistrationPage() {
           {activeTab.startsWith("student:") && activeStudent && (
             <fieldset className="space-y-5">
               <legend className="text-base font-medium sm:text-lg">
-                Ребенок / Ученик
+                Пловец
               </legend>
 
               <div className="space-y-4 py-3 sm:py-4">
@@ -386,7 +541,7 @@ export default function RegistrationPage() {
                   </label>
                 </div>
 
-                <div className="space-y-3">
+                <div className="mt-12 mb-6 space-y-3">
                   {activeStudent.distances.map((distance, distanceIndex) => (
                     <div key={distance.id} className="grid gap-4 sm:grid-cols-2">
                       <label className="flex flex-col gap-1">
@@ -507,7 +662,7 @@ export default function RegistrationPage() {
             </label>
           </fieldset>
 
-          <div className="space-y-3 border-t border-sky-200 pt-6 text-center">
+          <div className="space-y-3 pt-6 text-center">
             <button
               type="button"
               disabled={!isFormValid}
