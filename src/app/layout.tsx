@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "canswim2",
   description: "Next.js App Router + TS + Tailwind + React Query + Zustand",
 };
-
+// bg-zinc-950
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body className="min-h-screen bg-zinc-950 text-zinc-50">
+      <body className="min-h-screen text-zinc-50 bg-gradient-to-b from-sky-600 via-sky-200 to-cyan-100">
         <Providers>{children}</Providers>
       </body>
     </html>
