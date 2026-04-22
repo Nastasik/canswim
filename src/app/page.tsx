@@ -82,7 +82,6 @@ export default function HomePage() {
   ];
 
   return (
-    <>
     <header className="p-20 flex justify-center flex-col space-y-2 bg-[url('../../public/assets/pool_header.png')] bg-cover h-1/2 ">
         <h1 className="text-5xl font-semibold tracking-tight w-1/2">
           Соревнования по плаванию для детей

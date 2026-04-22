@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "canswim2",
   description: "Next.js App Router + TS + Tailwind + React Query + Zustand",
 };
-
+// bg-zinc-950 bg-gradient-to-b from-sky-600 via-sky-200 to-cyan-100
 export default function RootLayout({
   children,
 }: Readonly<{
