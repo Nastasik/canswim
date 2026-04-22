@@ -14,7 +14,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body className="min-h-screen bg-zinc-950 text-zinc-50">
+      <body className="min-h-screen bg-sky-200 text-zinc-900">
         <Providers>{children}</Providers>
       </body>
     </html>

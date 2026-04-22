@@ -43,17 +43,17 @@ export function DataTable<T>({
   const handleNext = () => pagination?.onPageChange(Math.min(pageCount, page + 1));
 
   return (
-    <div className="overflow-hidden rounded-xl border border-zinc-800">
+    <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
       <div className="overflow-x-auto">
         <table className="w-full border-separate border-spacing-0 text-sm">
-          <thead className="bg-zinc-900/60 text-zinc-200">
+          <thead className="bg-zinc-50 text-zinc-700">
             <tr>
               {columns.map((c) => (
                 <th
                   key={c.key}
                   scope="col"
                   className={[
-                    "whitespace-nowrap border-b border-zinc-800 px-4 py-3 text-left font-medium",
+                    "whitespace-nowrap border-b border-zinc-200 px-4 py-3 text-left font-medium",
                     c.className ?? "",
                   ].join(" ")}
                 >
@@ -62,12 +62,12 @@ export function DataTable<T>({
               ))}
             </tr>
           </thead>
-          <tbody className="bg-zinc-950">
+          <tbody className="bg-white">
             {visibleRows.length === 0 ? (
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="px-4 py-10 text-center text-zinc-400"
+                  className="px-4 py-10 text-center text-zinc-500"
                 >
                   {emptyState}
                 </td>
@@ -82,7 +82,7 @@ export function DataTable<T>({
                     ) ?? String(pagination ? startIndex + idx : idx)
                   }
                   className={[
-                    "text-zinc-100 hover:bg-zinc-900/40",
+                    "text-zinc-800 hover:bg-zinc-50",
                     onRowClick ? "cursor-pointer" : "",
                   ].join(" ")}
                   onClick={onRowClick ? () => onRowClick(row) : undefined}
@@ -91,7 +91,7 @@ export function DataTable<T>({
                     <td
                       key={c.key}
                       className={[
-                        "border-b border-zinc-900 px-4 py-3 align-middle",
+                        "border-b border-zinc-100 px-4 py-3 align-middle",
                         c.className ?? "",
                       ].join(" ")}
                     >
@@ -106,30 +106,30 @@ export function DataTable<T>({
       </div>
 
       {pagination && (
-        <div className="flex flex-col gap-2 border-t border-zinc-800 bg-zinc-950 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-zinc-400">
+        <div className="flex flex-col gap-2 border-t border-zinc-200 bg-zinc-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs text-zinc-500">
             Показано{" "}
-            <span className="text-zinc-200">
+            <span className="text-zinc-800">
               {totalRows === 0 ? 0 : startIndex + 1}–{Math.min(endIndexExclusive, totalRows)}
             </span>{" "}
-            из <span className="text-zinc-200">{totalRows}</span>
+            из <span className="text-zinc-800">{totalRows}</span>
           </p>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="rounded-lg border border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-100 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50"
               onClick={handlePrev}
               disabled={page <= 1}
             >
               Prev
             </button>
-            <span className="text-xs text-zinc-300">
+            <span className="text-xs text-zinc-600">
               {page} / {pageCount}
             </span>
             <button
               type="button"
-              className="rounded-lg border border-zinc-800 px-3 py-2 text-xs font-medium text-zinc-100 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50"
               onClick={handleNext}
               disabled={page >= pageCount}
             >
