@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/Button";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
 import { useCounterStore } from "@/store/counter";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 async function fakeFetchGreeting() {
   await new Promise((r) => setTimeout(r, 350));
@@ -82,6 +82,7 @@ export default function HomePage() {
   ];
 
   return (
+    <Fragment>
     <header className="p-20 flex justify-center flex-col space-y-2 bg-[url('../../public/assets/pool_header.png')] bg-cover h-1/2 ">
         <h1 className="text-5xl font-semibold tracking-tight w-1/2">
           Соревнования по плаванию для детей
@@ -157,8 +158,8 @@ export default function HomePage() {
           {greeting.data && <p>{greeting.data.message}</p>}
         </div>
       </section>
-    </main>
-    </>
+    </main> 
+   </Fragment>
   );
 }
 
