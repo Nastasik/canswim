@@ -309,7 +309,7 @@ export default function RegistrationPage() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[42%]"
       />
 
-      <section className="w-full rounded-xl border border-sky-200 bg-white/85 p-4 text-slate-900 shadow-sm backdrop-blur-[1px] sm:rounded-2xl sm:p-6">
+      <section className="w-full rounded-xl border border-sky-200 bg-white p-4 text-slate-900 shadow-sm backdrop-blur-[1px] sm:rounded-2xl sm:p-6">
         <h1 className="text-center text-xl font-semibold text-sky-900 sm:text-2xl">
           Топ соревнования для самых быстрых плавцов
         </h1>
