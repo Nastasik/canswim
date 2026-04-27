@@ -28,7 +28,7 @@ export function InfoCard({
   }
 
   return (
-    <div className={`${className} flex items-baseline flex-col p-2`}>
+    <div className={`${className} flex flex-col p-2`}>
       {title ? <h2 className={`text-lg ${TITLE_POSITION[titlePosition]} ${PADDING[padding]} font-medium`}>{title}</h2> : null}
       <p className="text-xs text-zinc-500">{text}</p>
     </div>
