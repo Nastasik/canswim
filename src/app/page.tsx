@@ -5,6 +5,7 @@ import { Button } from "@/components/Button";
 import { DataTable, type DataTableColumn } from "@/components/DataTable";
 import { useCounterStore } from "@/store/counter";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 async function fakeFetchGreeting() {
   await new Promise((r) => setTimeout(r, 350));
@@ -21,6 +22,7 @@ type UserRow = {
 
 export default function HomePage() {
   const { count, inc, dec, reset } = useCounterStore();
+    const router = useRouter();
   const greeting = useQuery({
     queryKey: ["greeting"],
     queryFn: fakeFetchGreeting,
@@ -75,13 +77,14 @@ export default function HomePage() {
 
   const rows: UserRow[] = [
     { id: "u1", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
-    { id: "u1", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
-    { id: "u1", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
-    { id: "u1", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
-    { id: "u1", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
+    { id: "u2", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
+    { id: "u3", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
+    { id: "u4", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
+    { id: "u5", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
   ];
 
   return (
+    <>
     <header className="p-20 flex justify-center flex-col space-y-2 bg-[url('../../public/assets/pool_header.png')] bg-cover h-1/2 ">
         <h1 className="text-5xl font-semibold tracking-tight w-1/2">
           Соревнования по плаванию для детей
@@ -129,7 +132,8 @@ export default function HomePage() {
             pagination={{ page, pageSize: 3, onPageChange: setPage }}
             onRowClick={(row) => {
               // eslint-disable-next-line no-alert
-              alert(`Клик по строке: ${row.place} (${row.id})`);
+              //alert(`Клик по строке: ${row.place} (${row.id})`);
+              router.push(`/competition_page/${row.id}?date=${row.date}&age=${row.age}&place=${row.place}`)
             }}
           />
         </div>
