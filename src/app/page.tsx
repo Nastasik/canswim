@@ -1,8 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "@/components/Button";
-import { DataTable, type DataTableColumn } from "@/components/DataTable";
+import { Button } from "@/_components/Button";
+import { DataTable, type DataTableColumn } from "@/_components/DataTable";
 import { useCounterStore } from "@/store/counter";
 import { useState, Fragment } from "react";
 import { useRouter } from "next/navigation";
@@ -133,7 +133,7 @@ export default function HomePage() {
             onRowClick={(row) => {
               // eslint-disable-next-line no-alert
               //alert(`Клик по строке: ${row.place} (${row.id})`);
-              router.push(`/competition_page/${row.id}?date=${row.date}&age=${row.age}&place=${row.place}`)
+              router.push(`/competition/${row.id}?date=${row.date}&age=${row.age}&place=${row.place}`)
             }}
           />
         </div>

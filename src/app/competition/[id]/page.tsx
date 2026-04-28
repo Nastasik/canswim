@@ -1,16 +1,16 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Button } from "@/components/Button";
-import { DataTable, type DataTableColumn } from "@/components/DataTable";
+import { Button } from "@/_components/Button";
+import { DataTable, type DataTableColumn } from "@/_components/DataTable";
 import { useCounterStore } from "@/store/counter";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { DistanceCard } from "@/components/DistanceCard";
-import { InfoCard } from "@/components/InfoCard";
-import { CustomSection } from "@/layouts/CustomSection";
-import { SWIMS_INFO } from "./_constants";
-import { ParentsInfoCard } from "@/components/ParentsInfoCard";
+import { DistanceCard } from "@/_components/DistanceCard";
+import { InfoCard } from "@/_components/InfoCard";
+import { CustomSection } from "@/_layouts/CustomSection";
+import { CONTACTS_DATA, PRIZE_FUND_TEXT, SOCIAL_NETWORKS_TEXT, SWIMMING_SHEDULE_TEXT, SWIMS_INFO } from "./_constants";
+import { ParentsInfoCard } from "@/_components/ParentsInfoCard";
 
 
 async function fakeFetchGreeting() {
@@ -64,15 +64,15 @@ const {place, age, date} = searchParams;
   return (
     <>
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col gap-6 px-6 py-12">
-  
       <CustomSection direction = "row">
-        <div className="flex flex-col mr-2">
+        <div className="flex flex-col justify-between mr-2">
           <InfoCard title="Место проведения:" text={place} />
           <InfoCard title="Дата проведения:" text={date} />
           <InfoCard title="Возраст участников:" text={age} />
+          <InfoCard title="Стоимость участия:" text="3200руб" />
         </div>
         <div className="flex items-end justify-end flex-col">
-          <Button className="mr-6"  variant="primary" onClick={() => false}>
+          <Button className="mr-6" variant="primary"  onClick={() => false}>
             Регламент
           </Button>
           <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
@@ -86,17 +86,35 @@ const {place, age, date} = searchParams;
           </Button>
         </div>
       </CustomSection>
-
       <CustomSection title="Дистанции">
-        <div className="flex justify-center">
+        <div className="flex justify-between">
           {DISTANCES.map(({swimmingStyle, swimmingDistances}) => <DistanceCard swimmingStyle={swimmingStyle} swimmingDistances={swimmingDistances}/> )}
         </div>
       </CustomSection>
       <CustomSection title="Программа соревнований">
         {SWIMS_INFO.map(({title, infoForParents, infoForParticipant, part1Title, part2Title}) => <ParentsInfoCard title={title} part1Title={part1Title} part2Title={part2Title} infoForParents={infoForParents} infoForParticipant={infoForParticipant}/> )}
       </CustomSection>
-      <CustomSection title="Нагрождение">
+      <CustomSection>
+        {SOCIAL_NETWORKS_TEXT}
       </CustomSection>
+      <CustomSection title="Расписание заплывов">
+        <InfoCard text={SWIMMING_SHEDULE_TEXT} textPosition="center"/>
+      </CustomSection>
+      <CustomSection title="Призовой фонд" direction="row">
+        {PRIZE_FUND_TEXT.map(({ title, text }) => <InfoCard text={text} title={title} textPosition="center" /> )}
+      </CustomSection>
+      <CustomSection title="Контакты" direction="row">
+        <div className="flex flex-col justify-between mr-2">
+          {CONTACTS_DATA.map(({title, text}) => <InfoCard text={text} title={title} /> )}
+        </div>
+        <div>Карта</div>
+      </CustomSection>
+      <Button className="mr-6" onClick={() => false}>
+          Часто задаваемые вопросы
+      </Button>
+      <Button className="mr-6" onClick={() => false}>
+            Политика конфидициальности
+      </Button>
     </main>
     </>
   );

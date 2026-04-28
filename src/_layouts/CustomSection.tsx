@@ -20,9 +20,11 @@ export function CustomSection({
   };
 
   return (
-     <section className={`${DIRECTIONS[direction]} rounded-2xl border border-zinc-200 bg-white p-5`}>
+     <section className={`rounded-2xl border border-zinc-200 bg-white p-5`}>
         {title ? <h2 className="flex justify-center text-lg font-medium">{title}</h2> : null}
-        {children}
+        <div className={`${DIRECTIONS[direction]} items-center`}>
+          {children}
+        </div>
       </section>
   );
 }

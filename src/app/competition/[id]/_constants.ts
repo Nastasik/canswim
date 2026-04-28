@@ -99,3 +99,54 @@ export const SWIMS_INFO = [
     }
 
 ];
+
+export const SOCIAL_NETWORKS_TEXT = `Подпишись и следи за соревнованиями в соц сетях.
+Хештег соц сетей #canswim_kids_start_season_2026`;
+
+export const SWIMMING_SHEDULE_TITLE = 'Расписание заплывов';
+export const SWIMMING_SHEDULE_TEXT = `
+11:00 Разминка
+11:20 Конец разминки
+11:30 Батерфляй мальчик
+          50 м
+          100 м
+11:40 Батерфляй девочки
+          50 м
+          100 м
+
+15:00 Награждение`;
+
+export const PRIZE_FUND_TEXT = [{
+title: "1 место",
+text: `диплом
+медаль
+игрушка`
+}, {
+title: "2 место",
+text: `диплом
+медаль
+игрушка`
+}, {
+title: "3 место",
+text: `диплом
+медаль
+игрушка`
+}, {
+title: "Участник",
+text: `диплом
+игрушка`
+}, ];
+
+export const CONTACTS_DATA = [
+        {
+                title: "Место проведения",
+                text: ""
+        }, {
+                title: "Почта",
+                text: ""
+        }, {
+                title: "Телефон",
+                text: ""
+        },
+
+]
