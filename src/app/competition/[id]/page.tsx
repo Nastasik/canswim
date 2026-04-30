@@ -76,14 +76,15 @@ const {place, age, date} = searchParams;
             Регламент
           </Button>
           <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
-            Зарегистрировать ребенка
+            Зарегистрировать пловца
           </Button>
-          <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
+          {/* <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
             Рейтинг результатов участников
-          </Button>
-          <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
+          </Button> */}
+          <div>Результаты соревнований появятся здесь</div>
+          {/* <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
             Смотреть результаты
-          </Button>
+          </Button> */}
         </div>
       </CustomSection>
       <CustomSection title="Дистанции">
