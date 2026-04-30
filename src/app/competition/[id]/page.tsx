@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/_components/Button";
 import { DataTable, type DataTableColumn } from "@/_components/DataTable";
 import { useCounterStore } from "@/store/counter";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { DistanceCard } from "@/_components/DistanceCard";
 import { InfoCard } from "@/_components/InfoCard";
@@ -58,7 +58,20 @@ const {place, age, date} = searchParams;
   //   queryKey: ["greeting"],
   //   queryFn: fakeFetchGreeting,
   // });
-
+  const [isLoading, setIsLoading] = useState(true)
+useEffect(() => {
+fetch('http://localhost:5000/api/users', {
+  headers: {
+    "Content-Type": "application/json"
+  },
+  method: "POST",
+  body: JSON.stringify({
+name: 'fyfi', email: "hfhfhfj@mail.ru"
+  })
+})
+      .then(res => res.json())
+      .then(res => console.log(res, 'res'))
+}, [])
   // const [page, setPage] = useState(1);
 
   return (
