@@ -37,7 +37,7 @@ export function InfoCard({
   return (
     <div className={`${className} flex flex-col p-2`}>
       {title ? <h2 className={`text-lg ${TITLE_POSITION[titlePosition]} ${PADDING[padding]} font-medium`}>{title}</h2> : null}
-      <div className={`${TEXT_POSITION[textPosition]} inline-block whitespace-pre-wrap text-xs text-zinc-500`}>{text}</div>
+      <div  className={`${TEXT_POSITION[textPosition]} inline-block whitespace-pre-wrap text-base text-zinc-500`}>{text}</div>
     </div>
   );
 }
