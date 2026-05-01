@@ -19,10 +19,25 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
- * Model Post
+ * Model Competition
  * 
  */
-export type Post = $Result.DefaultSelection<Prisma.$PostPayload>
+export type Competition = $Result.DefaultSelection<Prisma.$CompetitionPayload>
+/**
+ * Model Role
+ * 
+ */
+export type Role = $Result.DefaultSelection<Prisma.$RolePayload>
+/**
+ * Model SwimmingPool
+ * 
+ */
+export type SwimmingPool = $Result.DefaultSelection<Prisma.$SwimmingPoolPayload>
+/**
+ * Model Swim
+ * 
+ */
+export type Swim = $Result.DefaultSelection<Prisma.$SwimPayload>
 
 /**
  * ##  Prisma Client ʲˢ
@@ -156,14 +171,44 @@ export class PrismaClient<
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
 
   /**
-   * `prisma.post`: Exposes CRUD operations for the **Post** model.
+   * `prisma.competition`: Exposes CRUD operations for the **Competition** model.
     * Example usage:
     * ```ts
-    * // Fetch zero or more Posts
-    * const posts = await prisma.post.findMany()
+    * // Fetch zero or more Competitions
+    * const competitions = await prisma.competition.findMany()
     * ```
     */
-  get post(): Prisma.PostDelegate<ExtArgs, ClientOptions>;
+  get competition(): Prisma.CompetitionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.role`: Exposes CRUD operations for the **Role** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Roles
+    * const roles = await prisma.role.findMany()
+    * ```
+    */
+  get role(): Prisma.RoleDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.swimmingPool`: Exposes CRUD operations for the **SwimmingPool** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SwimmingPools
+    * const swimmingPools = await prisma.swimmingPool.findMany()
+    * ```
+    */
+  get swimmingPool(): Prisma.SwimmingPoolDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.swim`: Exposes CRUD operations for the **Swim** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Swims
+    * const swims = await prisma.swim.findMany()
+    * ```
+    */
+  get swim(): Prisma.SwimDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -599,7 +644,10 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
-    Post: 'Post'
+    Competition: 'Competition',
+    Role: 'Role',
+    SwimmingPool: 'SwimmingPool',
+    Swim: 'Swim'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -615,7 +663,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "post"
+      modelProps: "user" | "competition" | "role" | "swimmingPool" | "swim"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -693,77 +741,299 @@ export namespace Prisma {
           }
         }
       }
-      Post: {
-        payload: Prisma.$PostPayload<ExtArgs>
-        fields: Prisma.PostFieldRefs
+      Competition: {
+        payload: Prisma.$CompetitionPayload<ExtArgs>
+        fields: Prisma.CompetitionFieldRefs
         operations: {
           findUnique: {
-            args: Prisma.PostFindUniqueArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload> | null
+            args: Prisma.CompetitionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload> | null
           }
           findUniqueOrThrow: {
-            args: Prisma.PostFindUniqueOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.CompetitionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>
           }
           findFirst: {
-            args: Prisma.PostFindFirstArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload> | null
+            args: Prisma.CompetitionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload> | null
           }
           findFirstOrThrow: {
-            args: Prisma.PostFindFirstOrThrowArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.CompetitionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>
           }
           findMany: {
-            args: Prisma.PostFindManyArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>[]
+            args: Prisma.CompetitionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>[]
           }
           create: {
-            args: Prisma.PostCreateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.CompetitionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>
           }
           createMany: {
-            args: Prisma.PostCreateManyArgs<ExtArgs>
+            args: Prisma.CompetitionCreateManyArgs<ExtArgs>
             result: BatchPayload
           }
           createManyAndReturn: {
-            args: Prisma.PostCreateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>[]
+            args: Prisma.CompetitionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>[]
           }
           delete: {
-            args: Prisma.PostDeleteArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.CompetitionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>
           }
           update: {
-            args: Prisma.PostUpdateArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.CompetitionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>
           }
           deleteMany: {
-            args: Prisma.PostDeleteManyArgs<ExtArgs>
+            args: Prisma.CompetitionDeleteManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateMany: {
-            args: Prisma.PostUpdateManyArgs<ExtArgs>
+            args: Prisma.CompetitionUpdateManyArgs<ExtArgs>
             result: BatchPayload
           }
           updateManyAndReturn: {
-            args: Prisma.PostUpdateManyAndReturnArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>[]
+            args: Prisma.CompetitionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>[]
           }
           upsert: {
-            args: Prisma.PostUpsertArgs<ExtArgs>
-            result: $Utils.PayloadToResult<Prisma.$PostPayload>
+            args: Prisma.CompetitionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompetitionPayload>
           }
           aggregate: {
-            args: Prisma.PostAggregateArgs<ExtArgs>
-            result: $Utils.Optional<AggregatePost>
+            args: Prisma.CompetitionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCompetition>
           }
           groupBy: {
-            args: Prisma.PostGroupByArgs<ExtArgs>
-            result: $Utils.Optional<PostGroupByOutputType>[]
+            args: Prisma.CompetitionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CompetitionGroupByOutputType>[]
           }
           count: {
-            args: Prisma.PostCountArgs<ExtArgs>
-            result: $Utils.Optional<PostCountAggregateOutputType> | number
+            args: Prisma.CompetitionCountArgs<ExtArgs>
+            result: $Utils.Optional<CompetitionCountAggregateOutputType> | number
+          }
+        }
+      }
+      Role: {
+        payload: Prisma.$RolePayload<ExtArgs>
+        fields: Prisma.RoleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RoleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RoleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          findFirst: {
+            args: Prisma.RoleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RoleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          findMany: {
+            args: Prisma.RoleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>[]
+          }
+          create: {
+            args: Prisma.RoleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          createMany: {
+            args: Prisma.RoleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RoleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>[]
+          }
+          delete: {
+            args: Prisma.RoleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          update: {
+            args: Prisma.RoleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          deleteMany: {
+            args: Prisma.RoleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RoleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.RoleUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>[]
+          }
+          upsert: {
+            args: Prisma.RoleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RolePayload>
+          }
+          aggregate: {
+            args: Prisma.RoleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRole>
+          }
+          groupBy: {
+            args: Prisma.RoleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RoleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RoleCountArgs<ExtArgs>
+            result: $Utils.Optional<RoleCountAggregateOutputType> | number
+          }
+        }
+      }
+      SwimmingPool: {
+        payload: Prisma.$SwimmingPoolPayload<ExtArgs>
+        fields: Prisma.SwimmingPoolFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SwimmingPoolFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SwimmingPoolFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>
+          }
+          findFirst: {
+            args: Prisma.SwimmingPoolFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SwimmingPoolFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>
+          }
+          findMany: {
+            args: Prisma.SwimmingPoolFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>[]
+          }
+          create: {
+            args: Prisma.SwimmingPoolCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>
+          }
+          createMany: {
+            args: Prisma.SwimmingPoolCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SwimmingPoolCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>[]
+          }
+          delete: {
+            args: Prisma.SwimmingPoolDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>
+          }
+          update: {
+            args: Prisma.SwimmingPoolUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>
+          }
+          deleteMany: {
+            args: Prisma.SwimmingPoolDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SwimmingPoolUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SwimmingPoolUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>[]
+          }
+          upsert: {
+            args: Prisma.SwimmingPoolUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimmingPoolPayload>
+          }
+          aggregate: {
+            args: Prisma.SwimmingPoolAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSwimmingPool>
+          }
+          groupBy: {
+            args: Prisma.SwimmingPoolGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SwimmingPoolGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SwimmingPoolCountArgs<ExtArgs>
+            result: $Utils.Optional<SwimmingPoolCountAggregateOutputType> | number
+          }
+        }
+      }
+      Swim: {
+        payload: Prisma.$SwimPayload<ExtArgs>
+        fields: Prisma.SwimFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SwimFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SwimFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>
+          }
+          findFirst: {
+            args: Prisma.SwimFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SwimFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>
+          }
+          findMany: {
+            args: Prisma.SwimFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>[]
+          }
+          create: {
+            args: Prisma.SwimCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>
+          }
+          createMany: {
+            args: Prisma.SwimCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SwimCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>[]
+          }
+          delete: {
+            args: Prisma.SwimDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>
+          }
+          update: {
+            args: Prisma.SwimUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>
+          }
+          deleteMany: {
+            args: Prisma.SwimDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SwimUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SwimUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>[]
+          }
+          upsert: {
+            args: Prisma.SwimUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SwimPayload>
+          }
+          aggregate: {
+            args: Prisma.SwimAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSwim>
+          }
+          groupBy: {
+            args: Prisma.SwimGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SwimGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SwimCountArgs<ExtArgs>
+            result: $Utils.Optional<SwimCountAggregateOutputType> | number
           }
         }
       }
@@ -876,7 +1146,10 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
-    post?: PostOmit
+    competition?: CompetitionOmit
+    role?: RoleOmit
+    swimmingPool?: SwimmingPoolOmit
+    swim?: SwimOmit
   }
 
   /* Types for Logging */
@@ -957,11 +1230,11 @@ export namespace Prisma {
    */
 
   export type UserCountOutputType = {
-    posts: number
+    competitions: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    posts?: boolean | UserCountOutputTypeCountPostsArgs
+    competitions?: boolean | UserCountOutputTypeCountCompetitionsArgs
   }
 
   // Custom InputTypes
@@ -978,8 +1251,101 @@ export namespace Prisma {
   /**
    * UserCountOutputType without action
    */
-  export type UserCountOutputTypeCountPostsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PostWhereInput
+  export type UserCountOutputTypeCountCompetitionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompetitionWhereInput
+  }
+
+
+  /**
+   * Count Type CompetitionCountOutputType
+   */
+
+  export type CompetitionCountOutputType = {
+    swims: number
+  }
+
+  export type CompetitionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    swims?: boolean | CompetitionCountOutputTypeCountSwimsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CompetitionCountOutputType without action
+   */
+  export type CompetitionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompetitionCountOutputType
+     */
+    select?: CompetitionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CompetitionCountOutputType without action
+   */
+  export type CompetitionCountOutputTypeCountSwimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SwimWhereInput
+  }
+
+
+  /**
+   * Count Type RoleCountOutputType
+   */
+
+  export type RoleCountOutputType = {
+    users: number
+  }
+
+  export type RoleCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | RoleCountOutputTypeCountUsersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * RoleCountOutputType without action
+   */
+  export type RoleCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RoleCountOutputType
+     */
+    select?: RoleCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * RoleCountOutputType without action
+   */
+  export type RoleCountOutputTypeCountUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: UserWhereInput
+  }
+
+
+  /**
+   * Count Type SwimmingPoolCountOutputType
+   */
+
+  export type SwimmingPoolCountOutputType = {
+    competitions: number
+  }
+
+  export type SwimmingPoolCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    competitions?: boolean | SwimmingPoolCountOutputTypeCountCompetitionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SwimmingPoolCountOutputType without action
+   */
+  export type SwimmingPoolCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPoolCountOutputType
+     */
+    select?: SwimmingPoolCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SwimmingPoolCountOutputType without action
+   */
+  export type SwimmingPoolCountOutputTypeCountCompetitionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompetitionWhereInput
   }
 
 
@@ -1001,56 +1367,72 @@ export namespace Prisma {
 
   export type UserAvgAggregateOutputType = {
     id: number | null
+    roleId: number | null
   }
 
   export type UserSumAggregateOutputType = {
     id: number | null
+    roleId: number | null
   }
 
   export type UserMinAggregateOutputType = {
     id: number | null
     email: string | null
     name: string | null
+    telephone: string | null
+    roleId: number | null
   }
 
   export type UserMaxAggregateOutputType = {
     id: number | null
     email: string | null
     name: string | null
+    telephone: string | null
+    roleId: number | null
   }
 
   export type UserCountAggregateOutputType = {
     id: number
     email: number
     name: number
+    telephone: number
+    roleId: number
     _all: number
   }
 
 
   export type UserAvgAggregateInputType = {
     id?: true
+    roleId?: true
   }
 
   export type UserSumAggregateInputType = {
     id?: true
+    roleId?: true
   }
 
   export type UserMinAggregateInputType = {
     id?: true
     email?: true
     name?: true
+    telephone?: true
+    roleId?: true
   }
 
   export type UserMaxAggregateInputType = {
     id?: true
     email?: true
     name?: true
+    telephone?: true
+    roleId?: true
   }
 
   export type UserCountAggregateInputType = {
     id?: true
     email?: true
     name?: true
+    telephone?: true
+    roleId?: true
     _all?: true
   }
 
@@ -1144,6 +1526,8 @@ export namespace Prisma {
     id: number
     email: string
     name: string
+    telephone: string
+    roleId: number
     _count: UserCountAggregateOutputType | null
     _avg: UserAvgAggregateOutputType | null
     _sum: UserSumAggregateOutputType | null
@@ -1169,7 +1553,10 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     name?: boolean
-    posts?: boolean | User$postsArgs<ExtArgs>
+    telephone?: boolean
+    roleId?: boolean
+    role?: boolean | RoleDefaultArgs<ExtArgs>
+    competitions?: boolean | User$competitionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -1177,37 +1564,53 @@ export namespace Prisma {
     id?: boolean
     email?: boolean
     name?: boolean
+    telephone?: boolean
+    roleId?: boolean
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
     email?: boolean
     name?: boolean
+    telephone?: boolean
+    roleId?: boolean
+    role?: boolean | RoleDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectScalar = {
     id?: boolean
     email?: boolean
     name?: boolean
+    telephone?: boolean
+    roleId?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "telephone" | "roleId", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    posts?: boolean | User$postsArgs<ExtArgs>
+    role?: boolean | RoleDefaultArgs<ExtArgs>
+    competitions?: boolean | User$competitionsArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
-  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
-  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    role?: boolean | RoleDefaultArgs<ExtArgs>
+  }
+  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    role?: boolean | RoleDefaultArgs<ExtArgs>
+  }
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
     objects: {
-      posts: Prisma.$PostPayload<ExtArgs>[]
+      role: Prisma.$RolePayload<ExtArgs>
+      competitions: Prisma.$CompetitionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       email: string
       name: string
+      telephone: string
+      roleId: number
     }, ExtArgs["result"]["user"]>
     composites: {}
   }
@@ -1602,7 +2005,8 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    posts<T extends User$postsArgs<ExtArgs> = {}>(args?: Subset<T, User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    role<T extends RoleDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RoleDefaultArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    competitions<T extends User$competitionsArgs<ExtArgs> = {}>(args?: Subset<T, User$competitionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1635,6 +2039,8 @@ export namespace Prisma {
     readonly id: FieldRef<"User", 'Int'>
     readonly email: FieldRef<"User", 'String'>
     readonly name: FieldRef<"User", 'String'>
+    readonly telephone: FieldRef<"User", 'String'>
+    readonly roleId: FieldRef<"User", 'Int'>
   }
     
 
@@ -1887,6 +2293,10 @@ export namespace Prisma {
      * The data used to create many Users.
      */
     data: UserCreateManyInput | UserCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -1957,6 +2367,10 @@ export namespace Prisma {
      * Limit how many Users to update.
      */
     limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
@@ -2026,27 +2440,27 @@ export namespace Prisma {
   }
 
   /**
-   * User.posts
+   * User.competitions
    */
-  export type User$postsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type User$competitionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
-    where?: PostWhereInput
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
-    cursor?: PostWhereUniqueInput
+    include?: CompetitionInclude<ExtArgs> | null
+    where?: CompetitionWhereInput
+    orderBy?: CompetitionOrderByWithRelationInput | CompetitionOrderByWithRelationInput[]
+    cursor?: CompetitionWhereUniqueInput
     take?: number
     skip?: number
-    distinct?: PostScalarFieldEnum | PostScalarFieldEnum[]
+    distinct?: CompetitionScalarFieldEnum | CompetitionScalarFieldEnum[]
   }
 
   /**
@@ -2069,376 +2483,412 @@ export namespace Prisma {
 
 
   /**
-   * Model Post
+   * Model Competition
    */
 
-  export type AggregatePost = {
-    _count: PostCountAggregateOutputType | null
-    _avg: PostAvgAggregateOutputType | null
-    _sum: PostSumAggregateOutputType | null
-    _min: PostMinAggregateOutputType | null
-    _max: PostMaxAggregateOutputType | null
+  export type AggregateCompetition = {
+    _count: CompetitionCountAggregateOutputType | null
+    _avg: CompetitionAvgAggregateOutputType | null
+    _sum: CompetitionSumAggregateOutputType | null
+    _min: CompetitionMinAggregateOutputType | null
+    _max: CompetitionMaxAggregateOutputType | null
   }
 
-  export type PostAvgAggregateOutputType = {
+  export type CompetitionAvgAggregateOutputType = {
     id: number | null
-    authorId: number | null
+    swimmingPoolId: number | null
   }
 
-  export type PostSumAggregateOutputType = {
+  export type CompetitionSumAggregateOutputType = {
     id: number | null
-    authorId: number | null
+    swimmingPoolId: number | null
   }
 
-  export type PostMinAggregateOutputType = {
+  export type CompetitionMinAggregateOutputType = {
     id: number | null
-    title: string | null
-    content: string | null
-    authorId: number | null
+    time: string | null
+    age: string | null
+    status: string | null
+    date: string | null
+    swimmingPoolId: number | null
   }
 
-  export type PostMaxAggregateOutputType = {
+  export type CompetitionMaxAggregateOutputType = {
     id: number | null
-    title: string | null
-    content: string | null
-    authorId: number | null
+    time: string | null
+    age: string | null
+    status: string | null
+    date: string | null
+    swimmingPoolId: number | null
   }
 
-  export type PostCountAggregateOutputType = {
+  export type CompetitionCountAggregateOutputType = {
     id: number
-    title: number
-    content: number
-    authorId: number
+    time: number
+    age: number
+    status: number
+    date: number
+    swimmingPoolId: number
     _all: number
   }
 
 
-  export type PostAvgAggregateInputType = {
+  export type CompetitionAvgAggregateInputType = {
     id?: true
-    authorId?: true
+    swimmingPoolId?: true
   }
 
-  export type PostSumAggregateInputType = {
+  export type CompetitionSumAggregateInputType = {
     id?: true
-    authorId?: true
+    swimmingPoolId?: true
   }
 
-  export type PostMinAggregateInputType = {
+  export type CompetitionMinAggregateInputType = {
     id?: true
-    title?: true
-    content?: true
-    authorId?: true
+    time?: true
+    age?: true
+    status?: true
+    date?: true
+    swimmingPoolId?: true
   }
 
-  export type PostMaxAggregateInputType = {
+  export type CompetitionMaxAggregateInputType = {
     id?: true
-    title?: true
-    content?: true
-    authorId?: true
+    time?: true
+    age?: true
+    status?: true
+    date?: true
+    swimmingPoolId?: true
   }
 
-  export type PostCountAggregateInputType = {
+  export type CompetitionCountAggregateInputType = {
     id?: true
-    title?: true
-    content?: true
-    authorId?: true
+    time?: true
+    age?: true
+    status?: true
+    date?: true
+    swimmingPoolId?: true
     _all?: true
   }
 
-  export type PostAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Post to aggregate.
+     * Filter which Competition to aggregate.
      */
-    where?: PostWhereInput
+    where?: CompetitionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Posts to fetch.
+     * Determine the order of Competitions to fetch.
      */
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    orderBy?: CompetitionOrderByWithRelationInput | CompetitionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
      * Sets the start position
      */
-    cursor?: PostWhereUniqueInput
+    cursor?: CompetitionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Posts from the position of the cursor.
+     * Take `±n` Competitions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Posts.
+     * Skip the first `n` Competitions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
-     * Count returned Posts
+     * Count returned Competitions
     **/
-    _count?: true | PostCountAggregateInputType
+    _count?: true | CompetitionCountAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to average
     **/
-    _avg?: PostAvgAggregateInputType
+    _avg?: CompetitionAvgAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to sum
     **/
-    _sum?: PostSumAggregateInputType
+    _sum?: CompetitionSumAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the minimum value
     **/
-    _min?: PostMinAggregateInputType
+    _min?: CompetitionMinAggregateInputType
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
      * 
      * Select which fields to find the maximum value
     **/
-    _max?: PostMaxAggregateInputType
+    _max?: CompetitionMaxAggregateInputType
   }
 
-  export type GetPostAggregateType<T extends PostAggregateArgs> = {
-        [P in keyof T & keyof AggregatePost]: P extends '_count' | 'count'
+  export type GetCompetitionAggregateType<T extends CompetitionAggregateArgs> = {
+        [P in keyof T & keyof AggregateCompetition]: P extends '_count' | 'count'
       ? T[P] extends true
         ? number
-        : GetScalarType<T[P], AggregatePost[P]>
-      : GetScalarType<T[P], AggregatePost[P]>
+        : GetScalarType<T[P], AggregateCompetition[P]>
+      : GetScalarType<T[P], AggregateCompetition[P]>
   }
 
 
 
 
-  export type PostGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    where?: PostWhereInput
-    orderBy?: PostOrderByWithAggregationInput | PostOrderByWithAggregationInput[]
-    by: PostScalarFieldEnum[] | PostScalarFieldEnum
-    having?: PostScalarWhereWithAggregatesInput
+  export type CompetitionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompetitionWhereInput
+    orderBy?: CompetitionOrderByWithAggregationInput | CompetitionOrderByWithAggregationInput[]
+    by: CompetitionScalarFieldEnum[] | CompetitionScalarFieldEnum
+    having?: CompetitionScalarWhereWithAggregatesInput
     take?: number
     skip?: number
-    _count?: PostCountAggregateInputType | true
-    _avg?: PostAvgAggregateInputType
-    _sum?: PostSumAggregateInputType
-    _min?: PostMinAggregateInputType
-    _max?: PostMaxAggregateInputType
+    _count?: CompetitionCountAggregateInputType | true
+    _avg?: CompetitionAvgAggregateInputType
+    _sum?: CompetitionSumAggregateInputType
+    _min?: CompetitionMinAggregateInputType
+    _max?: CompetitionMaxAggregateInputType
   }
 
-  export type PostGroupByOutputType = {
+  export type CompetitionGroupByOutputType = {
     id: number
-    title: string
-    content: string | null
-    authorId: number
-    _count: PostCountAggregateOutputType | null
-    _avg: PostAvgAggregateOutputType | null
-    _sum: PostSumAggregateOutputType | null
-    _min: PostMinAggregateOutputType | null
-    _max: PostMaxAggregateOutputType | null
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPoolId: number
+    _count: CompetitionCountAggregateOutputType | null
+    _avg: CompetitionAvgAggregateOutputType | null
+    _sum: CompetitionSumAggregateOutputType | null
+    _min: CompetitionMinAggregateOutputType | null
+    _max: CompetitionMaxAggregateOutputType | null
   }
 
-  type GetPostGroupByPayload<T extends PostGroupByArgs> = Prisma.PrismaPromise<
+  type GetCompetitionGroupByPayload<T extends CompetitionGroupByArgs> = Prisma.PrismaPromise<
     Array<
-      PickEnumerable<PostGroupByOutputType, T['by']> &
+      PickEnumerable<CompetitionGroupByOutputType, T['by']> &
         {
-          [P in ((keyof T) & (keyof PostGroupByOutputType))]: P extends '_count'
+          [P in ((keyof T) & (keyof CompetitionGroupByOutputType))]: P extends '_count'
             ? T[P] extends boolean
               ? number
-              : GetScalarType<T[P], PostGroupByOutputType[P]>
-            : GetScalarType<T[P], PostGroupByOutputType[P]>
+              : GetScalarType<T[P], CompetitionGroupByOutputType[P]>
+            : GetScalarType<T[P], CompetitionGroupByOutputType[P]>
         }
       >
     >
 
 
-  export type PostSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CompetitionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    title?: boolean
-    content?: boolean
-    authorId?: boolean
+    time?: boolean
+    age?: boolean
+    status?: boolean
+    date?: boolean
+    swimmingPoolId?: boolean
+    swimmingPool?: boolean | SwimmingPoolDefaultArgs<ExtArgs>
     author?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["post"]>
+    swims?: boolean | Competition$swimsArgs<ExtArgs>
+    _count?: boolean | CompetitionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["competition"]>
 
-  export type PostSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CompetitionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    title?: boolean
-    content?: boolean
-    authorId?: boolean
+    time?: boolean
+    age?: boolean
+    status?: boolean
+    date?: boolean
+    swimmingPoolId?: boolean
+    swimmingPool?: boolean | SwimmingPoolDefaultArgs<ExtArgs>
     author?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["post"]>
+  }, ExtArgs["result"]["competition"]>
 
-  export type PostSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+  export type CompetitionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
-    title?: boolean
-    content?: boolean
-    authorId?: boolean
+    time?: boolean
+    age?: boolean
+    status?: boolean
+    date?: boolean
+    swimmingPoolId?: boolean
+    swimmingPool?: boolean | SwimmingPoolDefaultArgs<ExtArgs>
     author?: boolean | UserDefaultArgs<ExtArgs>
-  }, ExtArgs["result"]["post"]>
+  }, ExtArgs["result"]["competition"]>
 
-  export type PostSelectScalar = {
+  export type CompetitionSelectScalar = {
     id?: boolean
-    title?: boolean
-    content?: boolean
-    authorId?: boolean
+    time?: boolean
+    age?: boolean
+    status?: boolean
+    date?: boolean
+    swimmingPoolId?: boolean
   }
 
-  export type PostOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "content" | "authorId", ExtArgs["result"]["post"]>
-  export type PostInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "time" | "age" | "status" | "date" | "swimmingPoolId", ExtArgs["result"]["competition"]>
+  export type CompetitionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    swimmingPool?: boolean | SwimmingPoolDefaultArgs<ExtArgs>
+    author?: boolean | UserDefaultArgs<ExtArgs>
+    swims?: boolean | Competition$swimsArgs<ExtArgs>
+    _count?: boolean | CompetitionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CompetitionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    swimmingPool?: boolean | SwimmingPoolDefaultArgs<ExtArgs>
     author?: boolean | UserDefaultArgs<ExtArgs>
   }
-  export type PostIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    author?: boolean | UserDefaultArgs<ExtArgs>
-  }
-  export type PostIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    swimmingPool?: boolean | SwimmingPoolDefaultArgs<ExtArgs>
     author?: boolean | UserDefaultArgs<ExtArgs>
   }
 
-  export type $PostPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    name: "Post"
+  export type $CompetitionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Competition"
     objects: {
+      swimmingPool: Prisma.$SwimmingPoolPayload<ExtArgs>
       author: Prisma.$UserPayload<ExtArgs>
+      swims: Prisma.$SwimPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      title: string
-      content: string | null
-      authorId: number
-    }, ExtArgs["result"]["post"]>
+      time: string
+      age: string
+      status: string
+      date: string
+      swimmingPoolId: number
+    }, ExtArgs["result"]["competition"]>
     composites: {}
   }
 
-  type PostGetPayload<S extends boolean | null | undefined | PostDefaultArgs> = $Result.GetResult<Prisma.$PostPayload, S>
+  type CompetitionGetPayload<S extends boolean | null | undefined | CompetitionDefaultArgs> = $Result.GetResult<Prisma.$CompetitionPayload, S>
 
-  type PostCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
-    Omit<PostFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
-      select?: PostCountAggregateInputType | true
+  type CompetitionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CompetitionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CompetitionCountAggregateInputType | true
     }
 
-  export interface PostDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
-    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Post'], meta: { name: 'Post' } }
+  export interface CompetitionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Competition'], meta: { name: 'Competition' } }
     /**
-     * Find zero or one Post that matches the filter.
-     * @param {PostFindUniqueArgs} args - Arguments to find a Post
+     * Find zero or one Competition that matches the filter.
+     * @param {CompetitionFindUniqueArgs} args - Arguments to find a Competition
      * @example
-     * // Get one Post
-     * const post = await prisma.post.findUnique({
+     * // Get one Competition
+     * const competition = await prisma.competition.findUnique({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUnique<T extends PostFindUniqueArgs>(args: SelectSubset<T, PostFindUniqueArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findUnique<T extends CompetitionFindUniqueArgs>(args: SelectSubset<T, CompetitionFindUniqueArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find one Post that matches the filter or throw an error with `error.code='P2025'`
+     * Find one Competition that matches the filter or throw an error with `error.code='P2025'`
      * if no matches were found.
-     * @param {PostFindUniqueOrThrowArgs} args - Arguments to find a Post
+     * @param {CompetitionFindUniqueOrThrowArgs} args - Arguments to find a Competition
      * @example
-     * // Get one Post
-     * const post = await prisma.post.findUniqueOrThrow({
+     * // Get one Competition
+     * const competition = await prisma.competition.findUniqueOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findUniqueOrThrow<T extends PostFindUniqueOrThrowArgs>(args: SelectSubset<T, PostFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findUniqueOrThrow<T extends CompetitionFindUniqueOrThrowArgs>(args: SelectSubset<T, CompetitionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Post that matches the filter.
+     * Find the first Competition that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostFindFirstArgs} args - Arguments to find a Post
+     * @param {CompetitionFindFirstArgs} args - Arguments to find a Competition
      * @example
-     * // Get one Post
-     * const post = await prisma.post.findFirst({
+     * // Get one Competition
+     * const competition = await prisma.competition.findFirst({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirst<T extends PostFindFirstArgs>(args?: SelectSubset<T, PostFindFirstArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    findFirst<T extends CompetitionFindFirstArgs>(args?: SelectSubset<T, CompetitionFindFirstArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find the first Post that matches the filter or
+     * Find the first Competition that matches the filter or
      * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostFindFirstOrThrowArgs} args - Arguments to find a Post
+     * @param {CompetitionFindFirstOrThrowArgs} args - Arguments to find a Competition
      * @example
-     * // Get one Post
-     * const post = await prisma.post.findFirstOrThrow({
+     * // Get one Competition
+     * const competition = await prisma.competition.findFirstOrThrow({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      */
-    findFirstOrThrow<T extends PostFindFirstOrThrowArgs>(args?: SelectSubset<T, PostFindFirstOrThrowArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    findFirstOrThrow<T extends CompetitionFindFirstOrThrowArgs>(args?: SelectSubset<T, CompetitionFindFirstOrThrowArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Find zero or more Posts that matches the filter.
+     * Find zero or more Competitions that matches the filter.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @param {CompetitionFindManyArgs} args - Arguments to filter and select certain fields only.
      * @example
-     * // Get all Posts
-     * const posts = await prisma.post.findMany()
+     * // Get all Competitions
+     * const competitions = await prisma.competition.findMany()
      * 
-     * // Get first 10 Posts
-     * const posts = await prisma.post.findMany({ take: 10 })
+     * // Get first 10 Competitions
+     * const competitions = await prisma.competition.findMany({ take: 10 })
      * 
      * // Only select the `id`
-     * const postWithIdOnly = await prisma.post.findMany({ select: { id: true } })
+     * const competitionWithIdOnly = await prisma.competition.findMany({ select: { id: true } })
      * 
      */
-    findMany<T extends PostFindManyArgs>(args?: SelectSubset<T, PostFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+    findMany<T extends CompetitionFindManyArgs>(args?: SelectSubset<T, CompetitionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
     /**
-     * Create a Post.
-     * @param {PostCreateArgs} args - Arguments to create a Post.
+     * Create a Competition.
+     * @param {CompetitionCreateArgs} args - Arguments to create a Competition.
      * @example
-     * // Create one Post
-     * const Post = await prisma.post.create({
+     * // Create one Competition
+     * const Competition = await prisma.competition.create({
      *   data: {
-     *     // ... data to create a Post
+     *     // ... data to create a Competition
      *   }
      * })
      * 
      */
-    create<T extends PostCreateArgs>(args: SelectSubset<T, PostCreateArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    create<T extends CompetitionCreateArgs>(args: SelectSubset<T, CompetitionCreateArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Create many Posts.
-     * @param {PostCreateManyArgs} args - Arguments to create many Posts.
+     * Create many Competitions.
+     * @param {CompetitionCreateManyArgs} args - Arguments to create many Competitions.
      * @example
-     * // Create many Posts
-     * const post = await prisma.post.createMany({
+     * // Create many Competitions
+     * const competition = await prisma.competition.createMany({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      *     
      */
-    createMany<T extends PostCreateManyArgs>(args?: SelectSubset<T, PostCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    createMany<T extends CompetitionCreateManyArgs>(args?: SelectSubset<T, CompetitionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Create many Posts and returns the data saved in the database.
-     * @param {PostCreateManyAndReturnArgs} args - Arguments to create many Posts.
+     * Create many Competitions and returns the data saved in the database.
+     * @param {CompetitionCreateManyAndReturnArgs} args - Arguments to create many Competitions.
      * @example
-     * // Create many Posts
-     * const post = await prisma.post.createManyAndReturn({
+     * // Create many Competitions
+     * const competition = await prisma.competition.createManyAndReturn({
      *   data: [
      *     // ... provide data here
      *   ]
      * })
      * 
-     * // Create many Posts and only return the `id`
-     * const postWithIdOnly = await prisma.post.createManyAndReturn({
+     * // Create many Competitions and only return the `id`
+     * const competitionWithIdOnly = await prisma.competition.createManyAndReturn({
      *   select: { id: true },
      *   data: [
      *     // ... provide data here
@@ -2448,28 +2898,28 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    createManyAndReturn<T extends PostCreateManyAndReturnArgs>(args?: SelectSubset<T, PostCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+    createManyAndReturn<T extends CompetitionCreateManyAndReturnArgs>(args?: SelectSubset<T, CompetitionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Delete a Post.
-     * @param {PostDeleteArgs} args - Arguments to delete one Post.
+     * Delete a Competition.
+     * @param {CompetitionDeleteArgs} args - Arguments to delete one Competition.
      * @example
-     * // Delete one Post
-     * const Post = await prisma.post.delete({
+     * // Delete one Competition
+     * const Competition = await prisma.competition.delete({
      *   where: {
-     *     // ... filter to delete one Post
+     *     // ... filter to delete one Competition
      *   }
      * })
      * 
      */
-    delete<T extends PostDeleteArgs>(args: SelectSubset<T, PostDeleteArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    delete<T extends CompetitionDeleteArgs>(args: SelectSubset<T, CompetitionDeleteArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Update one Post.
-     * @param {PostUpdateArgs} args - Arguments to update one Post.
+     * Update one Competition.
+     * @param {CompetitionUpdateArgs} args - Arguments to update one Competition.
      * @example
-     * // Update one Post
-     * const post = await prisma.post.update({
+     * // Update one Competition
+     * const competition = await prisma.competition.update({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2479,30 +2929,30 @@ export namespace Prisma {
      * })
      * 
      */
-    update<T extends PostUpdateArgs>(args: SelectSubset<T, PostUpdateArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    update<T extends CompetitionUpdateArgs>(args: SelectSubset<T, CompetitionUpdateArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
     /**
-     * Delete zero or more Posts.
-     * @param {PostDeleteManyArgs} args - Arguments to filter Posts to delete.
+     * Delete zero or more Competitions.
+     * @param {CompetitionDeleteManyArgs} args - Arguments to filter Competitions to delete.
      * @example
-     * // Delete a few Posts
-     * const { count } = await prisma.post.deleteMany({
+     * // Delete a few Competitions
+     * const { count } = await prisma.competition.deleteMany({
      *   where: {
      *     // ... provide filter here
      *   }
      * })
      * 
      */
-    deleteMany<T extends PostDeleteManyArgs>(args?: SelectSubset<T, PostDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    deleteMany<T extends CompetitionDeleteManyArgs>(args?: SelectSubset<T, CompetitionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Posts.
+     * Update zero or more Competitions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostUpdateManyArgs} args - Arguments to update one or more rows.
+     * @param {CompetitionUpdateManyArgs} args - Arguments to update one or more rows.
      * @example
-     * // Update many Posts
-     * const post = await prisma.post.updateMany({
+     * // Update many Competitions
+     * const competition = await prisma.competition.updateMany({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2512,14 +2962,14 @@ export namespace Prisma {
      * })
      * 
      */
-    updateMany<T extends PostUpdateManyArgs>(args: SelectSubset<T, PostUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+    updateMany<T extends CompetitionUpdateManyArgs>(args: SelectSubset<T, CompetitionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
 
     /**
-     * Update zero or more Posts and returns the data updated in the database.
-     * @param {PostUpdateManyAndReturnArgs} args - Arguments to update many Posts.
+     * Update zero or more Competitions and returns the data updated in the database.
+     * @param {CompetitionUpdateManyAndReturnArgs} args - Arguments to update many Competitions.
      * @example
-     * // Update many Posts
-     * const post = await prisma.post.updateManyAndReturn({
+     * // Update many Competitions
+     * const competition = await prisma.competition.updateManyAndReturn({
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2528,8 +2978,8 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more Posts and only return the `id`
-     * const postWithIdOnly = await prisma.post.updateManyAndReturn({
+     * // Update zero or more Competitions and only return the `id`
+     * const competitionWithIdOnly = await prisma.competition.updateManyAndReturn({
      *   select: { id: true },
      *   where: {
      *     // ... provide filter here
@@ -2542,56 +2992,56 @@ export namespace Prisma {
      * Read more here: https://pris.ly/d/null-undefined
      * 
      */
-    updateManyAndReturn<T extends PostUpdateManyAndReturnArgs>(args: SelectSubset<T, PostUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+    updateManyAndReturn<T extends CompetitionUpdateManyAndReturnArgs>(args: SelectSubset<T, CompetitionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
     /**
-     * Create or update one Post.
-     * @param {PostUpsertArgs} args - Arguments to update or create a Post.
+     * Create or update one Competition.
+     * @param {CompetitionUpsertArgs} args - Arguments to update or create a Competition.
      * @example
-     * // Update or create a Post
-     * const post = await prisma.post.upsert({
+     * // Update or create a Competition
+     * const competition = await prisma.competition.upsert({
      *   create: {
-     *     // ... data to create a Post
+     *     // ... data to create a Competition
      *   },
      *   update: {
      *     // ... in case it already exists, update
      *   },
      *   where: {
-     *     // ... the filter for the Post we want to update
+     *     // ... the filter for the Competition we want to update
      *   }
      * })
      */
-    upsert<T extends PostUpsertArgs>(args: SelectSubset<T, PostUpsertArgs<ExtArgs>>): Prisma__PostClient<$Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+    upsert<T extends CompetitionUpsertArgs>(args: SelectSubset<T, CompetitionUpsertArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
 
     /**
-     * Count the number of Posts.
+     * Count the number of Competitions.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostCountArgs} args - Arguments to filter Posts to count.
+     * @param {CompetitionCountArgs} args - Arguments to filter Competitions to count.
      * @example
-     * // Count the number of Posts
-     * const count = await prisma.post.count({
+     * // Count the number of Competitions
+     * const count = await prisma.competition.count({
      *   where: {
-     *     // ... the filter for the Posts we want to count
+     *     // ... the filter for the Competitions we want to count
      *   }
      * })
     **/
-    count<T extends PostCountArgs>(
-      args?: Subset<T, PostCountArgs>,
+    count<T extends CompetitionCountArgs>(
+      args?: Subset<T, CompetitionCountArgs>,
     ): Prisma.PrismaPromise<
       T extends $Utils.Record<'select', any>
         ? T['select'] extends true
           ? number
-          : GetScalarType<T['select'], PostCountAggregateOutputType>
+          : GetScalarType<T['select'], CompetitionCountAggregateOutputType>
         : number
     >
 
     /**
-     * Allows you to perform aggregations operations on a Post.
+     * Allows you to perform aggregations operations on a Competition.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @param {CompetitionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
      * @example
      * // Ordered by age ascending
      * // Where email contains prisma.io
@@ -2611,13 +3061,13 @@ export namespace Prisma {
      *   take: 10,
      * })
     **/
-    aggregate<T extends PostAggregateArgs>(args: Subset<T, PostAggregateArgs>): Prisma.PrismaPromise<GetPostAggregateType<T>>
+    aggregate<T extends CompetitionAggregateArgs>(args: Subset<T, CompetitionAggregateArgs>): Prisma.PrismaPromise<GetCompetitionAggregateType<T>>
 
     /**
-     * Group by Post.
+     * Group by Competition.
      * Note, that providing `undefined` is treated as the value not being there.
      * Read more here: https://pris.ly/d/null-undefined
-     * @param {PostGroupByArgs} args - Group by arguments.
+     * @param {CompetitionGroupByArgs} args - Group by arguments.
      * @example
      * // Group by city, order by createdAt, get count
      * const result = await prisma.user.groupBy({
@@ -2632,14 +3082,14 @@ export namespace Prisma {
      * 
     **/
     groupBy<
-      T extends PostGroupByArgs,
+      T extends CompetitionGroupByArgs,
       HasSelectOrTake extends Or<
         Extends<'skip', Keys<T>>,
         Extends<'take', Keys<T>>
       >,
       OrderByArg extends True extends HasSelectOrTake
-        ? { orderBy: PostGroupByArgs['orderBy'] }
-        : { orderBy?: PostGroupByArgs['orderBy'] },
+        ? { orderBy: CompetitionGroupByArgs['orderBy'] }
+        : { orderBy?: CompetitionGroupByArgs['orderBy'] },
       OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
       ByFields extends MaybeTupleToUnion<T['by']>,
       ByValid extends Has<ByFields, OrderFields>,
@@ -2688,22 +3138,24 @@ export namespace Prisma {
             ? never
             : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
         }[OrderFields]
-    >(args: SubsetIntersection<T, PostGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPostGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+    >(args: SubsetIntersection<T, CompetitionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCompetitionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
   /**
-   * Fields of the Post model
+   * Fields of the Competition model
    */
-  readonly fields: PostFieldRefs;
+  readonly fields: CompetitionFieldRefs;
   }
 
   /**
-   * The delegate class that acts as a "Promise-like" for Post.
+   * The delegate class that acts as a "Promise-like" for Competition.
    * Why is this prefixed with `Prisma__`?
    * Because we want to prevent naming conflicts as mentioned in
    * https://github.com/prisma/prisma-client-js/issues/707
    */
-  export interface Prisma__PostClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+  export interface Prisma__CompetitionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    swimmingPool<T extends SwimmingPoolDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SwimmingPoolDefaultArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     author<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    swims<T extends Competition$swimsArgs<ExtArgs> = {}>(args?: Subset<T, Competition$swimsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2730,427 +3182,3707 @@ export namespace Prisma {
 
 
   /**
-   * Fields of the Post model
+   * Fields of the Competition model
    */
-  interface PostFieldRefs {
-    readonly id: FieldRef<"Post", 'Int'>
-    readonly title: FieldRef<"Post", 'String'>
-    readonly content: FieldRef<"Post", 'String'>
-    readonly authorId: FieldRef<"Post", 'Int'>
+  interface CompetitionFieldRefs {
+    readonly id: FieldRef<"Competition", 'Int'>
+    readonly time: FieldRef<"Competition", 'String'>
+    readonly age: FieldRef<"Competition", 'String'>
+    readonly status: FieldRef<"Competition", 'String'>
+    readonly date: FieldRef<"Competition", 'String'>
+    readonly swimmingPoolId: FieldRef<"Competition", 'Int'>
   }
     
 
   // Custom InputTypes
   /**
-   * Post findUnique
+   * Competition findUnique
    */
-  export type PostFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * Filter, which Post to fetch.
+     * Filter, which Competition to fetch.
      */
-    where: PostWhereUniqueInput
+    where: CompetitionWhereUniqueInput
   }
 
   /**
-   * Post findUniqueOrThrow
+   * Competition findUniqueOrThrow
    */
-  export type PostFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * Filter, which Post to fetch.
+     * Filter, which Competition to fetch.
      */
-    where: PostWhereUniqueInput
+    where: CompetitionWhereUniqueInput
   }
 
   /**
-   * Post findFirst
+   * Competition findFirst
    */
-  export type PostFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * Filter, which Post to fetch.
+     * Filter, which Competition to fetch.
      */
-    where?: PostWhereInput
+    where?: CompetitionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Posts to fetch.
+     * Determine the order of Competitions to fetch.
      */
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    orderBy?: CompetitionOrderByWithRelationInput | CompetitionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Posts.
+     * Sets the position for searching for Competitions.
      */
-    cursor?: PostWhereUniqueInput
+    cursor?: CompetitionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Posts from the position of the cursor.
+     * Take `±n` Competitions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Posts.
+     * Skip the first `n` Competitions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Posts.
+     * Filter by unique combinations of Competitions.
      */
-    distinct?: PostScalarFieldEnum | PostScalarFieldEnum[]
+    distinct?: CompetitionScalarFieldEnum | CompetitionScalarFieldEnum[]
   }
 
   /**
-   * Post findFirstOrThrow
+   * Competition findFirstOrThrow
    */
-  export type PostFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * Filter, which Post to fetch.
+     * Filter, which Competition to fetch.
      */
-    where?: PostWhereInput
+    where?: CompetitionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Posts to fetch.
+     * Determine the order of Competitions to fetch.
      */
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    orderBy?: CompetitionOrderByWithRelationInput | CompetitionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for searching for Posts.
+     * Sets the position for searching for Competitions.
      */
-    cursor?: PostWhereUniqueInput
+    cursor?: CompetitionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Posts from the position of the cursor.
+     * Take `±n` Competitions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Posts.
+     * Skip the first `n` Competitions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Posts.
+     * Filter by unique combinations of Competitions.
      */
-    distinct?: PostScalarFieldEnum | PostScalarFieldEnum[]
+    distinct?: CompetitionScalarFieldEnum | CompetitionScalarFieldEnum[]
   }
 
   /**
-   * Post findMany
+   * Competition findMany
    */
-  export type PostFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * Filter, which Posts to fetch.
+     * Filter, which Competitions to fetch.
      */
-    where?: PostWhereInput
+    where?: CompetitionWhereInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
      * 
-     * Determine the order of Posts to fetch.
+     * Determine the order of Competitions to fetch.
      */
-    orderBy?: PostOrderByWithRelationInput | PostOrderByWithRelationInput[]
+    orderBy?: CompetitionOrderByWithRelationInput | CompetitionOrderByWithRelationInput[]
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
      * 
-     * Sets the position for listing Posts.
+     * Sets the position for listing Competitions.
      */
-    cursor?: PostWhereUniqueInput
+    cursor?: CompetitionWhereUniqueInput
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Take `±n` Posts from the position of the cursor.
+     * Take `±n` Competitions from the position of the cursor.
      */
     take?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
      * 
-     * Skip the first `n` Posts.
+     * Skip the first `n` Competitions.
      */
     skip?: number
     /**
      * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
      * 
-     * Filter by unique combinations of Posts.
+     * Filter by unique combinations of Competitions.
      */
-    distinct?: PostScalarFieldEnum | PostScalarFieldEnum[]
+    distinct?: CompetitionScalarFieldEnum | CompetitionScalarFieldEnum[]
   }
 
   /**
-   * Post create
+   * Competition create
    */
-  export type PostCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * The data needed to create a Post.
+     * The data needed to create a Competition.
      */
-    data: XOR<PostCreateInput, PostUncheckedCreateInput>
+    data: XOR<CompetitionCreateInput, CompetitionUncheckedCreateInput>
   }
 
   /**
-   * Post createMany
+   * Competition createMany
    */
-  export type PostCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to create many Posts.
+     * The data used to create many Competitions.
      */
-    data: PostCreateManyInput | PostCreateManyInput[]
+    data: CompetitionCreateManyInput | CompetitionCreateManyInput[]
   }
 
   /**
-   * Post createManyAndReturn
+   * Competition createManyAndReturn
    */
-  export type PostCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelectCreateManyAndReturn<ExtArgs> | null
+    select?: CompetitionSelectCreateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
-     * The data used to create many Posts.
+     * The data used to create many Competitions.
      */
-    data: PostCreateManyInput | PostCreateManyInput[]
+    data: CompetitionCreateManyInput | CompetitionCreateManyInput[]
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostIncludeCreateManyAndReturn<ExtArgs> | null
+    include?: CompetitionIncludeCreateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * Post update
+   * Competition update
    */
-  export type PostUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * The data needed to update a Post.
+     * The data needed to update a Competition.
      */
-    data: XOR<PostUpdateInput, PostUncheckedUpdateInput>
+    data: XOR<CompetitionUpdateInput, CompetitionUncheckedUpdateInput>
     /**
-     * Choose, which Post to update.
+     * Choose, which Competition to update.
      */
-    where: PostWhereUniqueInput
+    where: CompetitionWhereUniqueInput
   }
 
   /**
-   * Post updateMany
+   * Competition updateMany
    */
-  export type PostUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * The data used to update Posts.
+     * The data used to update Competitions.
      */
-    data: XOR<PostUpdateManyMutationInput, PostUncheckedUpdateManyInput>
+    data: XOR<CompetitionUpdateManyMutationInput, CompetitionUncheckedUpdateManyInput>
     /**
-     * Filter which Posts to update
+     * Filter which Competitions to update
      */
-    where?: PostWhereInput
+    where?: CompetitionWhereInput
     /**
-     * Limit how many Posts to update.
+     * Limit how many Competitions to update.
      */
     limit?: number
   }
 
   /**
-   * Post updateManyAndReturn
+   * Competition updateManyAndReturn
    */
-  export type PostUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelectUpdateManyAndReturn<ExtArgs> | null
+    select?: CompetitionSelectUpdateManyAndReturn<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
-     * The data used to update Posts.
+     * The data used to update Competitions.
      */
-    data: XOR<PostUpdateManyMutationInput, PostUncheckedUpdateManyInput>
+    data: XOR<CompetitionUpdateManyMutationInput, CompetitionUncheckedUpdateManyInput>
     /**
-     * Filter which Posts to update
+     * Filter which Competitions to update
      */
-    where?: PostWhereInput
+    where?: CompetitionWhereInput
     /**
-     * Limit how many Posts to update.
+     * Limit how many Competitions to update.
      */
     limit?: number
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostIncludeUpdateManyAndReturn<ExtArgs> | null
+    include?: CompetitionIncludeUpdateManyAndReturn<ExtArgs> | null
   }
 
   /**
-   * Post upsert
+   * Competition upsert
    */
-  export type PostUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * The filter to search for the Post to update in case it exists.
+     * The filter to search for the Competition to update in case it exists.
      */
-    where: PostWhereUniqueInput
+    where: CompetitionWhereUniqueInput
     /**
-     * In case the Post found by the `where` argument doesn't exist, create a new Post with this data.
+     * In case the Competition found by the `where` argument doesn't exist, create a new Competition with this data.
      */
-    create: XOR<PostCreateInput, PostUncheckedCreateInput>
+    create: XOR<CompetitionCreateInput, CompetitionUncheckedCreateInput>
     /**
-     * In case the Post was found with the provided `where` argument, update it with this data.
+     * In case the Competition was found with the provided `where` argument, update it with this data.
      */
-    update: XOR<PostUpdateInput, PostUncheckedUpdateInput>
+    update: XOR<CompetitionUpdateInput, CompetitionUncheckedUpdateInput>
   }
 
   /**
-   * Post delete
+   * Competition delete
    */
-  export type PostDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Competition
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: CompetitionSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Competition
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: CompetitionOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: CompetitionInclude<ExtArgs> | null
     /**
-     * Filter which Post to delete.
+     * Filter which Competition to delete.
      */
-    where: PostWhereUniqueInput
+    where: CompetitionWhereUniqueInput
   }
 
   /**
-   * Post deleteMany
+   * Competition deleteMany
    */
-  export type PostDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type CompetitionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Filter which Posts to delete
+     * Filter which Competitions to delete
      */
-    where?: PostWhereInput
+    where?: CompetitionWhereInput
     /**
-     * Limit how many Posts to delete.
+     * Limit how many Competitions to delete.
      */
     limit?: number
   }
 
   /**
-   * Post without action
+   * Competition.swims
    */
-  export type PostDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Competition$swimsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
-     * Select specific fields to fetch from the Post
+     * Select specific fields to fetch from the Swim
      */
-    select?: PostSelect<ExtArgs> | null
+    select?: SwimSelect<ExtArgs> | null
     /**
-     * Omit specific fields from the Post
+     * Omit specific fields from the Swim
      */
-    omit?: PostOmit<ExtArgs> | null
+    omit?: SwimOmit<ExtArgs> | null
     /**
      * Choose, which related nodes to fetch as well
      */
-    include?: PostInclude<ExtArgs> | null
+    include?: SwimInclude<ExtArgs> | null
+    where?: SwimWhereInput
+    orderBy?: SwimOrderByWithRelationInput | SwimOrderByWithRelationInput[]
+    cursor?: SwimWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SwimScalarFieldEnum | SwimScalarFieldEnum[]
+  }
+
+  /**
+   * Competition without action
+   */
+  export type CompetitionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competition
+     */
+    select?: CompetitionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competition
+     */
+    omit?: CompetitionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Role
+   */
+
+  export type AggregateRole = {
+    _count: RoleCountAggregateOutputType | null
+    _avg: RoleAvgAggregateOutputType | null
+    _sum: RoleSumAggregateOutputType | null
+    _min: RoleMinAggregateOutputType | null
+    _max: RoleMaxAggregateOutputType | null
+  }
+
+  export type RoleAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type RoleSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type RoleMinAggregateOutputType = {
+    id: number | null
+    role: string | null
+  }
+
+  export type RoleMaxAggregateOutputType = {
+    id: number | null
+    role: string | null
+  }
+
+  export type RoleCountAggregateOutputType = {
+    id: number
+    role: number
+    _all: number
+  }
+
+
+  export type RoleAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type RoleSumAggregateInputType = {
+    id?: true
+  }
+
+  export type RoleMinAggregateInputType = {
+    id?: true
+    role?: true
+  }
+
+  export type RoleMaxAggregateInputType = {
+    id?: true
+    role?: true
+  }
+
+  export type RoleCountAggregateInputType = {
+    id?: true
+    role?: true
+    _all?: true
+  }
+
+  export type RoleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Role to aggregate.
+     */
+    where?: RoleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Roles to fetch.
+     */
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RoleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Roles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Roles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Roles
+    **/
+    _count?: true | RoleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RoleAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RoleSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RoleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RoleMaxAggregateInputType
+  }
+
+  export type GetRoleAggregateType<T extends RoleAggregateArgs> = {
+        [P in keyof T & keyof AggregateRole]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRole[P]>
+      : GetScalarType<T[P], AggregateRole[P]>
+  }
+
+
+
+
+  export type RoleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RoleWhereInput
+    orderBy?: RoleOrderByWithAggregationInput | RoleOrderByWithAggregationInput[]
+    by: RoleScalarFieldEnum[] | RoleScalarFieldEnum
+    having?: RoleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RoleCountAggregateInputType | true
+    _avg?: RoleAvgAggregateInputType
+    _sum?: RoleSumAggregateInputType
+    _min?: RoleMinAggregateInputType
+    _max?: RoleMaxAggregateInputType
+  }
+
+  export type RoleGroupByOutputType = {
+    id: number
+    role: string
+    _count: RoleCountAggregateOutputType | null
+    _avg: RoleAvgAggregateOutputType | null
+    _sum: RoleSumAggregateOutputType | null
+    _min: RoleMinAggregateOutputType | null
+    _max: RoleMaxAggregateOutputType | null
+  }
+
+  type GetRoleGroupByPayload<T extends RoleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RoleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RoleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RoleGroupByOutputType[P]>
+            : GetScalarType<T[P], RoleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RoleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    role?: boolean
+    users?: boolean | Role$usersArgs<ExtArgs>
+    _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["role"]>
+
+  export type RoleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    role?: boolean
+  }, ExtArgs["result"]["role"]>
+
+  export type RoleSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    role?: boolean
+  }, ExtArgs["result"]["role"]>
+
+  export type RoleSelectScalar = {
+    id?: boolean
+    role?: boolean
+  }
+
+  export type RoleOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "role", ExtArgs["result"]["role"]>
+  export type RoleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    users?: boolean | Role$usersArgs<ExtArgs>
+    _count?: boolean | RoleCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type RoleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type RoleIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $RolePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Role"
+    objects: {
+      users: Prisma.$UserPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      role: string
+    }, ExtArgs["result"]["role"]>
+    composites: {}
+  }
+
+  type RoleGetPayload<S extends boolean | null | undefined | RoleDefaultArgs> = $Result.GetResult<Prisma.$RolePayload, S>
+
+  type RoleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<RoleFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: RoleCountAggregateInputType | true
+    }
+
+  export interface RoleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Role'], meta: { name: 'Role' } }
+    /**
+     * Find zero or one Role that matches the filter.
+     * @param {RoleFindUniqueArgs} args - Arguments to find a Role
+     * @example
+     * // Get one Role
+     * const role = await prisma.role.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RoleFindUniqueArgs>(args: SelectSubset<T, RoleFindUniqueArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Role that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {RoleFindUniqueOrThrowArgs} args - Arguments to find a Role
+     * @example
+     * // Get one Role
+     * const role = await prisma.role.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RoleFindUniqueOrThrowArgs>(args: SelectSubset<T, RoleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Role that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleFindFirstArgs} args - Arguments to find a Role
+     * @example
+     * // Get one Role
+     * const role = await prisma.role.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RoleFindFirstArgs>(args?: SelectSubset<T, RoleFindFirstArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Role that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleFindFirstOrThrowArgs} args - Arguments to find a Role
+     * @example
+     * // Get one Role
+     * const role = await prisma.role.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RoleFindFirstOrThrowArgs>(args?: SelectSubset<T, RoleFindFirstOrThrowArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Roles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Roles
+     * const roles = await prisma.role.findMany()
+     * 
+     * // Get first 10 Roles
+     * const roles = await prisma.role.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const roleWithIdOnly = await prisma.role.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RoleFindManyArgs>(args?: SelectSubset<T, RoleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Role.
+     * @param {RoleCreateArgs} args - Arguments to create a Role.
+     * @example
+     * // Create one Role
+     * const Role = await prisma.role.create({
+     *   data: {
+     *     // ... data to create a Role
+     *   }
+     * })
+     * 
+     */
+    create<T extends RoleCreateArgs>(args: SelectSubset<T, RoleCreateArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Roles.
+     * @param {RoleCreateManyArgs} args - Arguments to create many Roles.
+     * @example
+     * // Create many Roles
+     * const role = await prisma.role.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RoleCreateManyArgs>(args?: SelectSubset<T, RoleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Roles and returns the data saved in the database.
+     * @param {RoleCreateManyAndReturnArgs} args - Arguments to create many Roles.
+     * @example
+     * // Create many Roles
+     * const role = await prisma.role.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Roles and only return the `id`
+     * const roleWithIdOnly = await prisma.role.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RoleCreateManyAndReturnArgs>(args?: SelectSubset<T, RoleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Role.
+     * @param {RoleDeleteArgs} args - Arguments to delete one Role.
+     * @example
+     * // Delete one Role
+     * const Role = await prisma.role.delete({
+     *   where: {
+     *     // ... filter to delete one Role
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RoleDeleteArgs>(args: SelectSubset<T, RoleDeleteArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Role.
+     * @param {RoleUpdateArgs} args - Arguments to update one Role.
+     * @example
+     * // Update one Role
+     * const role = await prisma.role.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RoleUpdateArgs>(args: SelectSubset<T, RoleUpdateArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Roles.
+     * @param {RoleDeleteManyArgs} args - Arguments to filter Roles to delete.
+     * @example
+     * // Delete a few Roles
+     * const { count } = await prisma.role.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RoleDeleteManyArgs>(args?: SelectSubset<T, RoleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Roles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Roles
+     * const role = await prisma.role.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RoleUpdateManyArgs>(args: SelectSubset<T, RoleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Roles and returns the data updated in the database.
+     * @param {RoleUpdateManyAndReturnArgs} args - Arguments to update many Roles.
+     * @example
+     * // Update many Roles
+     * const role = await prisma.role.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Roles and only return the `id`
+     * const roleWithIdOnly = await prisma.role.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends RoleUpdateManyAndReturnArgs>(args: SelectSubset<T, RoleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Role.
+     * @param {RoleUpsertArgs} args - Arguments to update or create a Role.
+     * @example
+     * // Update or create a Role
+     * const role = await prisma.role.upsert({
+     *   create: {
+     *     // ... data to create a Role
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Role we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RoleUpsertArgs>(args: SelectSubset<T, RoleUpsertArgs<ExtArgs>>): Prisma__RoleClient<$Result.GetResult<Prisma.$RolePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Roles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleCountArgs} args - Arguments to filter Roles to count.
+     * @example
+     * // Count the number of Roles
+     * const count = await prisma.role.count({
+     *   where: {
+     *     // ... the filter for the Roles we want to count
+     *   }
+     * })
+    **/
+    count<T extends RoleCountArgs>(
+      args?: Subset<T, RoleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RoleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Role.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RoleAggregateArgs>(args: Subset<T, RoleAggregateArgs>): Prisma.PrismaPromise<GetRoleAggregateType<T>>
+
+    /**
+     * Group by Role.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RoleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RoleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RoleGroupByArgs['orderBy'] }
+        : { orderBy?: RoleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RoleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRoleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Role model
+   */
+  readonly fields: RoleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Role.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RoleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    users<T extends Role$usersArgs<ExtArgs> = {}>(args?: Subset<T, Role$usersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Role model
+   */
+  interface RoleFieldRefs {
+    readonly id: FieldRef<"Role", 'Int'>
+    readonly role: FieldRef<"Role", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Role findUnique
+   */
+  export type RoleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Role to fetch.
+     */
+    where: RoleWhereUniqueInput
+  }
+
+  /**
+   * Role findUniqueOrThrow
+   */
+  export type RoleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Role to fetch.
+     */
+    where: RoleWhereUniqueInput
+  }
+
+  /**
+   * Role findFirst
+   */
+  export type RoleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Role to fetch.
+     */
+    where?: RoleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Roles to fetch.
+     */
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Roles.
+     */
+    cursor?: RoleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Roles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Roles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Roles.
+     */
+    distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
+  }
+
+  /**
+   * Role findFirstOrThrow
+   */
+  export type RoleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Role to fetch.
+     */
+    where?: RoleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Roles to fetch.
+     */
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Roles.
+     */
+    cursor?: RoleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Roles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Roles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Roles.
+     */
+    distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
+  }
+
+  /**
+   * Role findMany
+   */
+  export type RoleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter, which Roles to fetch.
+     */
+    where?: RoleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Roles to fetch.
+     */
+    orderBy?: RoleOrderByWithRelationInput | RoleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Roles.
+     */
+    cursor?: RoleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Roles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Roles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Roles.
+     */
+    distinct?: RoleScalarFieldEnum | RoleScalarFieldEnum[]
+  }
+
+  /**
+   * Role create
+   */
+  export type RoleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Role.
+     */
+    data: XOR<RoleCreateInput, RoleUncheckedCreateInput>
+  }
+
+  /**
+   * Role createMany
+   */
+  export type RoleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Roles.
+     */
+    data: RoleCreateManyInput | RoleCreateManyInput[]
+  }
+
+  /**
+   * Role createManyAndReturn
+   */
+  export type RoleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * The data used to create many Roles.
+     */
+    data: RoleCreateManyInput | RoleCreateManyInput[]
+  }
+
+  /**
+   * Role update
+   */
+  export type RoleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Role.
+     */
+    data: XOR<RoleUpdateInput, RoleUncheckedUpdateInput>
+    /**
+     * Choose, which Role to update.
+     */
+    where: RoleWhereUniqueInput
+  }
+
+  /**
+   * Role updateMany
+   */
+  export type RoleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Roles.
+     */
+    data: XOR<RoleUpdateManyMutationInput, RoleUncheckedUpdateManyInput>
+    /**
+     * Filter which Roles to update
+     */
+    where?: RoleWhereInput
+    /**
+     * Limit how many Roles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Role updateManyAndReturn
+   */
+  export type RoleUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * The data used to update Roles.
+     */
+    data: XOR<RoleUpdateManyMutationInput, RoleUncheckedUpdateManyInput>
+    /**
+     * Filter which Roles to update
+     */
+    where?: RoleWhereInput
+    /**
+     * Limit how many Roles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Role upsert
+   */
+  export type RoleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Role to update in case it exists.
+     */
+    where: RoleWhereUniqueInput
+    /**
+     * In case the Role found by the `where` argument doesn't exist, create a new Role with this data.
+     */
+    create: XOR<RoleCreateInput, RoleUncheckedCreateInput>
+    /**
+     * In case the Role was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RoleUpdateInput, RoleUncheckedUpdateInput>
+  }
+
+  /**
+   * Role delete
+   */
+  export type RoleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+    /**
+     * Filter which Role to delete.
+     */
+    where: RoleWhereUniqueInput
+  }
+
+  /**
+   * Role deleteMany
+   */
+  export type RoleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Roles to delete
+     */
+    where?: RoleWhereInput
+    /**
+     * Limit how many Roles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Role.users
+   */
+  export type Role$usersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the User
+     */
+    omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+    orderBy?: UserOrderByWithRelationInput | UserOrderByWithRelationInput[]
+    cursor?: UserWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: UserScalarFieldEnum | UserScalarFieldEnum[]
+  }
+
+  /**
+   * Role without action
+   */
+  export type RoleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Role
+     */
+    select?: RoleSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Role
+     */
+    omit?: RoleOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RoleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SwimmingPool
+   */
+
+  export type AggregateSwimmingPool = {
+    _count: SwimmingPoolCountAggregateOutputType | null
+    _avg: SwimmingPoolAvgAggregateOutputType | null
+    _sum: SwimmingPoolSumAggregateOutputType | null
+    _min: SwimmingPoolMinAggregateOutputType | null
+    _max: SwimmingPoolMaxAggregateOutputType | null
+  }
+
+  export type SwimmingPoolAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type SwimmingPoolSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type SwimmingPoolMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    adress: string | null
+  }
+
+  export type SwimmingPoolMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    adress: string | null
+  }
+
+  export type SwimmingPoolCountAggregateOutputType = {
+    id: number
+    name: number
+    adress: number
+    _all: number
+  }
+
+
+  export type SwimmingPoolAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type SwimmingPoolSumAggregateInputType = {
+    id?: true
+  }
+
+  export type SwimmingPoolMinAggregateInputType = {
+    id?: true
+    name?: true
+    adress?: true
+  }
+
+  export type SwimmingPoolMaxAggregateInputType = {
+    id?: true
+    name?: true
+    adress?: true
+  }
+
+  export type SwimmingPoolCountAggregateInputType = {
+    id?: true
+    name?: true
+    adress?: true
+    _all?: true
+  }
+
+  export type SwimmingPoolAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SwimmingPool to aggregate.
+     */
+    where?: SwimmingPoolWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SwimmingPools to fetch.
+     */
+    orderBy?: SwimmingPoolOrderByWithRelationInput | SwimmingPoolOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SwimmingPoolWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SwimmingPools from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SwimmingPools.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SwimmingPools
+    **/
+    _count?: true | SwimmingPoolCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SwimmingPoolAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SwimmingPoolSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SwimmingPoolMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SwimmingPoolMaxAggregateInputType
+  }
+
+  export type GetSwimmingPoolAggregateType<T extends SwimmingPoolAggregateArgs> = {
+        [P in keyof T & keyof AggregateSwimmingPool]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSwimmingPool[P]>
+      : GetScalarType<T[P], AggregateSwimmingPool[P]>
+  }
+
+
+
+
+  export type SwimmingPoolGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SwimmingPoolWhereInput
+    orderBy?: SwimmingPoolOrderByWithAggregationInput | SwimmingPoolOrderByWithAggregationInput[]
+    by: SwimmingPoolScalarFieldEnum[] | SwimmingPoolScalarFieldEnum
+    having?: SwimmingPoolScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SwimmingPoolCountAggregateInputType | true
+    _avg?: SwimmingPoolAvgAggregateInputType
+    _sum?: SwimmingPoolSumAggregateInputType
+    _min?: SwimmingPoolMinAggregateInputType
+    _max?: SwimmingPoolMaxAggregateInputType
+  }
+
+  export type SwimmingPoolGroupByOutputType = {
+    id: number
+    name: string
+    adress: string
+    _count: SwimmingPoolCountAggregateOutputType | null
+    _avg: SwimmingPoolAvgAggregateOutputType | null
+    _sum: SwimmingPoolSumAggregateOutputType | null
+    _min: SwimmingPoolMinAggregateOutputType | null
+    _max: SwimmingPoolMaxAggregateOutputType | null
+  }
+
+  type GetSwimmingPoolGroupByPayload<T extends SwimmingPoolGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SwimmingPoolGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SwimmingPoolGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SwimmingPoolGroupByOutputType[P]>
+            : GetScalarType<T[P], SwimmingPoolGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SwimmingPoolSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    adress?: boolean
+    competitions?: boolean | SwimmingPool$competitionsArgs<ExtArgs>
+    _count?: boolean | SwimmingPoolCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["swimmingPool"]>
+
+  export type SwimmingPoolSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    adress?: boolean
+  }, ExtArgs["result"]["swimmingPool"]>
+
+  export type SwimmingPoolSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    adress?: boolean
+  }, ExtArgs["result"]["swimmingPool"]>
+
+  export type SwimmingPoolSelectScalar = {
+    id?: boolean
+    name?: boolean
+    adress?: boolean
+  }
+
+  export type SwimmingPoolOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "adress", ExtArgs["result"]["swimmingPool"]>
+  export type SwimmingPoolInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    competitions?: boolean | SwimmingPool$competitionsArgs<ExtArgs>
+    _count?: boolean | SwimmingPoolCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SwimmingPoolIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type SwimmingPoolIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $SwimmingPoolPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SwimmingPool"
+    objects: {
+      competitions: Prisma.$CompetitionPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      adress: string
+    }, ExtArgs["result"]["swimmingPool"]>
+    composites: {}
+  }
+
+  type SwimmingPoolGetPayload<S extends boolean | null | undefined | SwimmingPoolDefaultArgs> = $Result.GetResult<Prisma.$SwimmingPoolPayload, S>
+
+  type SwimmingPoolCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SwimmingPoolFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SwimmingPoolCountAggregateInputType | true
+    }
+
+  export interface SwimmingPoolDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SwimmingPool'], meta: { name: 'SwimmingPool' } }
+    /**
+     * Find zero or one SwimmingPool that matches the filter.
+     * @param {SwimmingPoolFindUniqueArgs} args - Arguments to find a SwimmingPool
+     * @example
+     * // Get one SwimmingPool
+     * const swimmingPool = await prisma.swimmingPool.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SwimmingPoolFindUniqueArgs>(args: SelectSubset<T, SwimmingPoolFindUniqueArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SwimmingPool that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SwimmingPoolFindUniqueOrThrowArgs} args - Arguments to find a SwimmingPool
+     * @example
+     * // Get one SwimmingPool
+     * const swimmingPool = await prisma.swimmingPool.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SwimmingPoolFindUniqueOrThrowArgs>(args: SelectSubset<T, SwimmingPoolFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SwimmingPool that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimmingPoolFindFirstArgs} args - Arguments to find a SwimmingPool
+     * @example
+     * // Get one SwimmingPool
+     * const swimmingPool = await prisma.swimmingPool.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SwimmingPoolFindFirstArgs>(args?: SelectSubset<T, SwimmingPoolFindFirstArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SwimmingPool that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimmingPoolFindFirstOrThrowArgs} args - Arguments to find a SwimmingPool
+     * @example
+     * // Get one SwimmingPool
+     * const swimmingPool = await prisma.swimmingPool.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SwimmingPoolFindFirstOrThrowArgs>(args?: SelectSubset<T, SwimmingPoolFindFirstOrThrowArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SwimmingPools that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimmingPoolFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SwimmingPools
+     * const swimmingPools = await prisma.swimmingPool.findMany()
+     * 
+     * // Get first 10 SwimmingPools
+     * const swimmingPools = await prisma.swimmingPool.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const swimmingPoolWithIdOnly = await prisma.swimmingPool.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SwimmingPoolFindManyArgs>(args?: SelectSubset<T, SwimmingPoolFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SwimmingPool.
+     * @param {SwimmingPoolCreateArgs} args - Arguments to create a SwimmingPool.
+     * @example
+     * // Create one SwimmingPool
+     * const SwimmingPool = await prisma.swimmingPool.create({
+     *   data: {
+     *     // ... data to create a SwimmingPool
+     *   }
+     * })
+     * 
+     */
+    create<T extends SwimmingPoolCreateArgs>(args: SelectSubset<T, SwimmingPoolCreateArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SwimmingPools.
+     * @param {SwimmingPoolCreateManyArgs} args - Arguments to create many SwimmingPools.
+     * @example
+     * // Create many SwimmingPools
+     * const swimmingPool = await prisma.swimmingPool.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SwimmingPoolCreateManyArgs>(args?: SelectSubset<T, SwimmingPoolCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SwimmingPools and returns the data saved in the database.
+     * @param {SwimmingPoolCreateManyAndReturnArgs} args - Arguments to create many SwimmingPools.
+     * @example
+     * // Create many SwimmingPools
+     * const swimmingPool = await prisma.swimmingPool.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SwimmingPools and only return the `id`
+     * const swimmingPoolWithIdOnly = await prisma.swimmingPool.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SwimmingPoolCreateManyAndReturnArgs>(args?: SelectSubset<T, SwimmingPoolCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SwimmingPool.
+     * @param {SwimmingPoolDeleteArgs} args - Arguments to delete one SwimmingPool.
+     * @example
+     * // Delete one SwimmingPool
+     * const SwimmingPool = await prisma.swimmingPool.delete({
+     *   where: {
+     *     // ... filter to delete one SwimmingPool
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SwimmingPoolDeleteArgs>(args: SelectSubset<T, SwimmingPoolDeleteArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SwimmingPool.
+     * @param {SwimmingPoolUpdateArgs} args - Arguments to update one SwimmingPool.
+     * @example
+     * // Update one SwimmingPool
+     * const swimmingPool = await prisma.swimmingPool.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SwimmingPoolUpdateArgs>(args: SelectSubset<T, SwimmingPoolUpdateArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SwimmingPools.
+     * @param {SwimmingPoolDeleteManyArgs} args - Arguments to filter SwimmingPools to delete.
+     * @example
+     * // Delete a few SwimmingPools
+     * const { count } = await prisma.swimmingPool.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SwimmingPoolDeleteManyArgs>(args?: SelectSubset<T, SwimmingPoolDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SwimmingPools.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimmingPoolUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SwimmingPools
+     * const swimmingPool = await prisma.swimmingPool.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SwimmingPoolUpdateManyArgs>(args: SelectSubset<T, SwimmingPoolUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SwimmingPools and returns the data updated in the database.
+     * @param {SwimmingPoolUpdateManyAndReturnArgs} args - Arguments to update many SwimmingPools.
+     * @example
+     * // Update many SwimmingPools
+     * const swimmingPool = await prisma.swimmingPool.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SwimmingPools and only return the `id`
+     * const swimmingPoolWithIdOnly = await prisma.swimmingPool.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SwimmingPoolUpdateManyAndReturnArgs>(args: SelectSubset<T, SwimmingPoolUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SwimmingPool.
+     * @param {SwimmingPoolUpsertArgs} args - Arguments to update or create a SwimmingPool.
+     * @example
+     * // Update or create a SwimmingPool
+     * const swimmingPool = await prisma.swimmingPool.upsert({
+     *   create: {
+     *     // ... data to create a SwimmingPool
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SwimmingPool we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SwimmingPoolUpsertArgs>(args: SelectSubset<T, SwimmingPoolUpsertArgs<ExtArgs>>): Prisma__SwimmingPoolClient<$Result.GetResult<Prisma.$SwimmingPoolPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SwimmingPools.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimmingPoolCountArgs} args - Arguments to filter SwimmingPools to count.
+     * @example
+     * // Count the number of SwimmingPools
+     * const count = await prisma.swimmingPool.count({
+     *   where: {
+     *     // ... the filter for the SwimmingPools we want to count
+     *   }
+     * })
+    **/
+    count<T extends SwimmingPoolCountArgs>(
+      args?: Subset<T, SwimmingPoolCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SwimmingPoolCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SwimmingPool.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimmingPoolAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SwimmingPoolAggregateArgs>(args: Subset<T, SwimmingPoolAggregateArgs>): Prisma.PrismaPromise<GetSwimmingPoolAggregateType<T>>
+
+    /**
+     * Group by SwimmingPool.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimmingPoolGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SwimmingPoolGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SwimmingPoolGroupByArgs['orderBy'] }
+        : { orderBy?: SwimmingPoolGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SwimmingPoolGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSwimmingPoolGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SwimmingPool model
+   */
+  readonly fields: SwimmingPoolFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SwimmingPool.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SwimmingPoolClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    competitions<T extends SwimmingPool$competitionsArgs<ExtArgs> = {}>(args?: Subset<T, SwimmingPool$competitionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SwimmingPool model
+   */
+  interface SwimmingPoolFieldRefs {
+    readonly id: FieldRef<"SwimmingPool", 'Int'>
+    readonly name: FieldRef<"SwimmingPool", 'String'>
+    readonly adress: FieldRef<"SwimmingPool", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SwimmingPool findUnique
+   */
+  export type SwimmingPoolFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which SwimmingPool to fetch.
+     */
+    where: SwimmingPoolWhereUniqueInput
+  }
+
+  /**
+   * SwimmingPool findUniqueOrThrow
+   */
+  export type SwimmingPoolFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which SwimmingPool to fetch.
+     */
+    where: SwimmingPoolWhereUniqueInput
+  }
+
+  /**
+   * SwimmingPool findFirst
+   */
+  export type SwimmingPoolFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which SwimmingPool to fetch.
+     */
+    where?: SwimmingPoolWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SwimmingPools to fetch.
+     */
+    orderBy?: SwimmingPoolOrderByWithRelationInput | SwimmingPoolOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SwimmingPools.
+     */
+    cursor?: SwimmingPoolWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SwimmingPools from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SwimmingPools.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SwimmingPools.
+     */
+    distinct?: SwimmingPoolScalarFieldEnum | SwimmingPoolScalarFieldEnum[]
+  }
+
+  /**
+   * SwimmingPool findFirstOrThrow
+   */
+  export type SwimmingPoolFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which SwimmingPool to fetch.
+     */
+    where?: SwimmingPoolWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SwimmingPools to fetch.
+     */
+    orderBy?: SwimmingPoolOrderByWithRelationInput | SwimmingPoolOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SwimmingPools.
+     */
+    cursor?: SwimmingPoolWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SwimmingPools from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SwimmingPools.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SwimmingPools.
+     */
+    distinct?: SwimmingPoolScalarFieldEnum | SwimmingPoolScalarFieldEnum[]
+  }
+
+  /**
+   * SwimmingPool findMany
+   */
+  export type SwimmingPoolFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * Filter, which SwimmingPools to fetch.
+     */
+    where?: SwimmingPoolWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SwimmingPools to fetch.
+     */
+    orderBy?: SwimmingPoolOrderByWithRelationInput | SwimmingPoolOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SwimmingPools.
+     */
+    cursor?: SwimmingPoolWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SwimmingPools from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SwimmingPools.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SwimmingPools.
+     */
+    distinct?: SwimmingPoolScalarFieldEnum | SwimmingPoolScalarFieldEnum[]
+  }
+
+  /**
+   * SwimmingPool create
+   */
+  export type SwimmingPoolCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SwimmingPool.
+     */
+    data: XOR<SwimmingPoolCreateInput, SwimmingPoolUncheckedCreateInput>
+  }
+
+  /**
+   * SwimmingPool createMany
+   */
+  export type SwimmingPoolCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SwimmingPools.
+     */
+    data: SwimmingPoolCreateManyInput | SwimmingPoolCreateManyInput[]
+  }
+
+  /**
+   * SwimmingPool createManyAndReturn
+   */
+  export type SwimmingPoolCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * The data used to create many SwimmingPools.
+     */
+    data: SwimmingPoolCreateManyInput | SwimmingPoolCreateManyInput[]
+  }
+
+  /**
+   * SwimmingPool update
+   */
+  export type SwimmingPoolUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SwimmingPool.
+     */
+    data: XOR<SwimmingPoolUpdateInput, SwimmingPoolUncheckedUpdateInput>
+    /**
+     * Choose, which SwimmingPool to update.
+     */
+    where: SwimmingPoolWhereUniqueInput
+  }
+
+  /**
+   * SwimmingPool updateMany
+   */
+  export type SwimmingPoolUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SwimmingPools.
+     */
+    data: XOR<SwimmingPoolUpdateManyMutationInput, SwimmingPoolUncheckedUpdateManyInput>
+    /**
+     * Filter which SwimmingPools to update
+     */
+    where?: SwimmingPoolWhereInput
+    /**
+     * Limit how many SwimmingPools to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SwimmingPool updateManyAndReturn
+   */
+  export type SwimmingPoolUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * The data used to update SwimmingPools.
+     */
+    data: XOR<SwimmingPoolUpdateManyMutationInput, SwimmingPoolUncheckedUpdateManyInput>
+    /**
+     * Filter which SwimmingPools to update
+     */
+    where?: SwimmingPoolWhereInput
+    /**
+     * Limit how many SwimmingPools to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SwimmingPool upsert
+   */
+  export type SwimmingPoolUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SwimmingPool to update in case it exists.
+     */
+    where: SwimmingPoolWhereUniqueInput
+    /**
+     * In case the SwimmingPool found by the `where` argument doesn't exist, create a new SwimmingPool with this data.
+     */
+    create: XOR<SwimmingPoolCreateInput, SwimmingPoolUncheckedCreateInput>
+    /**
+     * In case the SwimmingPool was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SwimmingPoolUpdateInput, SwimmingPoolUncheckedUpdateInput>
+  }
+
+  /**
+   * SwimmingPool delete
+   */
+  export type SwimmingPoolDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+    /**
+     * Filter which SwimmingPool to delete.
+     */
+    where: SwimmingPoolWhereUniqueInput
+  }
+
+  /**
+   * SwimmingPool deleteMany
+   */
+  export type SwimmingPoolDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SwimmingPools to delete
+     */
+    where?: SwimmingPoolWhereInput
+    /**
+     * Limit how many SwimmingPools to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SwimmingPool.competitions
+   */
+  export type SwimmingPool$competitionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competition
+     */
+    select?: CompetitionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competition
+     */
+    omit?: CompetitionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitionInclude<ExtArgs> | null
+    where?: CompetitionWhereInput
+    orderBy?: CompetitionOrderByWithRelationInput | CompetitionOrderByWithRelationInput[]
+    cursor?: CompetitionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CompetitionScalarFieldEnum | CompetitionScalarFieldEnum[]
+  }
+
+  /**
+   * SwimmingPool without action
+   */
+  export type SwimmingPoolDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SwimmingPool
+     */
+    select?: SwimmingPoolSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SwimmingPool
+     */
+    omit?: SwimmingPoolOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimmingPoolInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Swim
+   */
+
+  export type AggregateSwim = {
+    _count: SwimCountAggregateOutputType | null
+    _avg: SwimAvgAggregateOutputType | null
+    _sum: SwimSumAggregateOutputType | null
+    _min: SwimMinAggregateOutputType | null
+    _max: SwimMaxAggregateOutputType | null
+  }
+
+  export type SwimAvgAggregateOutputType = {
+    id: number | null
+    competitionId: number | null
+  }
+
+  export type SwimSumAggregateOutputType = {
+    id: number | null
+    competitionId: number | null
+  }
+
+  export type SwimMinAggregateOutputType = {
+    id: number | null
+    event: string | null
+    time: string | null
+    competitionId: number | null
+  }
+
+  export type SwimMaxAggregateOutputType = {
+    id: number | null
+    event: string | null
+    time: string | null
+    competitionId: number | null
+  }
+
+  export type SwimCountAggregateOutputType = {
+    id: number
+    event: number
+    time: number
+    competitionId: number
+    _all: number
+  }
+
+
+  export type SwimAvgAggregateInputType = {
+    id?: true
+    competitionId?: true
+  }
+
+  export type SwimSumAggregateInputType = {
+    id?: true
+    competitionId?: true
+  }
+
+  export type SwimMinAggregateInputType = {
+    id?: true
+    event?: true
+    time?: true
+    competitionId?: true
+  }
+
+  export type SwimMaxAggregateInputType = {
+    id?: true
+    event?: true
+    time?: true
+    competitionId?: true
+  }
+
+  export type SwimCountAggregateInputType = {
+    id?: true
+    event?: true
+    time?: true
+    competitionId?: true
+    _all?: true
+  }
+
+  export type SwimAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Swim to aggregate.
+     */
+    where?: SwimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Swims to fetch.
+     */
+    orderBy?: SwimOrderByWithRelationInput | SwimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SwimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Swims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Swims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Swims
+    **/
+    _count?: true | SwimCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SwimAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SwimSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SwimMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SwimMaxAggregateInputType
+  }
+
+  export type GetSwimAggregateType<T extends SwimAggregateArgs> = {
+        [P in keyof T & keyof AggregateSwim]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSwim[P]>
+      : GetScalarType<T[P], AggregateSwim[P]>
+  }
+
+
+
+
+  export type SwimGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SwimWhereInput
+    orderBy?: SwimOrderByWithAggregationInput | SwimOrderByWithAggregationInput[]
+    by: SwimScalarFieldEnum[] | SwimScalarFieldEnum
+    having?: SwimScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SwimCountAggregateInputType | true
+    _avg?: SwimAvgAggregateInputType
+    _sum?: SwimSumAggregateInputType
+    _min?: SwimMinAggregateInputType
+    _max?: SwimMaxAggregateInputType
+  }
+
+  export type SwimGroupByOutputType = {
+    id: number
+    event: string
+    time: string
+    competitionId: number | null
+    _count: SwimCountAggregateOutputType | null
+    _avg: SwimAvgAggregateOutputType | null
+    _sum: SwimSumAggregateOutputType | null
+    _min: SwimMinAggregateOutputType | null
+    _max: SwimMaxAggregateOutputType | null
+  }
+
+  type GetSwimGroupByPayload<T extends SwimGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SwimGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SwimGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SwimGroupByOutputType[P]>
+            : GetScalarType<T[P], SwimGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SwimSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    event?: boolean
+    time?: boolean
+    competitionId?: boolean
+    competition?: boolean | Swim$competitionArgs<ExtArgs>
+  }, ExtArgs["result"]["swim"]>
+
+  export type SwimSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    event?: boolean
+    time?: boolean
+    competitionId?: boolean
+    competition?: boolean | Swim$competitionArgs<ExtArgs>
+  }, ExtArgs["result"]["swim"]>
+
+  export type SwimSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    event?: boolean
+    time?: boolean
+    competitionId?: boolean
+    competition?: boolean | Swim$competitionArgs<ExtArgs>
+  }, ExtArgs["result"]["swim"]>
+
+  export type SwimSelectScalar = {
+    id?: boolean
+    event?: boolean
+    time?: boolean
+    competitionId?: boolean
+  }
+
+  export type SwimOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "event" | "time" | "competitionId", ExtArgs["result"]["swim"]>
+  export type SwimInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    competition?: boolean | Swim$competitionArgs<ExtArgs>
+  }
+  export type SwimIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    competition?: boolean | Swim$competitionArgs<ExtArgs>
+  }
+  export type SwimIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    competition?: boolean | Swim$competitionArgs<ExtArgs>
+  }
+
+  export type $SwimPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Swim"
+    objects: {
+      competition: Prisma.$CompetitionPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      event: string
+      time: string
+      competitionId: number | null
+    }, ExtArgs["result"]["swim"]>
+    composites: {}
+  }
+
+  type SwimGetPayload<S extends boolean | null | undefined | SwimDefaultArgs> = $Result.GetResult<Prisma.$SwimPayload, S>
+
+  type SwimCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SwimFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SwimCountAggregateInputType | true
+    }
+
+  export interface SwimDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Swim'], meta: { name: 'Swim' } }
+    /**
+     * Find zero or one Swim that matches the filter.
+     * @param {SwimFindUniqueArgs} args - Arguments to find a Swim
+     * @example
+     * // Get one Swim
+     * const swim = await prisma.swim.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SwimFindUniqueArgs>(args: SelectSubset<T, SwimFindUniqueArgs<ExtArgs>>): Prisma__SwimClient<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Swim that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SwimFindUniqueOrThrowArgs} args - Arguments to find a Swim
+     * @example
+     * // Get one Swim
+     * const swim = await prisma.swim.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SwimFindUniqueOrThrowArgs>(args: SelectSubset<T, SwimFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SwimClient<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Swim that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimFindFirstArgs} args - Arguments to find a Swim
+     * @example
+     * // Get one Swim
+     * const swim = await prisma.swim.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SwimFindFirstArgs>(args?: SelectSubset<T, SwimFindFirstArgs<ExtArgs>>): Prisma__SwimClient<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Swim that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimFindFirstOrThrowArgs} args - Arguments to find a Swim
+     * @example
+     * // Get one Swim
+     * const swim = await prisma.swim.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SwimFindFirstOrThrowArgs>(args?: SelectSubset<T, SwimFindFirstOrThrowArgs<ExtArgs>>): Prisma__SwimClient<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Swims that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Swims
+     * const swims = await prisma.swim.findMany()
+     * 
+     * // Get first 10 Swims
+     * const swims = await prisma.swim.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const swimWithIdOnly = await prisma.swim.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SwimFindManyArgs>(args?: SelectSubset<T, SwimFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Swim.
+     * @param {SwimCreateArgs} args - Arguments to create a Swim.
+     * @example
+     * // Create one Swim
+     * const Swim = await prisma.swim.create({
+     *   data: {
+     *     // ... data to create a Swim
+     *   }
+     * })
+     * 
+     */
+    create<T extends SwimCreateArgs>(args: SelectSubset<T, SwimCreateArgs<ExtArgs>>): Prisma__SwimClient<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Swims.
+     * @param {SwimCreateManyArgs} args - Arguments to create many Swims.
+     * @example
+     * // Create many Swims
+     * const swim = await prisma.swim.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SwimCreateManyArgs>(args?: SelectSubset<T, SwimCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Swims and returns the data saved in the database.
+     * @param {SwimCreateManyAndReturnArgs} args - Arguments to create many Swims.
+     * @example
+     * // Create many Swims
+     * const swim = await prisma.swim.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Swims and only return the `id`
+     * const swimWithIdOnly = await prisma.swim.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SwimCreateManyAndReturnArgs>(args?: SelectSubset<T, SwimCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Swim.
+     * @param {SwimDeleteArgs} args - Arguments to delete one Swim.
+     * @example
+     * // Delete one Swim
+     * const Swim = await prisma.swim.delete({
+     *   where: {
+     *     // ... filter to delete one Swim
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SwimDeleteArgs>(args: SelectSubset<T, SwimDeleteArgs<ExtArgs>>): Prisma__SwimClient<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Swim.
+     * @param {SwimUpdateArgs} args - Arguments to update one Swim.
+     * @example
+     * // Update one Swim
+     * const swim = await prisma.swim.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SwimUpdateArgs>(args: SelectSubset<T, SwimUpdateArgs<ExtArgs>>): Prisma__SwimClient<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Swims.
+     * @param {SwimDeleteManyArgs} args - Arguments to filter Swims to delete.
+     * @example
+     * // Delete a few Swims
+     * const { count } = await prisma.swim.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SwimDeleteManyArgs>(args?: SelectSubset<T, SwimDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Swims.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Swims
+     * const swim = await prisma.swim.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SwimUpdateManyArgs>(args: SelectSubset<T, SwimUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Swims and returns the data updated in the database.
+     * @param {SwimUpdateManyAndReturnArgs} args - Arguments to update many Swims.
+     * @example
+     * // Update many Swims
+     * const swim = await prisma.swim.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Swims and only return the `id`
+     * const swimWithIdOnly = await prisma.swim.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SwimUpdateManyAndReturnArgs>(args: SelectSubset<T, SwimUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Swim.
+     * @param {SwimUpsertArgs} args - Arguments to update or create a Swim.
+     * @example
+     * // Update or create a Swim
+     * const swim = await prisma.swim.upsert({
+     *   create: {
+     *     // ... data to create a Swim
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Swim we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SwimUpsertArgs>(args: SelectSubset<T, SwimUpsertArgs<ExtArgs>>): Prisma__SwimClient<$Result.GetResult<Prisma.$SwimPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Swims.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimCountArgs} args - Arguments to filter Swims to count.
+     * @example
+     * // Count the number of Swims
+     * const count = await prisma.swim.count({
+     *   where: {
+     *     // ... the filter for the Swims we want to count
+     *   }
+     * })
+    **/
+    count<T extends SwimCountArgs>(
+      args?: Subset<T, SwimCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SwimCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Swim.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SwimAggregateArgs>(args: Subset<T, SwimAggregateArgs>): Prisma.PrismaPromise<GetSwimAggregateType<T>>
+
+    /**
+     * Group by Swim.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SwimGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SwimGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SwimGroupByArgs['orderBy'] }
+        : { orderBy?: SwimGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SwimGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSwimGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Swim model
+   */
+  readonly fields: SwimFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Swim.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SwimClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    competition<T extends Swim$competitionArgs<ExtArgs> = {}>(args?: Subset<T, Swim$competitionArgs<ExtArgs>>): Prisma__CompetitionClient<$Result.GetResult<Prisma.$CompetitionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Swim model
+   */
+  interface SwimFieldRefs {
+    readonly id: FieldRef<"Swim", 'Int'>
+    readonly event: FieldRef<"Swim", 'String'>
+    readonly time: FieldRef<"Swim", 'String'>
+    readonly competitionId: FieldRef<"Swim", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Swim findUnique
+   */
+  export type SwimFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * Filter, which Swim to fetch.
+     */
+    where: SwimWhereUniqueInput
+  }
+
+  /**
+   * Swim findUniqueOrThrow
+   */
+  export type SwimFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * Filter, which Swim to fetch.
+     */
+    where: SwimWhereUniqueInput
+  }
+
+  /**
+   * Swim findFirst
+   */
+  export type SwimFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * Filter, which Swim to fetch.
+     */
+    where?: SwimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Swims to fetch.
+     */
+    orderBy?: SwimOrderByWithRelationInput | SwimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Swims.
+     */
+    cursor?: SwimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Swims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Swims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Swims.
+     */
+    distinct?: SwimScalarFieldEnum | SwimScalarFieldEnum[]
+  }
+
+  /**
+   * Swim findFirstOrThrow
+   */
+  export type SwimFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * Filter, which Swim to fetch.
+     */
+    where?: SwimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Swims to fetch.
+     */
+    orderBy?: SwimOrderByWithRelationInput | SwimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Swims.
+     */
+    cursor?: SwimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Swims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Swims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Swims.
+     */
+    distinct?: SwimScalarFieldEnum | SwimScalarFieldEnum[]
+  }
+
+  /**
+   * Swim findMany
+   */
+  export type SwimFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * Filter, which Swims to fetch.
+     */
+    where?: SwimWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Swims to fetch.
+     */
+    orderBy?: SwimOrderByWithRelationInput | SwimOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Swims.
+     */
+    cursor?: SwimWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Swims from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Swims.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Swims.
+     */
+    distinct?: SwimScalarFieldEnum | SwimScalarFieldEnum[]
+  }
+
+  /**
+   * Swim create
+   */
+  export type SwimCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Swim.
+     */
+    data: XOR<SwimCreateInput, SwimUncheckedCreateInput>
+  }
+
+  /**
+   * Swim createMany
+   */
+  export type SwimCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Swims.
+     */
+    data: SwimCreateManyInput | SwimCreateManyInput[]
+  }
+
+  /**
+   * Swim createManyAndReturn
+   */
+  export type SwimCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * The data used to create many Swims.
+     */
+    data: SwimCreateManyInput | SwimCreateManyInput[]
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Swim update
+   */
+  export type SwimUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Swim.
+     */
+    data: XOR<SwimUpdateInput, SwimUncheckedUpdateInput>
+    /**
+     * Choose, which Swim to update.
+     */
+    where: SwimWhereUniqueInput
+  }
+
+  /**
+   * Swim updateMany
+   */
+  export type SwimUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Swims.
+     */
+    data: XOR<SwimUpdateManyMutationInput, SwimUncheckedUpdateManyInput>
+    /**
+     * Filter which Swims to update
+     */
+    where?: SwimWhereInput
+    /**
+     * Limit how many Swims to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Swim updateManyAndReturn
+   */
+  export type SwimUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * The data used to update Swims.
+     */
+    data: XOR<SwimUpdateManyMutationInput, SwimUncheckedUpdateManyInput>
+    /**
+     * Filter which Swims to update
+     */
+    where?: SwimWhereInput
+    /**
+     * Limit how many Swims to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Swim upsert
+   */
+  export type SwimUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Swim to update in case it exists.
+     */
+    where: SwimWhereUniqueInput
+    /**
+     * In case the Swim found by the `where` argument doesn't exist, create a new Swim with this data.
+     */
+    create: XOR<SwimCreateInput, SwimUncheckedCreateInput>
+    /**
+     * In case the Swim was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SwimUpdateInput, SwimUncheckedUpdateInput>
+  }
+
+  /**
+   * Swim delete
+   */
+  export type SwimDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
+    /**
+     * Filter which Swim to delete.
+     */
+    where: SwimWhereUniqueInput
+  }
+
+  /**
+   * Swim deleteMany
+   */
+  export type SwimDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Swims to delete
+     */
+    where?: SwimWhereInput
+    /**
+     * Limit how many Swims to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Swim.competition
+   */
+  export type Swim$competitionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Competition
+     */
+    select?: CompetitionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Competition
+     */
+    omit?: CompetitionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompetitionInclude<ExtArgs> | null
+    where?: CompetitionWhereInput
+  }
+
+  /**
+   * Swim without action
+   */
+  export type SwimDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Swim
+     */
+    select?: SwimSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Swim
+     */
+    omit?: SwimOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SwimInclude<ExtArgs> | null
   }
 
 
@@ -3168,20 +6900,51 @@ export namespace Prisma {
   export const UserScalarFieldEnum: {
     id: 'id',
     email: 'email',
-    name: 'name'
+    name: 'name',
+    telephone: 'telephone',
+    roleId: 'roleId'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
-  export const PostScalarFieldEnum: {
+  export const CompetitionScalarFieldEnum: {
     id: 'id',
-    title: 'title',
-    content: 'content',
-    authorId: 'authorId'
+    time: 'time',
+    age: 'age',
+    status: 'status',
+    date: 'date',
+    swimmingPoolId: 'swimmingPoolId'
   };
 
-  export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
+  export type CompetitionScalarFieldEnum = (typeof CompetitionScalarFieldEnum)[keyof typeof CompetitionScalarFieldEnum]
+
+
+  export const RoleScalarFieldEnum: {
+    id: 'id',
+    role: 'role'
+  };
+
+  export type RoleScalarFieldEnum = (typeof RoleScalarFieldEnum)[keyof typeof RoleScalarFieldEnum]
+
+
+  export const SwimmingPoolScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    adress: 'adress'
+  };
+
+  export type SwimmingPoolScalarFieldEnum = (typeof SwimmingPoolScalarFieldEnum)[keyof typeof SwimmingPoolScalarFieldEnum]
+
+
+  export const SwimScalarFieldEnum: {
+    id: 'id',
+    event: 'event',
+    time: 'time',
+    competitionId: 'competitionId'
+  };
+
+  export type SwimScalarFieldEnum = (typeof SwimScalarFieldEnum)[keyof typeof SwimScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -3236,14 +6999,20 @@ export namespace Prisma {
     id?: IntFilter<"User"> | number
     email?: StringFilter<"User"> | string
     name?: StringFilter<"User"> | string
-    posts?: PostListRelationFilter
+    telephone?: StringFilter<"User"> | string
+    roleId?: IntFilter<"User"> | number
+    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
+    competitions?: CompetitionListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
-    posts?: PostOrderByRelationAggregateInput
+    telephone?: SortOrder
+    roleId?: SortOrder
+    role?: RoleOrderByWithRelationInput
+    competitions?: CompetitionOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -3253,13 +7022,18 @@ export namespace Prisma {
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringFilter<"User"> | string
-    posts?: PostListRelationFilter
+    telephone?: StringFilter<"User"> | string
+    roleId?: IntFilter<"User"> | number
+    role?: XOR<RoleScalarRelationFilter, RoleWhereInput>
+    competitions?: CompetitionListRelationFilter
   }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    telephone?: SortOrder
+    roleId?: SortOrder
     _count?: UserCountOrderByAggregateInput
     _avg?: UserAvgOrderByAggregateInput
     _max?: UserMaxOrderByAggregateInput
@@ -3274,146 +7048,462 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"User"> | number
     email?: StringWithAggregatesFilter<"User"> | string
     name?: StringWithAggregatesFilter<"User"> | string
+    telephone?: StringWithAggregatesFilter<"User"> | string
+    roleId?: IntWithAggregatesFilter<"User"> | number
   }
 
-  export type PostWhereInput = {
-    AND?: PostWhereInput | PostWhereInput[]
-    OR?: PostWhereInput[]
-    NOT?: PostWhereInput | PostWhereInput[]
-    id?: IntFilter<"Post"> | number
-    title?: StringFilter<"Post"> | string
-    content?: StringNullableFilter<"Post"> | string | null
-    authorId?: IntFilter<"Post"> | number
+  export type CompetitionWhereInput = {
+    AND?: CompetitionWhereInput | CompetitionWhereInput[]
+    OR?: CompetitionWhereInput[]
+    NOT?: CompetitionWhereInput | CompetitionWhereInput[]
+    id?: IntFilter<"Competition"> | number
+    time?: StringFilter<"Competition"> | string
+    age?: StringFilter<"Competition"> | string
+    status?: StringFilter<"Competition"> | string
+    date?: StringFilter<"Competition"> | string
+    swimmingPoolId?: IntFilter<"Competition"> | number
+    swimmingPool?: XOR<SwimmingPoolScalarRelationFilter, SwimmingPoolWhereInput>
     author?: XOR<UserScalarRelationFilter, UserWhereInput>
+    swims?: SwimListRelationFilter
   }
 
-  export type PostOrderByWithRelationInput = {
+  export type CompetitionOrderByWithRelationInput = {
     id?: SortOrder
-    title?: SortOrder
-    content?: SortOrderInput | SortOrder
-    authorId?: SortOrder
+    time?: SortOrder
+    age?: SortOrder
+    status?: SortOrder
+    date?: SortOrder
+    swimmingPoolId?: SortOrder
+    swimmingPool?: SwimmingPoolOrderByWithRelationInput
     author?: UserOrderByWithRelationInput
+    swims?: SwimOrderByRelationAggregateInput
   }
 
-  export type PostWhereUniqueInput = Prisma.AtLeast<{
+  export type CompetitionWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    AND?: PostWhereInput | PostWhereInput[]
-    OR?: PostWhereInput[]
-    NOT?: PostWhereInput | PostWhereInput[]
-    title?: StringFilter<"Post"> | string
-    content?: StringNullableFilter<"Post"> | string | null
-    authorId?: IntFilter<"Post"> | number
+    AND?: CompetitionWhereInput | CompetitionWhereInput[]
+    OR?: CompetitionWhereInput[]
+    NOT?: CompetitionWhereInput | CompetitionWhereInput[]
+    time?: StringFilter<"Competition"> | string
+    age?: StringFilter<"Competition"> | string
+    status?: StringFilter<"Competition"> | string
+    date?: StringFilter<"Competition"> | string
+    swimmingPoolId?: IntFilter<"Competition"> | number
+    swimmingPool?: XOR<SwimmingPoolScalarRelationFilter, SwimmingPoolWhereInput>
     author?: XOR<UserScalarRelationFilter, UserWhereInput>
+    swims?: SwimListRelationFilter
   }, "id">
 
-  export type PostOrderByWithAggregationInput = {
+  export type CompetitionOrderByWithAggregationInput = {
     id?: SortOrder
-    title?: SortOrder
-    content?: SortOrderInput | SortOrder
-    authorId?: SortOrder
-    _count?: PostCountOrderByAggregateInput
-    _avg?: PostAvgOrderByAggregateInput
-    _max?: PostMaxOrderByAggregateInput
-    _min?: PostMinOrderByAggregateInput
-    _sum?: PostSumOrderByAggregateInput
+    time?: SortOrder
+    age?: SortOrder
+    status?: SortOrder
+    date?: SortOrder
+    swimmingPoolId?: SortOrder
+    _count?: CompetitionCountOrderByAggregateInput
+    _avg?: CompetitionAvgOrderByAggregateInput
+    _max?: CompetitionMaxOrderByAggregateInput
+    _min?: CompetitionMinOrderByAggregateInput
+    _sum?: CompetitionSumOrderByAggregateInput
   }
 
-  export type PostScalarWhereWithAggregatesInput = {
-    AND?: PostScalarWhereWithAggregatesInput | PostScalarWhereWithAggregatesInput[]
-    OR?: PostScalarWhereWithAggregatesInput[]
-    NOT?: PostScalarWhereWithAggregatesInput | PostScalarWhereWithAggregatesInput[]
-    id?: IntWithAggregatesFilter<"Post"> | number
-    title?: StringWithAggregatesFilter<"Post"> | string
-    content?: StringNullableWithAggregatesFilter<"Post"> | string | null
-    authorId?: IntWithAggregatesFilter<"Post"> | number
+  export type CompetitionScalarWhereWithAggregatesInput = {
+    AND?: CompetitionScalarWhereWithAggregatesInput | CompetitionScalarWhereWithAggregatesInput[]
+    OR?: CompetitionScalarWhereWithAggregatesInput[]
+    NOT?: CompetitionScalarWhereWithAggregatesInput | CompetitionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Competition"> | number
+    time?: StringWithAggregatesFilter<"Competition"> | string
+    age?: StringWithAggregatesFilter<"Competition"> | string
+    status?: StringWithAggregatesFilter<"Competition"> | string
+    date?: StringWithAggregatesFilter<"Competition"> | string
+    swimmingPoolId?: IntWithAggregatesFilter<"Competition"> | number
+  }
+
+  export type RoleWhereInput = {
+    AND?: RoleWhereInput | RoleWhereInput[]
+    OR?: RoleWhereInput[]
+    NOT?: RoleWhereInput | RoleWhereInput[]
+    id?: IntFilter<"Role"> | number
+    role?: StringFilter<"Role"> | string
+    users?: UserListRelationFilter
+  }
+
+  export type RoleOrderByWithRelationInput = {
+    id?: SortOrder
+    role?: SortOrder
+    users?: UserOrderByRelationAggregateInput
+  }
+
+  export type RoleWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: RoleWhereInput | RoleWhereInput[]
+    OR?: RoleWhereInput[]
+    NOT?: RoleWhereInput | RoleWhereInput[]
+    role?: StringFilter<"Role"> | string
+    users?: UserListRelationFilter
+  }, "id">
+
+  export type RoleOrderByWithAggregationInput = {
+    id?: SortOrder
+    role?: SortOrder
+    _count?: RoleCountOrderByAggregateInput
+    _avg?: RoleAvgOrderByAggregateInput
+    _max?: RoleMaxOrderByAggregateInput
+    _min?: RoleMinOrderByAggregateInput
+    _sum?: RoleSumOrderByAggregateInput
+  }
+
+  export type RoleScalarWhereWithAggregatesInput = {
+    AND?: RoleScalarWhereWithAggregatesInput | RoleScalarWhereWithAggregatesInput[]
+    OR?: RoleScalarWhereWithAggregatesInput[]
+    NOT?: RoleScalarWhereWithAggregatesInput | RoleScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Role"> | number
+    role?: StringWithAggregatesFilter<"Role"> | string
+  }
+
+  export type SwimmingPoolWhereInput = {
+    AND?: SwimmingPoolWhereInput | SwimmingPoolWhereInput[]
+    OR?: SwimmingPoolWhereInput[]
+    NOT?: SwimmingPoolWhereInput | SwimmingPoolWhereInput[]
+    id?: IntFilter<"SwimmingPool"> | number
+    name?: StringFilter<"SwimmingPool"> | string
+    adress?: StringFilter<"SwimmingPool"> | string
+    competitions?: CompetitionListRelationFilter
+  }
+
+  export type SwimmingPoolOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    adress?: SortOrder
+    competitions?: CompetitionOrderByRelationAggregateInput
+  }
+
+  export type SwimmingPoolWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: SwimmingPoolWhereInput | SwimmingPoolWhereInput[]
+    OR?: SwimmingPoolWhereInput[]
+    NOT?: SwimmingPoolWhereInput | SwimmingPoolWhereInput[]
+    name?: StringFilter<"SwimmingPool"> | string
+    adress?: StringFilter<"SwimmingPool"> | string
+    competitions?: CompetitionListRelationFilter
+  }, "id">
+
+  export type SwimmingPoolOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    adress?: SortOrder
+    _count?: SwimmingPoolCountOrderByAggregateInput
+    _avg?: SwimmingPoolAvgOrderByAggregateInput
+    _max?: SwimmingPoolMaxOrderByAggregateInput
+    _min?: SwimmingPoolMinOrderByAggregateInput
+    _sum?: SwimmingPoolSumOrderByAggregateInput
+  }
+
+  export type SwimmingPoolScalarWhereWithAggregatesInput = {
+    AND?: SwimmingPoolScalarWhereWithAggregatesInput | SwimmingPoolScalarWhereWithAggregatesInput[]
+    OR?: SwimmingPoolScalarWhereWithAggregatesInput[]
+    NOT?: SwimmingPoolScalarWhereWithAggregatesInput | SwimmingPoolScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"SwimmingPool"> | number
+    name?: StringWithAggregatesFilter<"SwimmingPool"> | string
+    adress?: StringWithAggregatesFilter<"SwimmingPool"> | string
+  }
+
+  export type SwimWhereInput = {
+    AND?: SwimWhereInput | SwimWhereInput[]
+    OR?: SwimWhereInput[]
+    NOT?: SwimWhereInput | SwimWhereInput[]
+    id?: IntFilter<"Swim"> | number
+    event?: StringFilter<"Swim"> | string
+    time?: StringFilter<"Swim"> | string
+    competitionId?: IntNullableFilter<"Swim"> | number | null
+    competition?: XOR<CompetitionNullableScalarRelationFilter, CompetitionWhereInput> | null
+  }
+
+  export type SwimOrderByWithRelationInput = {
+    id?: SortOrder
+    event?: SortOrder
+    time?: SortOrder
+    competitionId?: SortOrderInput | SortOrder
+    competition?: CompetitionOrderByWithRelationInput
+  }
+
+  export type SwimWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: SwimWhereInput | SwimWhereInput[]
+    OR?: SwimWhereInput[]
+    NOT?: SwimWhereInput | SwimWhereInput[]
+    event?: StringFilter<"Swim"> | string
+    time?: StringFilter<"Swim"> | string
+    competitionId?: IntNullableFilter<"Swim"> | number | null
+    competition?: XOR<CompetitionNullableScalarRelationFilter, CompetitionWhereInput> | null
+  }, "id">
+
+  export type SwimOrderByWithAggregationInput = {
+    id?: SortOrder
+    event?: SortOrder
+    time?: SortOrder
+    competitionId?: SortOrderInput | SortOrder
+    _count?: SwimCountOrderByAggregateInput
+    _avg?: SwimAvgOrderByAggregateInput
+    _max?: SwimMaxOrderByAggregateInput
+    _min?: SwimMinOrderByAggregateInput
+    _sum?: SwimSumOrderByAggregateInput
+  }
+
+  export type SwimScalarWhereWithAggregatesInput = {
+    AND?: SwimScalarWhereWithAggregatesInput | SwimScalarWhereWithAggregatesInput[]
+    OR?: SwimScalarWhereWithAggregatesInput[]
+    NOT?: SwimScalarWhereWithAggregatesInput | SwimScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"Swim"> | number
+    event?: StringWithAggregatesFilter<"Swim"> | string
+    time?: StringWithAggregatesFilter<"Swim"> | string
+    competitionId?: IntNullableWithAggregatesFilter<"Swim"> | number | null
   }
 
   export type UserCreateInput = {
     email: string
     name: string
-    posts?: PostCreateNestedManyWithoutAuthorInput
+    telephone: string
+    role: RoleCreateNestedOneWithoutUsersInput
+    competitions?: CompetitionCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUncheckedCreateInput = {
     id?: number
     email: string
     name: string
-    posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
+    telephone: string
+    roleId: number
+    competitions?: CompetitionUncheckedCreateNestedManyWithoutAuthorInput
   }
 
   export type UserUpdateInput = {
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    posts?: PostUpdateManyWithoutAuthorNestedInput
+    telephone?: StringFieldUpdateOperationsInput | string
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+    competitions?: CompetitionUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
-    posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
+    telephone?: StringFieldUpdateOperationsInput | string
+    roleId?: IntFieldUpdateOperationsInput | number
+    competitions?: CompetitionUncheckedUpdateManyWithoutAuthorNestedInput
   }
 
   export type UserCreateManyInput = {
     id?: number
     email: string
     name: string
+    telephone: string
+    roleId: number
   }
 
   export type UserUpdateManyMutationInput = {
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
   }
 
   export type UserUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     email?: StringFieldUpdateOperationsInput | string
     name?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    roleId?: IntFieldUpdateOperationsInput | number
   }
 
-  export type PostCreateInput = {
-    title: string
-    content?: string | null
-    author: UserCreateNestedOneWithoutPostsInput
+  export type CompetitionCreateInput = {
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPool: SwimmingPoolCreateNestedOneWithoutCompetitionsInput
+    author?: UserCreateNestedOneWithoutCompetitionsInput
+    swims?: SwimCreateNestedManyWithoutCompetitionInput
   }
 
-  export type PostUncheckedCreateInput = {
+  export type CompetitionUncheckedCreateInput = {
     id?: number
-    title: string
-    content?: string | null
-    authorId: number
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPoolId: number
+    swims?: SwimUncheckedCreateNestedManyWithoutCompetitionInput
   }
 
-  export type PostUpdateInput = {
-    title?: StringFieldUpdateOperationsInput | string
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    author?: UserUpdateOneRequiredWithoutPostsNestedInput
+  export type CompetitionUpdateInput = {
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swimmingPool?: SwimmingPoolUpdateOneRequiredWithoutCompetitionsNestedInput
+    author?: UserUpdateOneRequiredWithoutCompetitionsNestedInput
+    swims?: SwimUpdateManyWithoutCompetitionNestedInput
   }
 
-  export type PostUncheckedUpdateInput = {
+  export type CompetitionUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    title?: StringFieldUpdateOperationsInput | string
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    authorId?: IntFieldUpdateOperationsInput | number
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swimmingPoolId?: IntFieldUpdateOperationsInput | number
+    swims?: SwimUncheckedUpdateManyWithoutCompetitionNestedInput
   }
 
-  export type PostCreateManyInput = {
+  export type CompetitionCreateManyInput = {
     id?: number
-    title: string
-    content?: string | null
-    authorId: number
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPoolId: number
   }
 
-  export type PostUpdateManyMutationInput = {
-    title?: StringFieldUpdateOperationsInput | string
-    content?: NullableStringFieldUpdateOperationsInput | string | null
+  export type CompetitionUpdateManyMutationInput = {
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
   }
 
-  export type PostUncheckedUpdateManyInput = {
+  export type CompetitionUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    title?: StringFieldUpdateOperationsInput | string
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    authorId?: IntFieldUpdateOperationsInput | number
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swimmingPoolId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type RoleCreateInput = {
+    role: string
+    users?: UserCreateNestedManyWithoutRoleInput
+  }
+
+  export type RoleUncheckedCreateInput = {
+    id?: number
+    role: string
+    users?: UserUncheckedCreateNestedManyWithoutRoleInput
+  }
+
+  export type RoleUpdateInput = {
+    role?: StringFieldUpdateOperationsInput | string
+    users?: UserUpdateManyWithoutRoleNestedInput
+  }
+
+  export type RoleUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    role?: StringFieldUpdateOperationsInput | string
+    users?: UserUncheckedUpdateManyWithoutRoleNestedInput
+  }
+
+  export type RoleCreateManyInput = {
+    id?: number
+    role: string
+  }
+
+  export type RoleUpdateManyMutationInput = {
+    role?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type RoleUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    role?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SwimmingPoolCreateInput = {
+    name: string
+    adress: string
+    competitions?: CompetitionCreateNestedManyWithoutSwimmingPoolInput
+  }
+
+  export type SwimmingPoolUncheckedCreateInput = {
+    id?: number
+    name: string
+    adress: string
+    competitions?: CompetitionUncheckedCreateNestedManyWithoutSwimmingPoolInput
+  }
+
+  export type SwimmingPoolUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    adress?: StringFieldUpdateOperationsInput | string
+    competitions?: CompetitionUpdateManyWithoutSwimmingPoolNestedInput
+  }
+
+  export type SwimmingPoolUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    adress?: StringFieldUpdateOperationsInput | string
+    competitions?: CompetitionUncheckedUpdateManyWithoutSwimmingPoolNestedInput
+  }
+
+  export type SwimmingPoolCreateManyInput = {
+    id?: number
+    name: string
+    adress: string
+  }
+
+  export type SwimmingPoolUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    adress?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SwimmingPoolUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    adress?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SwimCreateInput = {
+    event: string
+    time: string
+    competition?: CompetitionCreateNestedOneWithoutSwimsInput
+  }
+
+  export type SwimUncheckedCreateInput = {
+    id?: number
+    event: string
+    time: string
+    competitionId?: number | null
+  }
+
+  export type SwimUpdateInput = {
+    event?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    competition?: CompetitionUpdateOneWithoutSwimsNestedInput
+  }
+
+  export type SwimUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    event?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    competitionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type SwimCreateManyInput = {
+    id?: number
+    event: string
+    time: string
+    competitionId?: number | null
+  }
+
+  export type SwimUpdateManyMutationInput = {
+    event?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SwimUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    event?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+    competitionId?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -3441,13 +7531,18 @@ export namespace Prisma {
     not?: NestedStringFilter<$PrismaModel> | string
   }
 
-  export type PostListRelationFilter = {
-    every?: PostWhereInput
-    some?: PostWhereInput
-    none?: PostWhereInput
+  export type RoleScalarRelationFilter = {
+    is?: RoleWhereInput
+    isNot?: RoleWhereInput
   }
 
-  export type PostOrderByRelationAggregateInput = {
+  export type CompetitionListRelationFilter = {
+    every?: CompetitionWhereInput
+    some?: CompetitionWhereInput
+    none?: CompetitionWhereInput
+  }
+
+  export type CompetitionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -3455,26 +7550,34 @@ export namespace Prisma {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    telephone?: SortOrder
+    roleId?: SortOrder
   }
 
   export type UserAvgOrderByAggregateInput = {
     id?: SortOrder
+    roleId?: SortOrder
   }
 
   export type UserMaxOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    telephone?: SortOrder
+    roleId?: SortOrder
   }
 
   export type UserMinOrderByAggregateInput = {
     id?: SortOrder
     email?: SortOrder
     name?: SortOrder
+    telephone?: SortOrder
+    roleId?: SortOrder
   }
 
   export type UserSumOrderByAggregateInput = {
     id?: SortOrder
+    roleId?: SortOrder
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -3510,18 +7613,9 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type StringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
+  export type SwimmingPoolScalarRelationFilter = {
+    is?: SwimmingPoolWhereInput
+    isNot?: SwimmingPoolWhereInput
   }
 
   export type UserScalarRelationFilter = {
@@ -3529,89 +7623,224 @@ export namespace Prisma {
     isNot?: UserWhereInput
   }
 
+  export type SwimListRelationFilter = {
+    every?: SwimWhereInput
+    some?: SwimWhereInput
+    none?: SwimWhereInput
+  }
+
+  export type SwimOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CompetitionCountOrderByAggregateInput = {
+    id?: SortOrder
+    time?: SortOrder
+    age?: SortOrder
+    status?: SortOrder
+    date?: SortOrder
+    swimmingPoolId?: SortOrder
+  }
+
+  export type CompetitionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    swimmingPoolId?: SortOrder
+  }
+
+  export type CompetitionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    time?: SortOrder
+    age?: SortOrder
+    status?: SortOrder
+    date?: SortOrder
+    swimmingPoolId?: SortOrder
+  }
+
+  export type CompetitionMinOrderByAggregateInput = {
+    id?: SortOrder
+    time?: SortOrder
+    age?: SortOrder
+    status?: SortOrder
+    date?: SortOrder
+    swimmingPoolId?: SortOrder
+  }
+
+  export type CompetitionSumOrderByAggregateInput = {
+    id?: SortOrder
+    swimmingPoolId?: SortOrder
+  }
+
+  export type UserListRelationFilter = {
+    every?: UserWhereInput
+    some?: UserWhereInput
+    none?: UserWhereInput
+  }
+
+  export type UserOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RoleCountOrderByAggregateInput = {
+    id?: SortOrder
+    role?: SortOrder
+  }
+
+  export type RoleAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type RoleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    role?: SortOrder
+  }
+
+  export type RoleMinOrderByAggregateInput = {
+    id?: SortOrder
+    role?: SortOrder
+  }
+
+  export type RoleSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type SwimmingPoolCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    adress?: SortOrder
+  }
+
+  export type SwimmingPoolAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type SwimmingPoolMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    adress?: SortOrder
+  }
+
+  export type SwimmingPoolMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    adress?: SortOrder
+  }
+
+  export type SwimmingPoolSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type CompetitionNullableScalarRelationFilter = {
+    is?: CompetitionWhereInput | null
+    isNot?: CompetitionWhereInput | null
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
   }
 
-  export type PostCountOrderByAggregateInput = {
+  export type SwimCountOrderByAggregateInput = {
     id?: SortOrder
-    title?: SortOrder
-    content?: SortOrder
-    authorId?: SortOrder
+    event?: SortOrder
+    time?: SortOrder
+    competitionId?: SortOrder
   }
 
-  export type PostAvgOrderByAggregateInput = {
+  export type SwimAvgOrderByAggregateInput = {
     id?: SortOrder
-    authorId?: SortOrder
+    competitionId?: SortOrder
   }
 
-  export type PostMaxOrderByAggregateInput = {
+  export type SwimMaxOrderByAggregateInput = {
     id?: SortOrder
-    title?: SortOrder
-    content?: SortOrder
-    authorId?: SortOrder
+    event?: SortOrder
+    time?: SortOrder
+    competitionId?: SortOrder
   }
 
-  export type PostMinOrderByAggregateInput = {
+  export type SwimMinOrderByAggregateInput = {
     id?: SortOrder
-    title?: SortOrder
-    content?: SortOrder
-    authorId?: SortOrder
+    event?: SortOrder
+    time?: SortOrder
+    competitionId?: SortOrder
   }
 
-  export type PostSumOrderByAggregateInput = {
+  export type SwimSumOrderByAggregateInput = {
     id?: SortOrder
-    authorId?: SortOrder
+    competitionId?: SortOrder
   }
 
-  export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
     _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type PostCreateNestedManyWithoutAuthorInput = {
-    create?: XOR<PostCreateWithoutAuthorInput, PostUncheckedCreateWithoutAuthorInput> | PostCreateWithoutAuthorInput[] | PostUncheckedCreateWithoutAuthorInput[]
-    connectOrCreate?: PostCreateOrConnectWithoutAuthorInput | PostCreateOrConnectWithoutAuthorInput[]
-    createMany?: PostCreateManyAuthorInputEnvelope
-    connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
+  export type RoleCreateNestedOneWithoutUsersInput = {
+    create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
+    connect?: RoleWhereUniqueInput
   }
 
-  export type PostUncheckedCreateNestedManyWithoutAuthorInput = {
-    create?: XOR<PostCreateWithoutAuthorInput, PostUncheckedCreateWithoutAuthorInput> | PostCreateWithoutAuthorInput[] | PostUncheckedCreateWithoutAuthorInput[]
-    connectOrCreate?: PostCreateOrConnectWithoutAuthorInput | PostCreateOrConnectWithoutAuthorInput[]
-    createMany?: PostCreateManyAuthorInputEnvelope
-    connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
+  export type CompetitionCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<CompetitionCreateWithoutAuthorInput, CompetitionUncheckedCreateWithoutAuthorInput> | CompetitionCreateWithoutAuthorInput[] | CompetitionUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CompetitionCreateOrConnectWithoutAuthorInput | CompetitionCreateOrConnectWithoutAuthorInput[]
+    createMany?: CompetitionCreateManyAuthorInputEnvelope
+    connect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+  }
+
+  export type CompetitionUncheckedCreateNestedManyWithoutAuthorInput = {
+    create?: XOR<CompetitionCreateWithoutAuthorInput, CompetitionUncheckedCreateWithoutAuthorInput> | CompetitionCreateWithoutAuthorInput[] | CompetitionUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CompetitionCreateOrConnectWithoutAuthorInput | CompetitionCreateOrConnectWithoutAuthorInput[]
+    createMany?: CompetitionCreateManyAuthorInputEnvelope
+    connect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
 
-  export type PostUpdateManyWithoutAuthorNestedInput = {
-    create?: XOR<PostCreateWithoutAuthorInput, PostUncheckedCreateWithoutAuthorInput> | PostCreateWithoutAuthorInput[] | PostUncheckedCreateWithoutAuthorInput[]
-    connectOrCreate?: PostCreateOrConnectWithoutAuthorInput | PostCreateOrConnectWithoutAuthorInput[]
-    upsert?: PostUpsertWithWhereUniqueWithoutAuthorInput | PostUpsertWithWhereUniqueWithoutAuthorInput[]
-    createMany?: PostCreateManyAuthorInputEnvelope
-    set?: PostWhereUniqueInput | PostWhereUniqueInput[]
-    disconnect?: PostWhereUniqueInput | PostWhereUniqueInput[]
-    delete?: PostWhereUniqueInput | PostWhereUniqueInput[]
-    connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
-    update?: PostUpdateWithWhereUniqueWithoutAuthorInput | PostUpdateWithWhereUniqueWithoutAuthorInput[]
-    updateMany?: PostUpdateManyWithWhereWithoutAuthorInput | PostUpdateManyWithWhereWithoutAuthorInput[]
-    deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
+  export type RoleUpdateOneRequiredWithoutUsersNestedInput = {
+    create?: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
+    connectOrCreate?: RoleCreateOrConnectWithoutUsersInput
+    upsert?: RoleUpsertWithoutUsersInput
+    connect?: RoleWhereUniqueInput
+    update?: XOR<XOR<RoleUpdateToOneWithWhereWithoutUsersInput, RoleUpdateWithoutUsersInput>, RoleUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type CompetitionUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<CompetitionCreateWithoutAuthorInput, CompetitionUncheckedCreateWithoutAuthorInput> | CompetitionCreateWithoutAuthorInput[] | CompetitionUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CompetitionCreateOrConnectWithoutAuthorInput | CompetitionCreateOrConnectWithoutAuthorInput[]
+    upsert?: CompetitionUpsertWithWhereUniqueWithoutAuthorInput | CompetitionUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: CompetitionCreateManyAuthorInputEnvelope
+    set?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    disconnect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    delete?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    connect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    update?: CompetitionUpdateWithWhereUniqueWithoutAuthorInput | CompetitionUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: CompetitionUpdateManyWithWhereWithoutAuthorInput | CompetitionUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: CompetitionScalarWhereInput | CompetitionScalarWhereInput[]
   }
 
   export type IntFieldUpdateOperationsInput = {
@@ -3622,36 +7851,196 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type PostUncheckedUpdateManyWithoutAuthorNestedInput = {
-    create?: XOR<PostCreateWithoutAuthorInput, PostUncheckedCreateWithoutAuthorInput> | PostCreateWithoutAuthorInput[] | PostUncheckedCreateWithoutAuthorInput[]
-    connectOrCreate?: PostCreateOrConnectWithoutAuthorInput | PostCreateOrConnectWithoutAuthorInput[]
-    upsert?: PostUpsertWithWhereUniqueWithoutAuthorInput | PostUpsertWithWhereUniqueWithoutAuthorInput[]
-    createMany?: PostCreateManyAuthorInputEnvelope
-    set?: PostWhereUniqueInput | PostWhereUniqueInput[]
-    disconnect?: PostWhereUniqueInput | PostWhereUniqueInput[]
-    delete?: PostWhereUniqueInput | PostWhereUniqueInput[]
-    connect?: PostWhereUniqueInput | PostWhereUniqueInput[]
-    update?: PostUpdateWithWhereUniqueWithoutAuthorInput | PostUpdateWithWhereUniqueWithoutAuthorInput[]
-    updateMany?: PostUpdateManyWithWhereWithoutAuthorInput | PostUpdateManyWithWhereWithoutAuthorInput[]
-    deleteMany?: PostScalarWhereInput | PostScalarWhereInput[]
+  export type CompetitionUncheckedUpdateManyWithoutAuthorNestedInput = {
+    create?: XOR<CompetitionCreateWithoutAuthorInput, CompetitionUncheckedCreateWithoutAuthorInput> | CompetitionCreateWithoutAuthorInput[] | CompetitionUncheckedCreateWithoutAuthorInput[]
+    connectOrCreate?: CompetitionCreateOrConnectWithoutAuthorInput | CompetitionCreateOrConnectWithoutAuthorInput[]
+    upsert?: CompetitionUpsertWithWhereUniqueWithoutAuthorInput | CompetitionUpsertWithWhereUniqueWithoutAuthorInput[]
+    createMany?: CompetitionCreateManyAuthorInputEnvelope
+    set?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    disconnect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    delete?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    connect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    update?: CompetitionUpdateWithWhereUniqueWithoutAuthorInput | CompetitionUpdateWithWhereUniqueWithoutAuthorInput[]
+    updateMany?: CompetitionUpdateManyWithWhereWithoutAuthorInput | CompetitionUpdateManyWithWhereWithoutAuthorInput[]
+    deleteMany?: CompetitionScalarWhereInput | CompetitionScalarWhereInput[]
   }
 
-  export type UserCreateNestedOneWithoutPostsInput = {
-    create?: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutPostsInput
+  export type SwimmingPoolCreateNestedOneWithoutCompetitionsInput = {
+    create?: XOR<SwimmingPoolCreateWithoutCompetitionsInput, SwimmingPoolUncheckedCreateWithoutCompetitionsInput>
+    connectOrCreate?: SwimmingPoolCreateOrConnectWithoutCompetitionsInput
+    connect?: SwimmingPoolWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutCompetitionsInput = {
+    create?: XOR<UserCreateWithoutCompetitionsInput, UserUncheckedCreateWithoutCompetitionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCompetitionsInput
     connect?: UserWhereUniqueInput
   }
 
-  export type NullableStringFieldUpdateOperationsInput = {
-    set?: string | null
+  export type SwimCreateNestedManyWithoutCompetitionInput = {
+    create?: XOR<SwimCreateWithoutCompetitionInput, SwimUncheckedCreateWithoutCompetitionInput> | SwimCreateWithoutCompetitionInput[] | SwimUncheckedCreateWithoutCompetitionInput[]
+    connectOrCreate?: SwimCreateOrConnectWithoutCompetitionInput | SwimCreateOrConnectWithoutCompetitionInput[]
+    createMany?: SwimCreateManyCompetitionInputEnvelope
+    connect?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
   }
 
-  export type UserUpdateOneRequiredWithoutPostsNestedInput = {
-    create?: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
-    connectOrCreate?: UserCreateOrConnectWithoutPostsInput
-    upsert?: UserUpsertWithoutPostsInput
+  export type SwimUncheckedCreateNestedManyWithoutCompetitionInput = {
+    create?: XOR<SwimCreateWithoutCompetitionInput, SwimUncheckedCreateWithoutCompetitionInput> | SwimCreateWithoutCompetitionInput[] | SwimUncheckedCreateWithoutCompetitionInput[]
+    connectOrCreate?: SwimCreateOrConnectWithoutCompetitionInput | SwimCreateOrConnectWithoutCompetitionInput[]
+    createMany?: SwimCreateManyCompetitionInputEnvelope
+    connect?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+  }
+
+  export type SwimmingPoolUpdateOneRequiredWithoutCompetitionsNestedInput = {
+    create?: XOR<SwimmingPoolCreateWithoutCompetitionsInput, SwimmingPoolUncheckedCreateWithoutCompetitionsInput>
+    connectOrCreate?: SwimmingPoolCreateOrConnectWithoutCompetitionsInput
+    upsert?: SwimmingPoolUpsertWithoutCompetitionsInput
+    connect?: SwimmingPoolWhereUniqueInput
+    update?: XOR<XOR<SwimmingPoolUpdateToOneWithWhereWithoutCompetitionsInput, SwimmingPoolUpdateWithoutCompetitionsInput>, SwimmingPoolUncheckedUpdateWithoutCompetitionsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutCompetitionsNestedInput = {
+    create?: XOR<UserCreateWithoutCompetitionsInput, UserUncheckedCreateWithoutCompetitionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCompetitionsInput
+    upsert?: UserUpsertWithoutCompetitionsInput
     connect?: UserWhereUniqueInput
-    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutPostsInput, UserUpdateWithoutPostsInput>, UserUncheckedUpdateWithoutPostsInput>
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCompetitionsInput, UserUpdateWithoutCompetitionsInput>, UserUncheckedUpdateWithoutCompetitionsInput>
+  }
+
+  export type SwimUpdateManyWithoutCompetitionNestedInput = {
+    create?: XOR<SwimCreateWithoutCompetitionInput, SwimUncheckedCreateWithoutCompetitionInput> | SwimCreateWithoutCompetitionInput[] | SwimUncheckedCreateWithoutCompetitionInput[]
+    connectOrCreate?: SwimCreateOrConnectWithoutCompetitionInput | SwimCreateOrConnectWithoutCompetitionInput[]
+    upsert?: SwimUpsertWithWhereUniqueWithoutCompetitionInput | SwimUpsertWithWhereUniqueWithoutCompetitionInput[]
+    createMany?: SwimCreateManyCompetitionInputEnvelope
+    set?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+    disconnect?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+    delete?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+    connect?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+    update?: SwimUpdateWithWhereUniqueWithoutCompetitionInput | SwimUpdateWithWhereUniqueWithoutCompetitionInput[]
+    updateMany?: SwimUpdateManyWithWhereWithoutCompetitionInput | SwimUpdateManyWithWhereWithoutCompetitionInput[]
+    deleteMany?: SwimScalarWhereInput | SwimScalarWhereInput[]
+  }
+
+  export type SwimUncheckedUpdateManyWithoutCompetitionNestedInput = {
+    create?: XOR<SwimCreateWithoutCompetitionInput, SwimUncheckedCreateWithoutCompetitionInput> | SwimCreateWithoutCompetitionInput[] | SwimUncheckedCreateWithoutCompetitionInput[]
+    connectOrCreate?: SwimCreateOrConnectWithoutCompetitionInput | SwimCreateOrConnectWithoutCompetitionInput[]
+    upsert?: SwimUpsertWithWhereUniqueWithoutCompetitionInput | SwimUpsertWithWhereUniqueWithoutCompetitionInput[]
+    createMany?: SwimCreateManyCompetitionInputEnvelope
+    set?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+    disconnect?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+    delete?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+    connect?: SwimWhereUniqueInput | SwimWhereUniqueInput[]
+    update?: SwimUpdateWithWhereUniqueWithoutCompetitionInput | SwimUpdateWithWhereUniqueWithoutCompetitionInput[]
+    updateMany?: SwimUpdateManyWithWhereWithoutCompetitionInput | SwimUpdateManyWithWhereWithoutCompetitionInput[]
+    deleteMany?: SwimScalarWhereInput | SwimScalarWhereInput[]
+  }
+
+  export type UserCreateNestedManyWithoutRoleInput = {
+    create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
+    createMany?: UserCreateManyRoleInputEnvelope
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type UserUncheckedCreateNestedManyWithoutRoleInput = {
+    create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
+    createMany?: UserCreateManyRoleInputEnvelope
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+  }
+
+  export type UserUpdateManyWithoutRoleNestedInput = {
+    create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutRoleInput | UserUpsertWithWhereUniqueWithoutRoleInput[]
+    createMany?: UserCreateManyRoleInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutRoleInput | UserUpdateWithWhereUniqueWithoutRoleInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutRoleInput | UserUpdateManyWithWhereWithoutRoleInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type UserUncheckedUpdateManyWithoutRoleNestedInput = {
+    create?: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput> | UserCreateWithoutRoleInput[] | UserUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserCreateOrConnectWithoutRoleInput | UserCreateOrConnectWithoutRoleInput[]
+    upsert?: UserUpsertWithWhereUniqueWithoutRoleInput | UserUpsertWithWhereUniqueWithoutRoleInput[]
+    createMany?: UserCreateManyRoleInputEnvelope
+    set?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    disconnect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    delete?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    connect?: UserWhereUniqueInput | UserWhereUniqueInput[]
+    update?: UserUpdateWithWhereUniqueWithoutRoleInput | UserUpdateWithWhereUniqueWithoutRoleInput[]
+    updateMany?: UserUpdateManyWithWhereWithoutRoleInput | UserUpdateManyWithWhereWithoutRoleInput[]
+    deleteMany?: UserScalarWhereInput | UserScalarWhereInput[]
+  }
+
+  export type CompetitionCreateNestedManyWithoutSwimmingPoolInput = {
+    create?: XOR<CompetitionCreateWithoutSwimmingPoolInput, CompetitionUncheckedCreateWithoutSwimmingPoolInput> | CompetitionCreateWithoutSwimmingPoolInput[] | CompetitionUncheckedCreateWithoutSwimmingPoolInput[]
+    connectOrCreate?: CompetitionCreateOrConnectWithoutSwimmingPoolInput | CompetitionCreateOrConnectWithoutSwimmingPoolInput[]
+    createMany?: CompetitionCreateManySwimmingPoolInputEnvelope
+    connect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+  }
+
+  export type CompetitionUncheckedCreateNestedManyWithoutSwimmingPoolInput = {
+    create?: XOR<CompetitionCreateWithoutSwimmingPoolInput, CompetitionUncheckedCreateWithoutSwimmingPoolInput> | CompetitionCreateWithoutSwimmingPoolInput[] | CompetitionUncheckedCreateWithoutSwimmingPoolInput[]
+    connectOrCreate?: CompetitionCreateOrConnectWithoutSwimmingPoolInput | CompetitionCreateOrConnectWithoutSwimmingPoolInput[]
+    createMany?: CompetitionCreateManySwimmingPoolInputEnvelope
+    connect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+  }
+
+  export type CompetitionUpdateManyWithoutSwimmingPoolNestedInput = {
+    create?: XOR<CompetitionCreateWithoutSwimmingPoolInput, CompetitionUncheckedCreateWithoutSwimmingPoolInput> | CompetitionCreateWithoutSwimmingPoolInput[] | CompetitionUncheckedCreateWithoutSwimmingPoolInput[]
+    connectOrCreate?: CompetitionCreateOrConnectWithoutSwimmingPoolInput | CompetitionCreateOrConnectWithoutSwimmingPoolInput[]
+    upsert?: CompetitionUpsertWithWhereUniqueWithoutSwimmingPoolInput | CompetitionUpsertWithWhereUniqueWithoutSwimmingPoolInput[]
+    createMany?: CompetitionCreateManySwimmingPoolInputEnvelope
+    set?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    disconnect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    delete?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    connect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    update?: CompetitionUpdateWithWhereUniqueWithoutSwimmingPoolInput | CompetitionUpdateWithWhereUniqueWithoutSwimmingPoolInput[]
+    updateMany?: CompetitionUpdateManyWithWhereWithoutSwimmingPoolInput | CompetitionUpdateManyWithWhereWithoutSwimmingPoolInput[]
+    deleteMany?: CompetitionScalarWhereInput | CompetitionScalarWhereInput[]
+  }
+
+  export type CompetitionUncheckedUpdateManyWithoutSwimmingPoolNestedInput = {
+    create?: XOR<CompetitionCreateWithoutSwimmingPoolInput, CompetitionUncheckedCreateWithoutSwimmingPoolInput> | CompetitionCreateWithoutSwimmingPoolInput[] | CompetitionUncheckedCreateWithoutSwimmingPoolInput[]
+    connectOrCreate?: CompetitionCreateOrConnectWithoutSwimmingPoolInput | CompetitionCreateOrConnectWithoutSwimmingPoolInput[]
+    upsert?: CompetitionUpsertWithWhereUniqueWithoutSwimmingPoolInput | CompetitionUpsertWithWhereUniqueWithoutSwimmingPoolInput[]
+    createMany?: CompetitionCreateManySwimmingPoolInputEnvelope
+    set?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    disconnect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    delete?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    connect?: CompetitionWhereUniqueInput | CompetitionWhereUniqueInput[]
+    update?: CompetitionUpdateWithWhereUniqueWithoutSwimmingPoolInput | CompetitionUpdateWithWhereUniqueWithoutSwimmingPoolInput[]
+    updateMany?: CompetitionUpdateManyWithWhereWithoutSwimmingPoolInput | CompetitionUpdateManyWithWhereWithoutSwimmingPoolInput[]
+    deleteMany?: CompetitionScalarWhereInput | CompetitionScalarWhereInput[]
+  }
+
+  export type CompetitionCreateNestedOneWithoutSwimsInput = {
+    create?: XOR<CompetitionCreateWithoutSwimsInput, CompetitionUncheckedCreateWithoutSwimsInput>
+    connectOrCreate?: CompetitionCreateOrConnectWithoutSwimsInput
+    connect?: CompetitionWhereUniqueInput
+  }
+
+  export type CompetitionUpdateOneWithoutSwimsNestedInput = {
+    create?: XOR<CompetitionCreateWithoutSwimsInput, CompetitionUncheckedCreateWithoutSwimsInput>
+    connectOrCreate?: CompetitionCreateOrConnectWithoutSwimsInput
+    upsert?: CompetitionUpsertWithoutSwimsInput
+    disconnect?: CompetitionWhereInput | boolean
+    delete?: CompetitionWhereInput | boolean
+    connect?: CompetitionWhereUniqueInput
+    update?: XOR<XOR<CompetitionUpdateToOneWithWhereWithoutSwimsInput, CompetitionUpdateWithoutSwimsInput>, CompetitionUncheckedUpdateWithoutSwimsInput>
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -3723,37 +8112,6 @@ export namespace Prisma {
     _max?: NestedStringFilter<$PrismaModel>
   }
 
-  export type NestedStringNullableFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableFilter<$PrismaModel> | string | null
-  }
-
-  export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel> | null
-    in?: string[] | null
-    notIn?: string[] | null
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringNullableWithAggregatesFilter<$PrismaModel> | string | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedStringNullableFilter<$PrismaModel>
-    _max?: NestedStringNullableFilter<$PrismaModel>
-  }
-
   export type NestedIntNullableFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | null
@@ -3765,111 +8123,516 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
-  export type PostCreateWithoutAuthorInput = {
-    title: string
-    content?: string | null
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type PostUncheckedCreateWithoutAuthorInput = {
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | null
+    notIn?: number[] | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type RoleCreateWithoutUsersInput = {
+    role: string
+  }
+
+  export type RoleUncheckedCreateWithoutUsersInput = {
     id?: number
-    title: string
-    content?: string | null
+    role: string
   }
 
-  export type PostCreateOrConnectWithoutAuthorInput = {
-    where: PostWhereUniqueInput
-    create: XOR<PostCreateWithoutAuthorInput, PostUncheckedCreateWithoutAuthorInput>
+  export type RoleCreateOrConnectWithoutUsersInput = {
+    where: RoleWhereUniqueInput
+    create: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
   }
 
-  export type PostCreateManyAuthorInputEnvelope = {
-    data: PostCreateManyAuthorInput | PostCreateManyAuthorInput[]
+  export type CompetitionCreateWithoutAuthorInput = {
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPool: SwimmingPoolCreateNestedOneWithoutCompetitionsInput
+    swims?: SwimCreateNestedManyWithoutCompetitionInput
   }
 
-  export type PostUpsertWithWhereUniqueWithoutAuthorInput = {
-    where: PostWhereUniqueInput
-    update: XOR<PostUpdateWithoutAuthorInput, PostUncheckedUpdateWithoutAuthorInput>
-    create: XOR<PostCreateWithoutAuthorInput, PostUncheckedCreateWithoutAuthorInput>
+  export type CompetitionUncheckedCreateWithoutAuthorInput = {
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPoolId: number
+    swims?: SwimUncheckedCreateNestedManyWithoutCompetitionInput
   }
 
-  export type PostUpdateWithWhereUniqueWithoutAuthorInput = {
-    where: PostWhereUniqueInput
-    data: XOR<PostUpdateWithoutAuthorInput, PostUncheckedUpdateWithoutAuthorInput>
+  export type CompetitionCreateOrConnectWithoutAuthorInput = {
+    where: CompetitionWhereUniqueInput
+    create: XOR<CompetitionCreateWithoutAuthorInput, CompetitionUncheckedCreateWithoutAuthorInput>
   }
 
-  export type PostUpdateManyWithWhereWithoutAuthorInput = {
-    where: PostScalarWhereInput
-    data: XOR<PostUpdateManyMutationInput, PostUncheckedUpdateManyWithoutAuthorInput>
+  export type CompetitionCreateManyAuthorInputEnvelope = {
+    data: CompetitionCreateManyAuthorInput | CompetitionCreateManyAuthorInput[]
   }
 
-  export type PostScalarWhereInput = {
-    AND?: PostScalarWhereInput | PostScalarWhereInput[]
-    OR?: PostScalarWhereInput[]
-    NOT?: PostScalarWhereInput | PostScalarWhereInput[]
-    id?: IntFilter<"Post"> | number
-    title?: StringFilter<"Post"> | string
-    content?: StringNullableFilter<"Post"> | string | null
-    authorId?: IntFilter<"Post"> | number
+  export type RoleUpsertWithoutUsersInput = {
+    update: XOR<RoleUpdateWithoutUsersInput, RoleUncheckedUpdateWithoutUsersInput>
+    create: XOR<RoleCreateWithoutUsersInput, RoleUncheckedCreateWithoutUsersInput>
+    where?: RoleWhereInput
   }
 
-  export type UserCreateWithoutPostsInput = {
+  export type RoleUpdateToOneWithWhereWithoutUsersInput = {
+    where?: RoleWhereInput
+    data: XOR<RoleUpdateWithoutUsersInput, RoleUncheckedUpdateWithoutUsersInput>
+  }
+
+  export type RoleUpdateWithoutUsersInput = {
+    role?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type RoleUncheckedUpdateWithoutUsersInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    role?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CompetitionUpsertWithWhereUniqueWithoutAuthorInput = {
+    where: CompetitionWhereUniqueInput
+    update: XOR<CompetitionUpdateWithoutAuthorInput, CompetitionUncheckedUpdateWithoutAuthorInput>
+    create: XOR<CompetitionCreateWithoutAuthorInput, CompetitionUncheckedCreateWithoutAuthorInput>
+  }
+
+  export type CompetitionUpdateWithWhereUniqueWithoutAuthorInput = {
+    where: CompetitionWhereUniqueInput
+    data: XOR<CompetitionUpdateWithoutAuthorInput, CompetitionUncheckedUpdateWithoutAuthorInput>
+  }
+
+  export type CompetitionUpdateManyWithWhereWithoutAuthorInput = {
+    where: CompetitionScalarWhereInput
+    data: XOR<CompetitionUpdateManyMutationInput, CompetitionUncheckedUpdateManyWithoutAuthorInput>
+  }
+
+  export type CompetitionScalarWhereInput = {
+    AND?: CompetitionScalarWhereInput | CompetitionScalarWhereInput[]
+    OR?: CompetitionScalarWhereInput[]
+    NOT?: CompetitionScalarWhereInput | CompetitionScalarWhereInput[]
+    id?: IntFilter<"Competition"> | number
+    time?: StringFilter<"Competition"> | string
+    age?: StringFilter<"Competition"> | string
+    status?: StringFilter<"Competition"> | string
+    date?: StringFilter<"Competition"> | string
+    swimmingPoolId?: IntFilter<"Competition"> | number
+  }
+
+  export type SwimmingPoolCreateWithoutCompetitionsInput = {
+    name: string
+    adress: string
+  }
+
+  export type SwimmingPoolUncheckedCreateWithoutCompetitionsInput = {
+    id?: number
+    name: string
+    adress: string
+  }
+
+  export type SwimmingPoolCreateOrConnectWithoutCompetitionsInput = {
+    where: SwimmingPoolWhereUniqueInput
+    create: XOR<SwimmingPoolCreateWithoutCompetitionsInput, SwimmingPoolUncheckedCreateWithoutCompetitionsInput>
+  }
+
+  export type UserCreateWithoutCompetitionsInput = {
     email: string
     name: string
+    telephone: string
+    role: RoleCreateNestedOneWithoutUsersInput
   }
 
-  export type UserUncheckedCreateWithoutPostsInput = {
+  export type UserUncheckedCreateWithoutCompetitionsInput = {
     id?: number
     email: string
     name: string
+    telephone: string
+    roleId: number
   }
 
-  export type UserCreateOrConnectWithoutPostsInput = {
+  export type UserCreateOrConnectWithoutCompetitionsInput = {
     where: UserWhereUniqueInput
-    create: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
+    create: XOR<UserCreateWithoutCompetitionsInput, UserUncheckedCreateWithoutCompetitionsInput>
   }
 
-  export type UserUpsertWithoutPostsInput = {
-    update: XOR<UserUpdateWithoutPostsInput, UserUncheckedUpdateWithoutPostsInput>
-    create: XOR<UserCreateWithoutPostsInput, UserUncheckedCreateWithoutPostsInput>
-    where?: UserWhereInput
+  export type SwimCreateWithoutCompetitionInput = {
+    event: string
+    time: string
   }
 
-  export type UserUpdateToOneWithWhereWithoutPostsInput = {
-    where?: UserWhereInput
-    data: XOR<UserUpdateWithoutPostsInput, UserUncheckedUpdateWithoutPostsInput>
-  }
-
-  export type UserUpdateWithoutPostsInput = {
-    email?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type UserUncheckedUpdateWithoutPostsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    email?: StringFieldUpdateOperationsInput | string
-    name?: StringFieldUpdateOperationsInput | string
-  }
-
-  export type PostCreateManyAuthorInput = {
+  export type SwimUncheckedCreateWithoutCompetitionInput = {
     id?: number
-    title: string
-    content?: string | null
+    event: string
+    time: string
   }
 
-  export type PostUpdateWithoutAuthorInput = {
-    title?: StringFieldUpdateOperationsInput | string
-    content?: NullableStringFieldUpdateOperationsInput | string | null
+  export type SwimCreateOrConnectWithoutCompetitionInput = {
+    where: SwimWhereUniqueInput
+    create: XOR<SwimCreateWithoutCompetitionInput, SwimUncheckedCreateWithoutCompetitionInput>
   }
 
-  export type PostUncheckedUpdateWithoutAuthorInput = {
+  export type SwimCreateManyCompetitionInputEnvelope = {
+    data: SwimCreateManyCompetitionInput | SwimCreateManyCompetitionInput[]
+  }
+
+  export type SwimmingPoolUpsertWithoutCompetitionsInput = {
+    update: XOR<SwimmingPoolUpdateWithoutCompetitionsInput, SwimmingPoolUncheckedUpdateWithoutCompetitionsInput>
+    create: XOR<SwimmingPoolCreateWithoutCompetitionsInput, SwimmingPoolUncheckedCreateWithoutCompetitionsInput>
+    where?: SwimmingPoolWhereInput
+  }
+
+  export type SwimmingPoolUpdateToOneWithWhereWithoutCompetitionsInput = {
+    where?: SwimmingPoolWhereInput
+    data: XOR<SwimmingPoolUpdateWithoutCompetitionsInput, SwimmingPoolUncheckedUpdateWithoutCompetitionsInput>
+  }
+
+  export type SwimmingPoolUpdateWithoutCompetitionsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    adress?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SwimmingPoolUncheckedUpdateWithoutCompetitionsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    title?: StringFieldUpdateOperationsInput | string
-    content?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: StringFieldUpdateOperationsInput | string
+    adress?: StringFieldUpdateOperationsInput | string
   }
 
-  export type PostUncheckedUpdateManyWithoutAuthorInput = {
+  export type UserUpsertWithoutCompetitionsInput = {
+    update: XOR<UserUpdateWithoutCompetitionsInput, UserUncheckedUpdateWithoutCompetitionsInput>
+    create: XOR<UserCreateWithoutCompetitionsInput, UserUncheckedCreateWithoutCompetitionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCompetitionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCompetitionsInput, UserUncheckedUpdateWithoutCompetitionsInput>
+  }
+
+  export type UserUpdateWithoutCompetitionsInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    role?: RoleUpdateOneRequiredWithoutUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutCompetitionsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    title?: StringFieldUpdateOperationsInput | string
-    content?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    roleId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SwimUpsertWithWhereUniqueWithoutCompetitionInput = {
+    where: SwimWhereUniqueInput
+    update: XOR<SwimUpdateWithoutCompetitionInput, SwimUncheckedUpdateWithoutCompetitionInput>
+    create: XOR<SwimCreateWithoutCompetitionInput, SwimUncheckedCreateWithoutCompetitionInput>
+  }
+
+  export type SwimUpdateWithWhereUniqueWithoutCompetitionInput = {
+    where: SwimWhereUniqueInput
+    data: XOR<SwimUpdateWithoutCompetitionInput, SwimUncheckedUpdateWithoutCompetitionInput>
+  }
+
+  export type SwimUpdateManyWithWhereWithoutCompetitionInput = {
+    where: SwimScalarWhereInput
+    data: XOR<SwimUpdateManyMutationInput, SwimUncheckedUpdateManyWithoutCompetitionInput>
+  }
+
+  export type SwimScalarWhereInput = {
+    AND?: SwimScalarWhereInput | SwimScalarWhereInput[]
+    OR?: SwimScalarWhereInput[]
+    NOT?: SwimScalarWhereInput | SwimScalarWhereInput[]
+    id?: IntFilter<"Swim"> | number
+    event?: StringFilter<"Swim"> | string
+    time?: StringFilter<"Swim"> | string
+    competitionId?: IntNullableFilter<"Swim"> | number | null
+  }
+
+  export type UserCreateWithoutRoleInput = {
+    email: string
+    name: string
+    telephone: string
+    competitions?: CompetitionCreateNestedManyWithoutAuthorInput
+  }
+
+  export type UserUncheckedCreateWithoutRoleInput = {
+    id?: number
+    email: string
+    name: string
+    telephone: string
+    competitions?: CompetitionUncheckedCreateNestedManyWithoutAuthorInput
+  }
+
+  export type UserCreateOrConnectWithoutRoleInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput>
+  }
+
+  export type UserCreateManyRoleInputEnvelope = {
+    data: UserCreateManyRoleInput | UserCreateManyRoleInput[]
+  }
+
+  export type UserUpsertWithWhereUniqueWithoutRoleInput = {
+    where: UserWhereUniqueInput
+    update: XOR<UserUpdateWithoutRoleInput, UserUncheckedUpdateWithoutRoleInput>
+    create: XOR<UserCreateWithoutRoleInput, UserUncheckedCreateWithoutRoleInput>
+  }
+
+  export type UserUpdateWithWhereUniqueWithoutRoleInput = {
+    where: UserWhereUniqueInput
+    data: XOR<UserUpdateWithoutRoleInput, UserUncheckedUpdateWithoutRoleInput>
+  }
+
+  export type UserUpdateManyWithWhereWithoutRoleInput = {
+    where: UserScalarWhereInput
+    data: XOR<UserUpdateManyMutationInput, UserUncheckedUpdateManyWithoutRoleInput>
+  }
+
+  export type UserScalarWhereInput = {
+    AND?: UserScalarWhereInput | UserScalarWhereInput[]
+    OR?: UserScalarWhereInput[]
+    NOT?: UserScalarWhereInput | UserScalarWhereInput[]
+    id?: IntFilter<"User"> | number
+    email?: StringFilter<"User"> | string
+    name?: StringFilter<"User"> | string
+    telephone?: StringFilter<"User"> | string
+    roleId?: IntFilter<"User"> | number
+  }
+
+  export type CompetitionCreateWithoutSwimmingPoolInput = {
+    time: string
+    age: string
+    status: string
+    date: string
+    author?: UserCreateNestedOneWithoutCompetitionsInput
+    swims?: SwimCreateNestedManyWithoutCompetitionInput
+  }
+
+  export type CompetitionUncheckedCreateWithoutSwimmingPoolInput = {
+    id?: number
+    time: string
+    age: string
+    status: string
+    date: string
+    swims?: SwimUncheckedCreateNestedManyWithoutCompetitionInput
+  }
+
+  export type CompetitionCreateOrConnectWithoutSwimmingPoolInput = {
+    where: CompetitionWhereUniqueInput
+    create: XOR<CompetitionCreateWithoutSwimmingPoolInput, CompetitionUncheckedCreateWithoutSwimmingPoolInput>
+  }
+
+  export type CompetitionCreateManySwimmingPoolInputEnvelope = {
+    data: CompetitionCreateManySwimmingPoolInput | CompetitionCreateManySwimmingPoolInput[]
+  }
+
+  export type CompetitionUpsertWithWhereUniqueWithoutSwimmingPoolInput = {
+    where: CompetitionWhereUniqueInput
+    update: XOR<CompetitionUpdateWithoutSwimmingPoolInput, CompetitionUncheckedUpdateWithoutSwimmingPoolInput>
+    create: XOR<CompetitionCreateWithoutSwimmingPoolInput, CompetitionUncheckedCreateWithoutSwimmingPoolInput>
+  }
+
+  export type CompetitionUpdateWithWhereUniqueWithoutSwimmingPoolInput = {
+    where: CompetitionWhereUniqueInput
+    data: XOR<CompetitionUpdateWithoutSwimmingPoolInput, CompetitionUncheckedUpdateWithoutSwimmingPoolInput>
+  }
+
+  export type CompetitionUpdateManyWithWhereWithoutSwimmingPoolInput = {
+    where: CompetitionScalarWhereInput
+    data: XOR<CompetitionUpdateManyMutationInput, CompetitionUncheckedUpdateManyWithoutSwimmingPoolInput>
+  }
+
+  export type CompetitionCreateWithoutSwimsInput = {
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPool: SwimmingPoolCreateNestedOneWithoutCompetitionsInput
+    author?: UserCreateNestedOneWithoutCompetitionsInput
+  }
+
+  export type CompetitionUncheckedCreateWithoutSwimsInput = {
+    id?: number
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPoolId: number
+  }
+
+  export type CompetitionCreateOrConnectWithoutSwimsInput = {
+    where: CompetitionWhereUniqueInput
+    create: XOR<CompetitionCreateWithoutSwimsInput, CompetitionUncheckedCreateWithoutSwimsInput>
+  }
+
+  export type CompetitionUpsertWithoutSwimsInput = {
+    update: XOR<CompetitionUpdateWithoutSwimsInput, CompetitionUncheckedUpdateWithoutSwimsInput>
+    create: XOR<CompetitionCreateWithoutSwimsInput, CompetitionUncheckedCreateWithoutSwimsInput>
+    where?: CompetitionWhereInput
+  }
+
+  export type CompetitionUpdateToOneWithWhereWithoutSwimsInput = {
+    where?: CompetitionWhereInput
+    data: XOR<CompetitionUpdateWithoutSwimsInput, CompetitionUncheckedUpdateWithoutSwimsInput>
+  }
+
+  export type CompetitionUpdateWithoutSwimsInput = {
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swimmingPool?: SwimmingPoolUpdateOneRequiredWithoutCompetitionsNestedInput
+    author?: UserUpdateOneRequiredWithoutCompetitionsNestedInput
+  }
+
+  export type CompetitionUncheckedUpdateWithoutSwimsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swimmingPoolId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CompetitionCreateManyAuthorInput = {
+    time: string
+    age: string
+    status: string
+    date: string
+    swimmingPoolId: number
+  }
+
+  export type CompetitionUpdateWithoutAuthorInput = {
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swimmingPool?: SwimmingPoolUpdateOneRequiredWithoutCompetitionsNestedInput
+    swims?: SwimUpdateManyWithoutCompetitionNestedInput
+  }
+
+  export type CompetitionUncheckedUpdateWithoutAuthorInput = {
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swimmingPoolId?: IntFieldUpdateOperationsInput | number
+    swims?: SwimUncheckedUpdateManyWithoutCompetitionNestedInput
+  }
+
+  export type CompetitionUncheckedUpdateManyWithoutAuthorInput = {
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swimmingPoolId?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SwimCreateManyCompetitionInput = {
+    id?: number
+    event: string
+    time: string
+  }
+
+  export type SwimUpdateWithoutCompetitionInput = {
+    event?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SwimUncheckedUpdateWithoutCompetitionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    event?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SwimUncheckedUpdateManyWithoutCompetitionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    event?: StringFieldUpdateOperationsInput | string
+    time?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type UserCreateManyRoleInput = {
+    id?: number
+    email: string
+    name: string
+    telephone: string
+  }
+
+  export type UserUpdateWithoutRoleInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    competitions?: CompetitionUpdateManyWithoutAuthorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutRoleInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    competitions?: CompetitionUncheckedUpdateManyWithoutAuthorNestedInput
+  }
+
+  export type UserUncheckedUpdateManyWithoutRoleInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type CompetitionCreateManySwimmingPoolInput = {
+    id?: number
+    time: string
+    age: string
+    status: string
+    date: string
+  }
+
+  export type CompetitionUpdateWithoutSwimmingPoolInput = {
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    author?: UserUpdateOneRequiredWithoutCompetitionsNestedInput
+    swims?: SwimUpdateManyWithoutCompetitionNestedInput
+  }
+
+  export type CompetitionUncheckedUpdateWithoutSwimmingPoolInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
+    swims?: SwimUncheckedUpdateManyWithoutCompetitionNestedInput
+  }
+
+  export type CompetitionUncheckedUpdateManyWithoutSwimmingPoolInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    time?: StringFieldUpdateOperationsInput | string
+    age?: StringFieldUpdateOperationsInput | string
+    status?: StringFieldUpdateOperationsInput | string
+    date?: StringFieldUpdateOperationsInput | string
   }
 
 

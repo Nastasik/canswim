@@ -120,14 +120,36 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 exports.Prisma.UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
-  name: 'name'
+  name: 'name',
+  telephone: 'telephone',
+  roleId: 'roleId'
 };
 
-exports.Prisma.PostScalarFieldEnum = {
+exports.Prisma.CompetitionScalarFieldEnum = {
   id: 'id',
-  title: 'title',
-  content: 'content',
-  authorId: 'authorId'
+  time: 'time',
+  age: 'age',
+  status: 'status',
+  date: 'date',
+  swimmingPoolId: 'swimmingPoolId'
+};
+
+exports.Prisma.RoleScalarFieldEnum = {
+  id: 'id',
+  role: 'role'
+};
+
+exports.Prisma.SwimmingPoolScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  adress: 'adress'
+};
+
+exports.Prisma.SwimScalarFieldEnum = {
+  id: 'id',
+  event: 'event',
+  time: 'time',
+  competitionId: 'competitionId'
 };
 
 exports.Prisma.SortOrder = {
@@ -143,7 +165,10 @@ exports.Prisma.NullsOrder = {
 
 exports.Prisma.ModelName = {
   User: 'User',
-  Post: 'Post'
+  Competition: 'Competition',
+  Role: 'Role',
+  SwimmingPool: 'SwimmingPool',
+  Swim: 'Swim'
 };
 
 /**
