@@ -1,136 +1,15 @@
 "use client";
 
-import { useMemo, useState } from "react";
-
-type DistanceEntry = {
-  id: string;
-  distance: string;
-  entryTime: string;
-};
-
-type StudentEntry = {
-  id: string;
-  fullName: string;
-  birthDate: string;
-  rank: string;
-  distances: DistanceEntry[];
-};
-
-type ConsentState = {
-  regulation: boolean;
-  policy: boolean;
-  personalData: boolean;
-};
-
-type RepresentativeEntry = {
-  id: string;
-  fullName: string;
-  email: string;
-  phone: string;
-  school: string;
-};
-
-type TabKey = `representative:${string}` | `student:${string}`;
-
-const PAYMENT_AMOUNT = 2300;
-
-function createDistance(idSuffix: string): DistanceEntry {
-  return {
-    id: `distance-${idSuffix}`,
-    distance: "",
-    entryTime: "",
-  };
-}
-
-function createStudent(idSuffix: string): StudentEntry {
-  return {
-    id: `student-${idSuffix}`,
-    fullName: "",
-    birthDate: "",
-    rank: "",
-    distances: [createDistance(`${idSuffix}-1`)],
-  };
-}
-
-function createRepresentative(idSuffix: string): RepresentativeEntry {
-  return {
-    id: `representative-${idSuffix}`,
-    fullName: "",
-    email: "",
-    phone: "",
-    school: "",
-  };
-}
-
-function isEmailValid(email: string) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-}
-
-function formatPhoneRu(value: string) {
-  const digits = value.replace(/\D/g, "");
-  let normalized = digits;
-
-  if (normalized.startsWith("8")) {
-    normalized = `7${normalized.slice(1)}`;
-  }
-  if (!normalized.startsWith("7")) {
-    normalized = `7${normalized}`;
-  }
-
-  const limited = normalized.slice(0, 11);
-  const country = limited.slice(0, 1);
-  const part1 = limited.slice(1, 4);
-  const part2 = limited.slice(4, 7);
-  const part3 = limited.slice(7, 9);
-  const part4 = limited.slice(9, 11);
-
-  let formatted = `+${country}`;
-  if (part1) {
-    formatted += ` (${part1}`;
-  }
-  if (part1.length === 3) {
-    formatted += ")";
-  }
-  if (part2) {
-    formatted += ` ${part2}`;
-  }
-  if (part3) {
-    formatted += `-${part3}`;
-  }
-  if (part4) {
-    formatted += `-${part4}`;
-  }
-
-  return formatted;
-}
-
-function isPhoneValid(phone: string) {
-  const digitsOnly = phone.replace(/\D/g, "");
-  return digitsOnly.length === 11 && digitsOnly.startsWith("7");
-}
-
-function isRepresentativeComplete(representative: RepresentativeEntry) {
-  return Boolean(
-    representative.fullName.trim() &&
-      representative.email.trim() &&
-      isEmailValid(representative.email) &&
-      representative.phone.trim() &&
-      isPhoneValid(representative.phone) &&
-      representative.school.trim(),
-  );
-}
-
-function isStudentComplete(student: StudentEntry) {
-  const profileValid =
-    student.fullName.trim() && student.birthDate.trim() && student.rank.trim();
-  const distancesValid =
-    student.distances.length > 0 &&
-    student.distances.every(
-      (distance) => distance.distance.trim() && distance.entryTime.trim(),
-    );
-
-  return Boolean(profileValid && distancesValid);
-}
+import { Fragment, useMemo, useState } from "react";
+import Image from "next/image";
+import { PAYMENT_AMOUNT } from "./_constants";
+import { ConsentsSection } from "./_components/ConsentsSection";
+import { EntityTabs } from "./_components/EntityTabs";
+import { PaymentSection } from "./_components/PaymentSection";
+import { RepresentativeForm } from "./_components/RepresentativeForm";
+import { StudentForm } from "./_components/StudentForm";
+import { createDistance, createRepresentative, createStudent, isRepresentativeComplete, isStudentComplete } from "./_utils";
+import { type ConsentState, type RepresentativeEntry, type StudentEntry, type TabKey } from "./_types";
 
 export default function RegistrationPage() {
   const [representatives, setRepresentatives] = useState<RepresentativeEntry[]>([
@@ -268,12 +147,6 @@ export default function RegistrationPage() {
     ? representatives.find((representative) => representative.id === activeRepresentativeId) ??
       representatives[0]
     : null;
-  const activeRepresentativeEmailInvalid = Boolean(
-    activeRepresentative?.email.trim() && !isEmailValid(activeRepresentative.email),
-  );
-  const activeRepresentativePhoneInvalid = Boolean(
-    activeRepresentative?.phone.trim() && !isPhoneValid(activeRepresentative.phone),
-  );
 
   const activeStudentId = activeTab.startsWith("student:")
     ? activeTab.replace("student:", "")
@@ -299,381 +172,97 @@ export default function RegistrationPage() {
   }, [consents, representatives, students]);
 
   return (
-    <main className="relative mx-auto flex min-h-screen w-full max-w-4xl items-center overflow-hidden px-4 py-6 sm:px-6 sm:py-10">
-      <div
+    <Fragment>
+      
+       <header className="flex items-center justify-between py-2">
+          <div className="flex items-start gap-3 mx-auto min-w-[56rem] px-4 sm:px-6">
+      
+            <span className="text-lg font-semibold tracking-wide text-sky-900">
+              canswim
+            </span>
+
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sky-700">
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                className="h-5 w-5 fill-current"
+              >
+                <path d="M12 2C8.9 6.2 6 9.2 6 13.1A6 6 0 0 0 12 19a6 6 0 0 0 6-5.9C18 9.2 15.1 6.2 12 2Z" />
+              </svg>
+            </div>
+          </div>
+        </header>{/* <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 rounded-3xl"
-      />
-      <div
+      /> */}
+      {/* <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[42%]"
-      />
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[42%] bg-gradient-to-b from-[#62FFE0] to-[#4054B2]"
+      /> */}
 
-      <section className="w-full rounded-xl border border-sky-200 bg-white p-4 text-slate-900 shadow-sm backdrop-blur-[1px] sm:rounded-2xl sm:p-6">
-        <h1 className="text-center text-xl font-semibold text-sky-900 sm:text-2xl">
-          Топ соревнования для самых быстрых плавцов
-        </h1>
-
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          {representatives.map((representative, index) => (
-            <div key={representative.id} className="relative">
-              <button
-                type="button"
-                onClick={() => setActiveTab(`representative:${representative.id}`)}
-                className={[
-                  "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition",
-                  activeTab === `representative:${representative.id}`
-                    ? "border-sky-500 bg-sky-500 text-white"
-                    : "border-sky-300 bg-white text-sky-800 hover:bg-sky-100",
-                ].join(" ")}
-              >
-                <span
-                  className={[
-                    "h-2.5 w-2.5 rounded-full",
-                    isRepresentativeComplete(representative)
-                      ? "bg-emerald-500"
-                      : "bg-red-500",
-                  ].join(" ")}
-                />
-                <span>Представитель {index + 1}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => removeRepresentative(representative.id)}
-                className="absolute -right-1 -top-2.5 z-10 h-5 w-5 rounded-full border border-sky-300 bg-white text-xs font-semibold leading-none text-sky-800 hover:bg-sky-100"
-                aria-label={`Удалить представителя ${index + 1}`}
-              >
-                ×
-              </button>
-            </div>
-          ))}
-
-          {students.map((student, index) => (
-            <div key={student.id} className="relative">
-              <button
-                type="button"
-                onClick={() => setActiveTab(`student:${student.id}`)}
-                className={[
-                  "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition",
-                  activeTab === `student:${student.id}`
-                    ? "border-sky-500 bg-sky-500 text-white"
-                    : "border-sky-300 bg-white text-sky-800 hover:bg-sky-100",
-                ].join(" ")}
-              >
-                <span
-                  className={[
-                    "h-2.5 w-2.5 rounded-full",
-                    isStudentComplete(student) ? "bg-emerald-500" : "bg-red-500",
-                  ].join(" ")}
-                />
-                <span>Пловец {index + 1}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => removeStudent(student.id)}
-                className="absolute -right-1 -top-2.5 z-10 h-5 w-5 rounded-full border border-sky-300 bg-white text-xs font-semibold leading-none text-sky-800 hover:bg-sky-100"
-                aria-label={`Удалить пловца ${index + 1}`}
-              >
-                ×
-              </button>
-            </div>
-          ))}
-
-          <button
-            type="button"
-            onClick={addStudent}
-            className="rounded-full border border-sky-300 bg-white px-4 py-2 text-sm font-medium text-sky-800 transition hover:bg-sky-100"
+      <section className="mx-auto max-w-4xl rounded-xl p-4 text-slate-900 sm:p-6">
+        <div className="pb-6">
+          <h1
+            className="max-w-[600px] mt-6 mx-auto text-center text-[64px] leading-none text-[#4054B2]"
+            style={{ fontFamily: "'Rubik One', sans-serif" }}
           >
-            + Пловца
-          </button>
-          <button
-            type="button"
-            onClick={addRepresentative}
-            className="rounded-full border border-sky-300 bg-white px-4 py-2 text-sm font-medium text-sky-800 transition hover:bg-sky-100"
-          >
-            + Представителя
-          </button>
+            Турнир<br/>по плаванью<br/>SPN 
+          </h1>
+          <h2 className="mt-6 mb-2 text-center text-lg text-slate-600">
+            Участвуй в здоровом будущем
+          </h2>
         </div>
 
-        <form className="mt-6 space-y-6 sm:space-y-8">
+        <EntityTabs
+          representatives={representatives}
+          students={students}
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          onRemoveRepresentative={removeRepresentative}
+          onRemoveStudent={removeStudent}
+          onAddStudent={addStudent}
+          onAddRepresentative={addRepresentative}
+          isRepresentativeComplete={isRepresentativeComplete}
+          isStudentComplete={isStudentComplete}
+        />
+
+        <form className="my-6 space-y-6 sm:space-y-8">
           {activeTab.startsWith("representative:") && activeRepresentative && (
-            <fieldset className="space-y-4">
-              <legend className="text-base font-medium sm:text-lg">Представитель</legend>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <label className="flex flex-col gap-1 sm:col-span-2">
-                  <span className="text-sm text-slate-700">Фамилия Имя Отчество</span>
-                  <input
-                    type="text"
-                    value={activeRepresentative.fullName}
-                    onChange={(e) =>
-                      updateRepresentative(
-                        activeRepresentative.id,
-                        "fullName",
-                        e.target.value,
-                      )
-                    }
-                    className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
-                    placeholder="Иванова Анна Сергеевна"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span className="text-sm text-slate-700">Почта</span>
-                  <input
-                    type="email"
-                    value={activeRepresentative.email}
-                    onChange={(e) =>
-                      updateRepresentative(activeRepresentative.id, "email", e.target.value)
-                    }
-                    className={[
-                      "rounded-lg bg-white px-3 py-2 outline-none transition focus:ring-2",
-                      activeRepresentativeEmailInvalid
-                        ? "border border-red-400 ring-red-200 focus:ring-red-300"
-                        : "border border-sky-200 ring-sky-300",
-                    ].join(" ")}
-                    placeholder="name@email.com"
-                  />
-                  {activeRepresentativeEmailInvalid && (
-                    <span className="text-xs text-red-600">
-                      Введите корректный email (например, name@email.com)
-                    </span>
-                  )}
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span className="text-sm text-slate-700">Телефон</span>
-                  <input
-                    type="tel"
-                    value={activeRepresentative.phone}
-                    onChange={(e) =>
-                      updateRepresentative(
-                        activeRepresentative.id,
-                        "phone",
-                        formatPhoneRu(e.target.value),
-                      )
-                    }
-                    className={[
-                      "rounded-lg bg-white px-3 py-2 outline-none transition focus:ring-2",
-                      activeRepresentativePhoneInvalid
-                        ? "border border-red-400 ring-red-200 focus:ring-red-300"
-                        : "border border-sky-200 ring-sky-300",
-                    ].join(" ")}
-                    placeholder="+7 (900) 000-00-00"
-                  />
-                  {activeRepresentativePhoneInvalid && (
-                    <span className="text-xs text-red-600">
-                      Введите корректный номер телефона в формате +7 (900) 000-00-00
-                    </span>
-                  )}
-                </label>
-
-                <label className="flex flex-col gap-1 sm:col-span-2">
-                  <span className="text-sm text-slate-700">Школа</span>
-                  <input
-                    type="text"
-                    value={activeRepresentative.school}
-                    onChange={(e) =>
-                      updateRepresentative(activeRepresentative.id, "school", e.target.value)
-                    }
-                    list="school-options"
-                    className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
-                    placeholder="Название школы"
-                  />
-                  <datalist id="school-options">
-                    <option value="spn" />
-                  </datalist>
-                </label>
-              </div>
-            </fieldset>
+            <RepresentativeForm
+              representative={activeRepresentative}
+              onUpdate={updateRepresentative}
+            />
           )}
 
           {activeTab.startsWith("student:") && activeStudent && (
-            <fieldset className="space-y-5">
-              <legend className="text-base font-medium sm:text-lg">
-                Пловец
-              </legend>
-
-              <div className="space-y-4 py-3 sm:py-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <label className="flex flex-col gap-1 sm:col-span-2">
-                    <span className="text-sm text-slate-700">Фамилия Имя Отчество</span>
-                    <input
-                      type="text"
-                      value={activeStudent.fullName}
-                      onChange={(e) =>
-                        updateStudent(activeStudent.id, "fullName", e.target.value)
-                      }
-                      className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
-                      placeholder="Петров Иван Олегович"
-                    />
-                  </label>
-
-                  <label className="flex flex-col gap-1">
-                    <span className="text-sm text-slate-700">Дата рождения</span>
-                    <input
-                      type="date"
-                      value={activeStudent.birthDate}
-                      onChange={(e) =>
-                        updateStudent(activeStudent.id, "birthDate", e.target.value)
-                      }
-                      className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
-                    />
-                  </label>
-
-                  <label className="flex flex-col gap-1">
-                    <span className="text-sm text-slate-700">Разряд</span>
-                    <select
-                      value={activeStudent.rank}
-                      onChange={(e) => updateStudent(activeStudent.id, "rank", e.target.value)}
-                      className="rounded-lg border border-sky-200 bg-white px-3 py-2 pr-10 outline-none ring-sky-300 transition focus:ring-2"
-                    >
-                      <option value="">Выберите разряд</option>
-                      <option value="||| (ю)">||| (ю)</option>
-                      <option value="|| (ю)">|| (ю)</option>
-                      <option value="| (ю)">| (ю)</option>
-                      <option value="|||">|||</option>
-                      <option value="||">||</option>
-                      <option value="|">|</option>
-                      <option value="КМС">КМС</option>
-                      <option value="МС">МС</option>
-                      <option value="МСМК">МСМК</option>
-                    </select>
-                  </label>
-                </div>
-
-                <div className="mt-12 mb-6 space-y-3">
-                  {activeStudent.distances.map((distance, distanceIndex) => (
-                    <div key={distance.id} className="grid gap-4 sm:grid-cols-2">
-                      <label className="flex flex-col gap-1">
-                        <span className="text-sm text-slate-700">
-                          Дистанция {distanceIndex + 1}
-                        </span>
-                        <select
-                          value={distance.distance}
-                          onChange={(e) =>
-                            updateDistance(
-                              activeStudent.id,
-                              distance.id,
-                              "distance",
-                              e.target.value,
-                            )
-                          }
-                          className="rounded-lg border border-sky-200 bg-white px-3 py-2 pr-10 outline-none ring-sky-300 transition focus:ring-2"
-                        >
-                          <option value="">Выберите дистанцию</option>
-                          <option value="100м в/с">100м в/с</option>
-                          <option value="50м в/с">50м в/с</option>
-                        </select>
-                      </label>
-
-                      <label className="flex flex-col gap-1">
-                        <span className="text-sm text-slate-700">Заявочное время</span>
-                        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-lg">
-                          <select
-                            value={(distance.entryTime.split(":")[0] ?? "00").padStart(2, "0")}
-                            onChange={(e) =>
-                              updateDistance(
-                                activeStudent.id,
-                                distance.id,
-                                "entryTime",
-                                `${e.target.value}:${(distance.entryTime.split(":")[1] ?? "00").padStart(2, "0")}`,
-                              )
-                            }
-                            className="rounded-lg border border-sky-200 bg-white px-2 py-2 pr-8 text-center outline-none ring-sky-300 focus:ring-2"
-                          >
-                            {minuteOptions.map((value) => (
-                              <option key={value} value={String(value).padStart(2, "0")}>
-                                {String(value).padStart(2, "0")}
-                              </option>
-                            ))}
-                          </select>
-                          <span className="text-lg font-semibold text-sky-900">:</span>
-                          <select
-                            value={(distance.entryTime.split(":")[1] ?? "00").padStart(2, "0")}
-                            onChange={(e) =>
-                              updateDistance(
-                                activeStudent.id,
-                                distance.id,
-                                "entryTime",
-                                `${(distance.entryTime.split(":")[0] ?? "00").padStart(2, "0")}:${e.target.value}`,
-                              )
-                            }
-                            className="rounded-lg border border-sky-200 bg-white px-2 py-2 pr-8 text-center outline-none ring-sky-300 focus:ring-2"
-                          >
-                            {minuteOptions.map((value) => (
-                              <option key={value} value={String(value).padStart(2, "0")}>
-                                {String(value).padStart(2, "0")}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </label>
-                    </div>
-                  ))}
-
-                  <button
-                    type="button"
-                    onClick={() => addDistance(activeStudent.id)}
-                    className="w-full rounded-lg border border-sky-300 bg-white px-3 py-2 text-sm font-medium text-sky-800 hover:bg-sky-100 sm:w-auto"
-                  >
-                    Добавить еще дистанцию
-                  </button>
-                </div>
-              </div>
-            </fieldset>
+            <StudentForm
+              student={activeStudent}
+              minuteOptions={minuteOptions}
+              onUpdateStudent={updateStudent}
+              onUpdateDistance={updateDistance}
+              onAddDistance={addDistance}
+            />
           )}
 
-          <fieldset className="space-y-3">
-            <legend className="text-base font-medium sm:text-lg">Подтверждения</legend>
-            <label className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                checked={consents.regulation}
-                onChange={(e) =>
-                  setConsents((prev) => ({ ...prev, regulation: e.target.checked }))
-                }
-                className="mt-0.5 h-5 w-5 accent-sky-500 sm:mt-1 sm:h-4 sm:w-4"
-              />
-              <span>Ознакомлена с регламентом</span>
-            </label>
-
-            <label className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                checked={consents.policy}
-                onChange={(e) =>
-                  setConsents((prev) => ({ ...prev, policy: e.target.checked }))
-                }
-                className="mt-0.5 h-5 w-5 accent-sky-500 sm:mt-1 sm:h-4 sm:w-4"
-              />
-              <span>Ознакомлена с положением</span>
-            </label>
-
-            <label className="flex items-start gap-3">
-              <input
-                type="checkbox"
-                checked={consents.personalData}
-                onChange={(e) =>
-                  setConsents((prev) => ({ ...prev, personalData: e.target.checked }))
-                }
-                className="mt-0.5 h-5 w-5 accent-sky-500 sm:mt-1 sm:h-4 sm:w-4"
-              />
-              <span>Согласие на обработку данных</span>
-            </label>
-          </fieldset>
-
-          <div className="space-y-3 pt-6 text-center">
-            <button
-              type="button"
-              disabled={!isFormValid}
-              className="mx-auto block w-full rounded-lg bg-amber-300 px-5 py-2.5 font-medium text-amber-950 transition hover:bg-amber-200 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-            >
-              Оплатить
-            </button>
-            <p className="text-slate-600">Сумма к оплате: {PAYMENT_AMOUNT} руб.</p>
-          </div>
+          <ConsentsSection consents={consents} onChange={setConsents} />
+          <PaymentSection amount={PAYMENT_AMOUNT} isFormValid={isFormValid} />
         </form>
       </section>
-    </main>
+
+     <div className="relative z-10 mx-auto -mb-18 max-w-4xl">
+        <Image
+          src="/assets/swimmer.png"
+          alt="Плавательный бассейн"
+          width={1280}
+          height={500}
+          className="w-full object-cover"
+          priority
+        />
+      </div>
+
+      <footer className="-mt-36 bg-gradient-to-b from-[#62FFE0] to-[#4054B2] min-h-[360px]">
+ 
+      </footer>
+    </Fragment>
   );
 }
