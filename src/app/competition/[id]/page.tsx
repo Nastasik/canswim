@@ -11,6 +11,7 @@ import { InfoCard } from "@/_components/InfoCard";
 import { CustomSection } from "@/_layouts/CustomSection";
 import { CONTACTS_DATA, PRIZE_FUND_TEXT, SOCIAL_NETWORKS_TEXT, SWIMMING_SHEDULE_TEXT, SWIMS_INFO } from "./_constants";
 import { ParentsInfoCard } from "@/_components/ParentsInfoCard";
+import { RunningString } from "@/_components/RunningString";
 
 
 async function fakeFetchGreeting() {
@@ -64,7 +65,7 @@ const {place, age, date} = searchParams;
   return (
     <>
     <main className="mx-auto flex min-h-screen flex-col">
-      <CustomSection direction = "row" className="bg-[url('../../public/assets/swimmer.png')]">
+      <CustomSection direction = "row" className="bg-[url('../../public/assets/people.png')]">
         <div className="flex flex-col justify-between mr-2">
           <InfoCard title="Место проведения:" text={place} />
           <InfoCard title="Дата проведения:" text={date} />
@@ -86,7 +87,7 @@ const {place, age, date} = searchParams;
           </Button>
         </div>
       </CustomSection>
-      <CustomSection title="Дистанции" className="bg-gradient-to-b from-sky-300 via-sky-500 to-sky-900">
+      <CustomSection title="Дистанции" background="white">
         <div className="flex justify-between">
           {DISTANCES.map(({swimmingStyle, swimmingDistances}) => <DistanceCard key={swimmingStyle} swimmingStyle={swimmingStyle} swimmingDistances={swimmingDistances}/> )}
         </div>
@@ -94,14 +95,12 @@ const {place, age, date} = searchParams;
       <CustomSection title="Программа соревнований" className="bg-[url('../../public/assets/swimming_pool.png')]">
         {SWIMS_INFO.map(({title, infoForParents, infoForParticipant, part1Title, part2Title}, index) => <ParentsInfoCard key={index} title={title} part1Title={part1Title} part2Title={part2Title} infoForParents={infoForParents} infoForParticipant={infoForParticipant}/> )}
       </CustomSection>
-      <CustomSection className="bg-gradient-to-b from-black to-stone-900">
-        {SOCIAL_NETWORKS_TEXT}
+      <RunningString text={SOCIAL_NETWORKS_TEXT} />
+      <CustomSection title="Расписание заплывов" className="">
+        <InfoCard text={SWIMMING_SHEDULE_TEXT} textPosition="center" img="/assets/boy.png" imgPosition="right" imgSize="200xauto"/>
       </CustomSection>
-      <CustomSection title="Расписание заплывов" className="bg-gradient-to-b from-orange-500 to-orange-700">
-        <InfoCard text={SWIMMING_SHEDULE_TEXT} textPosition="center"/>
-      </CustomSection>
-      <CustomSection title="Призовой фонд" direction="row" className="bg-[url('../../public/assets/prize.png')]">
-        {PRIZE_FUND_TEXT.map(({ title, text }) => <InfoCard key={title} text={text} title={title} textPosition="center" /> )}
+      <CustomSection title="Призовой фонд" direction="row">
+        {PRIZE_FUND_TEXT.map(({ title, text, img }) => <InfoCard key={title} img={img} text={text} title={title} textPosition="center" titlePosition="center"/> )}
       </CustomSection>
       <CustomSection title="Контакты" direction="row">
         <div className="flex flex-col justify-between mr-2">

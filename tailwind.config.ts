@@ -7,7 +7,26 @@ const config: Config = {
     "./src/_layouts/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
-    extend: {},
+    extend: {
+      spacing: {
+        '128': '32rem', // создает класс p-128, m-128, pt-128 и т.д.
+        '12c': '12px'
+      },
+      keyframes: {
+        "ticker-slow": {
+          "from": { transform: "translateX(0)" },
+          "to": { transform: "translateX(-100%)" },
+        },
+         wiggle: {
+          '0%, 100%': { transform: 'rotate(-3deg)' },
+          '50%': { transform: 'rotate(3deg)' },
+        }
+      },
+            animation: {
+        ticker3: 'ticker-slow 35s linear infinite',
+        wiggle: 'wiggle 1s ease-in-out infinite',
+      },
+    },
   },
   plugins: [],
 };
