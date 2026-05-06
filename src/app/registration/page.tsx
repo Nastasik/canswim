@@ -208,7 +208,7 @@ export default function RegistrationPage() {
           >
             Турнир<br/>по плаванью<br/>SPN 
           </h1>
-          <h2 className="mt-6 mb-2 text-center text-lg text-slate-600">
+          <h2 className="mt-6 mb-2 text-center text-lg font-bold text-[#4054B2]">
             Участвуй в здоровом будущем
           </h2>
         </div>
