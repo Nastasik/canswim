@@ -131,28 +131,23 @@ const {place, age, date} = searchParams;
           {MOTIVATIONAL_TEXT.map(({title, text, icon}) => <IconCard2 className="mr-12c" icon={icon} key={title} text={text} title={title} /> )}
         </div>
       </CustomSection>
-      <Button className="mr-6" onClick={() => false}>
-          Часто задаваемые вопросы
-      </Button>
-      <Button className="mr-6" onClick={() => false}>
-            Политика конфидициальности
-      </Button>
+     
       <footer className="w-full rounded-t-3xl bg-[#4054B2] px-6 py-8 text-white shadow-[0_20px_55px_rgba(25,40,105,0.35)] sm:px-10 sm:py-10">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div className="space-y-7 grid  content-between ">
             <h2
               className="leading-[0.95] text-white font-bold"
-              style={{ fontFamily: '"Rubik One", sans-serif', fontSize: "64px" }}
+              style={{ fontFamily: '"Rubik One", sans-serif', fontSize: "124px" }}
             >
               Участвуй<br/>в <span className="text-[#60F5DD]">здоровом</span><br/>будущем
             </h2>
 
          
             <div>
-              <div className="inline-flex rounded-[32px] bg-gradient-to-br from-white to-sky-300 p-[5px] shadow-[0_12px_30px_rgba(180,222,255,0.4)]">
+              <div className="inline-flex rounded-[36px] bg-gradient-to-br from-white to-sky-300 p-[5px] shadow-[0_12px_30px_rgba(180,222,255,0.4)]">
                 <button
                   type="button"
-                  className="rounded-[32px] bg-[#4054B2] px-7 py-3 text-sm font-semibold tracking-wide text-white transition hover:bg-[#4b61c6] sm:text-base"
+                  className="rounded-[32px] bg-[#4054B2] px-8 py-4 text-2xl font-semibold tracking-wide text-white transition hover:bg-[#4b61c6] sm:text-2xl"
                 >
                   Хочу на турнир SPN
                 </button>
@@ -191,10 +186,10 @@ const {place, age, date} = searchParams;
         </div>
 
         <div className="mt-8 grid items-center gap-4 pt-5 text-xs sm:grid-cols-3 sm:text-sm">
-          <div className="text-left text-white/90">CANSWIM @ 2026</div>
+          <div className="text-left text-white/90 text-md">CANSWIM @ 2026</div>
           <a
             href="#"
-            className="text-center text-white underline underline-offset-4 hover:text-sky-200"
+            className="text-md text-center text-white underline underline-offset-4 hover:text-sky-200"
           >
             Политика обработки персональных данных
           </a>
