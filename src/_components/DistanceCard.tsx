@@ -25,7 +25,7 @@ export function DistanceCard({
         <div>
             <p>{swimmingStyle}</p>
             <div className="flex text-xs">
-              {swimmingDistances.map((tag) => <Button className="mr-2" variant="outline" onClick={onClick}>{tag}</Button>)}
+              {swimmingDistances.map((tag) => <Button size="sm" className="mr-2" variant="outline-dark" onClick={onClick}>{tag}</Button>)}
             </div>
         </div>
     </div>

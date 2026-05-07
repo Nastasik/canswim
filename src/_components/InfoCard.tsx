@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Text } from "./Text";
 
 type InfoCardProps = {
     title?: string;
@@ -52,9 +53,9 @@ export function InfoCard({
 
   return (
     <div className={`relative p-2 w-full`}>
-      <div className={`${className} flex flex-col p-2`}>
-        {title ? <h2 className={`text-lg ${TITLE_POSITION[titlePosition]} ${PADDING[padding]} font-medium`}>{title}</h2> : null}
-        <div className={`${TEXT_POSITION[textPosition]} inline-block whitespace-pre-wrap text-base text-zinc-500`}>{text}</div>
+      <div className={`${className} flex ${TEXT_POSITION[textPosition]} text-custom-blue  flex-col p-2`}>
+        {title ? <Text as="h2" size="md">{title}</Text> : null}
+        <Text size="xs">{text}</Text>
       </div>
       {/* <div className={`${className} p-2`}> */}
       {img ? <img className={`${IMG_POSITION[imgPosition]} max-w-lg ${IMG_SIZE[imgSize]} object-cover`} src={img} alt="" /> : null}

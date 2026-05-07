@@ -8,9 +8,16 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      // fontFamily: {
+      //   rubik: ['"Rubik One"', 'sans-serif'],
+      // },
       spacing: {
         '128': '32rem', // создает класс p-128, m-128, pt-128 и т.д.
         '12c': '12px'
+      },
+      colors: {
+        'custom-blue': '#4054B2',
+        'custom-cyan': "#60F5DD",
       },
       keyframes: {
         "ticker-slow": {

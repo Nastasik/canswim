@@ -1,3 +1,4 @@
+import { Text } from "@/_components/Text";
 import React, { useMemo } from "react";
 
 type CustomSectionProps = {
@@ -5,7 +6,7 @@ type CustomSectionProps = {
     title?: string;
     direction?: string;
     className?: string;
-    background?: 'colored' | 'white';
+    background?: 'colored' | 'white' | 'border';
 };
 
 export function CustomSection({
@@ -24,14 +25,15 @@ export function CustomSection({
   const BACKGROUND: any = {
     white: "bg-white",
     colored: "",
+    border: ""
   };
 
-  const isBorder = useMemo(() => background === 'colored' ? "rounded-2xl border border-zinc-200" : "", [background]);
-  
+  const isBorder = useMemo(() => background === 'border' ? "rounded-2xl border border-zinc-200 bg-white mx-6" : "", [background]);
+
   return (
-     <section className={`${className} ${BACKGROUND[background]}`}>
-        <div className={`${isBorder} bg-white p-5 mx-6 my-12 opacity-80`}>
-          {title ? <h2 className="flex justify-center text-lg font-medium">{title}</h2> : null}
+     <section className={`relative ${className} ${BACKGROUND[background]}`}>
+        <div className={`${isBorder} w-full p-5 my-12 opacity-80`}>
+          {title ? <Text as="h2" size="xl" weight="bold" className="flex justify-center">{title}</Text> : null}
           <div className={`${DIRECTIONS[direction]} items-center`}>
             {children}
           </div>

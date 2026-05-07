@@ -7,6 +7,15 @@ body {
   height: 100%;
 }
 
+@font-face {
+  font-family: 'Rubik One'; /* Имя, которое будете использовать в Tailwind */
+  src: url('/fonts/RubikOne-Regular.ttf') format('ttf'); /* Путь к файлу */
+  /* font-weight: 400; */
+  /* font-style: bold; */
+  /* font-display: swap; */
+  /* line-height: normal; */
+}
+
 @layer components {
   .border-wavy {
     position: relative;

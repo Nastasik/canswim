@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/_components/Button";
 import { DataTable, type DataTableColumn } from "@/_components/DataTable";
+import { Text } from "@/_components/Text";
 import { useCounterStore } from "@/store/counter";
 import { useState, Fragment } from "react";
 import { useRouter } from "next/navigation";
@@ -76,11 +77,9 @@ export default function HomePage() {
   ];
 
   const rows: UserRow[] = [
-    { id: "u1", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
-    { id: "u2", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
-    { id: "u3", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
-    { id: "u4", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
-    { id: "u5", place: "спортивный комплекс Родина Химки, Московская область, ул. Чкалова, 4а", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
+    { id: "u1", place: "Химки CК Родина", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
+    { id: "u2", place: "Химки CК Родина", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
+    { id: "u3", place: "Химки CК Родина", date: "1 февраля 2026", age: "6 - 14 лет", status: "active" },
   ];
 
   return (
@@ -89,9 +88,9 @@ export default function HomePage() {
         <h1 className="text-5xl font-semibold tracking-tight w-1/2">
           Соревнования по плаванию для детей
         </h1>
-        <p className="text-zinc-600">
+        <Text size="lg" className="text-zinc-600">
           Плавание это по-любви
-        </p>
+        </Text>
         {/* <div className="absolute bottom-0 left-0 rounded-2xl border border-zinc-200 bg-white p-14"></div> */}
     </header>
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-6 px-6 py-12">
