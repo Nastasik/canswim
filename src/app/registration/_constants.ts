@@ -1,4 +1,4 @@
-export const PAYMENT_AMOUNT = 2300;
+export const PAYMENT_AMOUNT = 3500;
 
 export const RANK_OPTIONS = [
   "||| (ю)",
