@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { DistanceCard } from "@/_components/DistanceCard";
 import { InfoCard } from "@/_components/InfoCard";
 import { CustomSection } from "@/_layouts/CustomSection";
-import { CONTACTS_DATA, FAQ_TEXT, LABEL, PRIZE_FUND_TEXT, SOCIAL_NETWORKS_TEXT, SWIMMING_SHEDULE_TEXT, SWIMS_INFO, SWIMS_INFO_2, TITLE } from "./_constants";
+import { CONTACTS_DATA, FAQ_TEXT, LABEL, MOTIVATIONAL_TEXT, PRIZE_FUND_TEXT, SOCIAL_NETWORKS_TEXT, SWIMMING_SHEDULE_TEXT, SWIMS_INFO, SWIMS_INFO_2, TITLE } from "./_constants";
 import { ParentsInfoCard } from "@/_components/ParentsInfoCard";
 import { RunningString } from "@/_components/RunningString";
 import { Text } from "@/_components/Text";
@@ -17,6 +17,7 @@ import { IconCard } from "@/_components/IconCard";
 import Icon1 from "../../../../public/icons/svg1.svg";
 import { ColoredButton } from "@/_components/ColoredButton";
 import { FAQCard } from "@/_components/FAQCard";
+import { IconCard2 } from "@/_components/IconCard2";
 
 async function fakeFetchGreeting() {
   await new Promise((r) => setTimeout(r, 350));
@@ -115,21 +116,20 @@ const {place, age, date} = searchParams;
         <Text size="xxl" weight="bold">2026</Text>
         <Text size="xl" weight="bold">ПРИЗЫ</Text>
       </div>
-      <div className="flex rounded-3xl bg-custom-cyan p-[24px] mx-[24px]">
+      <div className="flex rounded-3xl bg-custom-cyan p-[24px] mx-[24px] justify-between">
         <Text size="md">
           Следи за нами в соц сетях 
 и узновай о событиях первым
         </Text >
-        <Button variant="colored" className="w-">Подписаться</Button>
+        <Button variant="colored" className="ml-12c">Подписаться</Button>
       </div>
       <CustomSection title="FAQ">
         {FAQ_TEXT.map(({ answer, text }) => <FAQCard key={answer} text={text} answer={answer}/> )}
       </CustomSection>
-      <CustomSection title="Контакты" direction="row">
-        <div className="flex flex-col justify-between mr-2">
-          {CONTACTS_DATA.map(({title, text}) => <InfoCard key={title} text={text} title={title} /> )}
+      <CustomSection title="Плавать здорово!" direction="row">
+        <div className="flex w-full mt-8">
+          {MOTIVATIONAL_TEXT.map(({title, text, icon}) => <IconCard2 className="mr-12c" icon={icon} key={title} text={text} title={title} /> )}
         </div>
-        <div>Карта</div>
       </CustomSection>
       <Button className="mr-6" onClick={() => false}>
           Часто задаваемые вопросы

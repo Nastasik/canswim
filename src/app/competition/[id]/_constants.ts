@@ -1,3 +1,5 @@
+import Icon1 from "../../../../public/icons/svg1.svg";
+
 export const SWIMS_INFO = [
     {
         title: "Регистрация",
@@ -189,4 +191,23 @@ text: "Испытаешь себя. Пообщаешься с командой,
 },{
      answer: "Что брать с собой?",
      text: ""
+},]
+
+export const MOTIVATIONAL_TEXT = [{
+title: "КРЕПКОЕ ТЕЛО", 
+text: "Безопасно",
+icon: Icon1
+}, {
+title: "SOFT SKILLS", 
+text: "Дисциплина,  стрессоустойчивость",
+}, {
+title: "МОЗГ", 
+text: "Как при медитацие или молитве",
+}, {
+title: "ПАМЯТЬ", 
+text: "Приток крови и кислорода",
+}, {
+title: "ОБЩЕНИЕ", 
+text: "Дружная команда с ценностью развитие ",
+icon: Icon1
 },]

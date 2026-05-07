@@ -1,6 +1,6 @@
 import * as React from "react";
 
-type TextSize = "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
+type TextSize = "xxxs" | "xxs" | "xs" | "sm" | "md" | "lg" | "xl" | "xxl";
 type TextWeight = "normal" | "medium" | "semibold" | "bold";
 type TextColor = "blue" | "white";
 type TextPosition = "center" | "left";
@@ -27,6 +27,8 @@ export function Text({
   const Component = as;
 
   const sizes: Record<TextSize, string> = {
+    xxxs: "text-[12px]",
+    xxs: "text-[16px]",
     xs: "text-[20px]",
     sm: "text-[24px]",
     md: "text-[32px]",
