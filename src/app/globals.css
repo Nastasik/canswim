@@ -9,3 +9,31 @@ body {
   height: 100%;
 }
 
+@font-face {
+  font-family: 'Rubik One'; /* Имя, которое будете использовать в Tailwind */
+  src: url('/fonts/RubikOne-Regular.ttf') format('ttf'); /* Путь к файлу */
+  /* font-weight: 400; */
+  /* font-style: bold; */
+  /* font-display: swap; */
+  /* line-height: normal; */
+}
+
+@layer components {
+  .border-wavy {
+    position: relative;
+    border: 2px solid transparent; /* Оставляем место для маски */
+    background-image: 
+      radial-gradient(circle at 10px -5px, transparent 15px, currentColor 16px, currentColor 18px, transparent 19px),
+      radial-gradient(circle at 10px 15px, transparent 15px, currentColor 16px, currentColor 18px, transparent 19px);
+    background-size: 20px 20px;
+    background-repeat: repeat-x;
+    background-position: 0 0, 0 10px;
+    
+    /* Используем mask-image для создания эффекта границы */
+    -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 50%), 
+                        linear-gradient(to bottom, transparent 50%, #000 50%);
+    mask-image: linear-gradient(to bottom, #000 50%, transparent 50%), 
+                linear-gradient(to bottom, transparent 50%, #000 50%);
+  }
+}
+

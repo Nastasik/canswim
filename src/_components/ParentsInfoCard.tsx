@@ -1,29 +1,30 @@
 import * as React from "react";
 import { InfoCard } from "./InfoCard";
+import { Text } from "./Text";
+import { Button } from "./Button";
 
 type ParentsInfoCardProps = {
-    infoForParticipant?: string;
-    title?: string;
-    infoForParents?: string;
-    part1Title?: string;
-    part2Title?: string;
+    competitionEvent?: string;
+    time?: string;
+    details?: string;
+    buttons?: string[];
     className?: string;
 };
 
 export function ParentsInfoCard({
   className = "",
-  title,
-  part1Title,
-  part2Title,
-  infoForParents,
-  infoForParticipant, 
+  time,
+  buttons,
+  details,
+  competitionEvent, 
 }: ParentsInfoCardProps) {
   return (
-    <div className="p-2">
-        {title ? <h2 className="flex justify-center">{title}</h2> : null}
-        <div className="flex text-xs justify-between" >
-            {infoForParents ? <InfoCard className="w-80" padding="8" titlePosition="center" title={part1Title} text={infoForParents}/> : null}
-            {infoForParticipant ? <InfoCard className="w-80" padding="8" titlePosition="center" title={part2Title} text={infoForParticipant}/> : null}
+    <div className={`${className} flex p-8 rounded-3xl bg-custom-cyan bg-opacity-30 my-6`}>
+        <Text size="lg" font="rubik" weight="bold" className="block w-[343px]">{time}</Text>
+        <div className="flex flex-col justify-center pl-8" >
+            <Text as="p" font="rubik" size="md" weight="bold">{competitionEvent}</Text>
+            {details ? <Text as="p" font="rubik" size="sm" weight="bold" className="mt-4">{details}</Text> : null}
+            {buttons && buttons.length ? <div>{buttons.map((text: any) => <Button size="sm" variant="grey" className="mt-2 mr-2">{text}</Button>)}</div> : null}
         </div>
     </div>
   );
