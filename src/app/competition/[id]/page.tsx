@@ -18,6 +18,7 @@ import Icon1 from "../../../../public/icons/svg1.svg";
 import { ColoredButton } from "@/_components/ColoredButton";
 import { FAQCard } from "@/_components/FAQCard";
 import { IconCard2 } from "@/_components/IconCard2";
+import { TournamentCtaButton } from "@/_components/TournamentCtaButton";
 
 async function fakeFetchGreeting() {
   await new Promise((r) => setTimeout(r, 350));
@@ -80,20 +81,7 @@ const {place, age, date} = searchParams;
           </div>
           <InfoCard title={place} text={`возраст ${age}`} />
         </div>
-        <div className="flex items-end justify-end flex-col">
-          <Button className="mr-6" variant="primary"  onClick={() => false}>
-            Регламент
-          </Button>
-          <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
-            Зарегистрировать пловца
-          </Button>
-          {/* <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
-            Рейтинг результатов участников
-          </Button> */}
-          <div>Результаты соревнований появятся здесь</div>
-          {/* <Button className="mr-6 mt-2" variant="primary" onClick={() => false}>
-            Смотреть результаты
-          </Button> */}
+       
         <div className="flex justify-between items-end mt-[360px]">
           <div className="h-[207px] ml-[24px]">
             <IconCard text="Крепкий ребенок" icon={Icon1} />
@@ -111,12 +99,13 @@ const {place, age, date} = searchParams;
         </div>
         <div className="flex flex-col items-center mt-[210px]">
           <Text size="md" color="white" position="center" className=" w-[495px]">{LABEL}</Text>
-          <Button className="mr-6 mt-12" onClick={() => false}>
-              Хочу на турнир SPN
-          </Button>      
+          <TournamentCtaButton containerClassName="mr-6 mt-12" onClick={() => false} />
         </div>
         <img src="/assets/swimmer2.png" className="absolute bottom-0 w-full h-[1171px] -z-10"/>
       </CustomSection>
+      <div className="max-w-4xl mx-auto">
+
+      
       <CustomSection title="Выбери дистанцию" background="white">
         <div className="flex justify-between">
           {DISTANCES.map(({swimmingStyle, swimmingDistances}) => <DistanceCard key={swimmingStyle} swimmingStyle={swimmingStyle} swimmingDistances={swimmingDistances}/> )}
@@ -145,27 +134,19 @@ const {place, age, date} = searchParams;
           {MOTIVATIONAL_TEXT.map(({title, text, icon}) => <IconCard2 className="mr-12c" icon={icon} key={title} text={text} title={title} /> )}
         </div>
       </CustomSection>
-     
+     </div>
       <footer className="w-full rounded-t-3xl bg-[#4054B2] px-6 py-8 text-white shadow-[0_20px_55px_rgba(25,40,105,0.35)] sm:px-10 sm:py-10">
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div className="space-y-7 grid  content-between ">
             <h2
-              className="leading-[0.95] text-white font-bold"
+              className="leading-[0.95] text-white"
               style={{ fontFamily: '"Rubik One", sans-serif', fontSize: "124px" }}
             >
               Участвуй<br/>в <span className="text-[#60F5DD]">здоровом</span><br/>будущем
             </h2>
 
-         
             <div>
-              <div className="inline-flex rounded-[36px] bg-gradient-to-br from-white to-sky-300 p-[5px] shadow-[0_12px_30px_rgba(180,222,255,0.4)]">
-                <button
-                  type="button"
-                  className="rounded-[32px] bg-[#4054B2] px-8 py-4 text-2xl font-semibold tracking-wide text-white transition hover:bg-[#4b61c6] sm:text-2xl"
-                >
-                  Хочу на турнир SPN
-                </button>
-              </div>
+              <TournamentCtaButton />
             </div>
           </div>
 
