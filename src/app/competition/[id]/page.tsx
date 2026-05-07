@@ -137,6 +137,81 @@ const {place, age, date} = searchParams;
       <Button className="mr-6" onClick={() => false}>
             Политика конфидициальности
       </Button>
+      <footer className="w-full rounded-t-3xl bg-[#4054B2] px-6 py-8 text-white shadow-[0_20px_55px_rgba(25,40,105,0.35)] sm:px-10 sm:py-10">
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+          <div className="space-y-7 grid  content-between ">
+            <h2
+              className="leading-[0.95] text-white font-bold"
+              style={{ fontFamily: '"Rubik One", sans-serif', fontSize: "64px" }}
+            >
+              Участвуй<br/>в <span className="text-[#60F5DD]">здоровом</span><br/>будущем
+            </h2>
+
+         
+            <div>
+              <div className="inline-flex rounded-[32px] bg-gradient-to-br from-white to-sky-300 p-[5px] shadow-[0_12px_30px_rgba(180,222,255,0.4)]">
+                <button
+                  type="button"
+                  className="rounded-[32px] bg-[#4054B2] px-7 py-3 text-sm font-semibold tracking-wide text-white transition hover:bg-[#4b61c6] sm:text-base"
+                >
+                  Хочу на турнир SPN
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex relative sm:p-6">
+          
+
+            <div className="w-[60%] relative h-full h-[430px] w-[320px] text-sm text-white/95 sm:text-base">
+              <div className="absolute left-14 top-[332px] w-[240px] -rotate-[14deg] rounded-xl border border-white/25 bg-white/15 px-4 py-3 shadow-[0_10px_25px_rgba(8,19,67,0.35)] backdrop-blur-sm">
+                С SPN c 10 лет
+              </div>
+              <div className="absolute left-8 top-[244px] w-[220px] -rotate-[7deg] rounded-xl border border-white/25 bg-white/15 px-4 py-3 shadow-[0_10px_25px_rgba(8,19,67,0.35)] backdrop-blur-sm">
+                КМС
+              </div>
+              <div className="absolute left-2 top-[152px] w-[248px] rotate-[1deg] rounded-xl border border-white/25 bg-white/15 px-4 py-3 shadow-[0_10px_25px_rgba(8,19,67,0.35)] backdrop-blur-sm">
+                учусь в Высшей школе экономики
+              </div>
+              <div className="absolute left-10 top-[78px] w-[260px] rotate-[9deg] rounded-xl border border-white/25 bg-white/15 px-4 py-3 shadow-[0_10px_25px_rgba(8,19,67,0.35)] backdrop-blur-sm">
+                ЕГЭ математика 100 баллов
+              </div>
+              <div className="absolute left-14 top-0 w-[248px] rotate-[16deg] rounded-xl border border-white/25 bg-white/15 px-4 py-3 shadow-[0_10px_25px_rgba(8,19,67,0.35)] backdrop-blur-sm">
+                ЕГЭ физика 100 баллов
+              </div>
+            </div>
+             <div className="overflow-hidden">
+              <img
+                src="/assets/cool.png"
+                alt="Мальчик вид сверху"
+                className="w-full h-[600px] object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-8 grid items-center gap-4 pt-5 text-xs sm:grid-cols-3 sm:text-sm">
+          <div className="text-left text-white/90">CANSWIM @ 2026</div>
+          <a
+            href="#"
+            className="text-center text-white underline underline-offset-4 hover:text-sky-200"
+          >
+            Политика обработки персональных данных
+          </a>
+           <div className="flex items-center gap-3">
+              {["VK", "MAX", "TG"].map((network) => (
+                <a
+                  key={network}
+                  href="#"
+                  aria-label={network}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-white/10 text-xs font-bold uppercase tracking-wide transition hover:bg-white/25"
+                >
+                  {network}
+                </a>
+              ))}
+            </div>
+        </div>
+      </footer>
     </main>
     </>
   );

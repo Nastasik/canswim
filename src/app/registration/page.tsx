@@ -299,7 +299,7 @@ export default function RegistrationPage() {
   }, [consents, representatives, students]);
 
   return (
-    <main className="relative mx-auto flex min-h-screen w-full max-w-4xl items-center overflow-hidden px-4 py-6 sm:px-6 sm:py-10">
+    <main className="relative mx-auto flex min-h-screen w-full max-w-5xl flex-col items-stretch gap-8 overflow-hidden px-4 py-6 sm:px-6 sm:py-10">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 rounded-3xl"
