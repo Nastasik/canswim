@@ -2,7 +2,7 @@ import * as React from "react";
 import { Text } from "./Text";
 
 type IconCardProps = {
-    text?: string;
+    children?: React.ReactNode;
     textPosition?: 'between' | 'center';
     padding?: '0' | '8' | '16';
     className?: string;
@@ -11,7 +11,7 @@ type IconCardProps = {
 
 export function IconCard({
   className = "",
-  text,
+  children,
   icon,
 }: IconCardProps) {
 
@@ -22,7 +22,7 @@ export function IconCard({
       <div>{icon ? <Icon /> : null}</div>
       
       <div className={`${className} flex text-custom-blue  flex-col p-2 mr-[24px]`}>
-        <Text as="p" size="sm" weight="bold" color="white">{text}</Text>
+        <Text as="p" size="sm" weight="bold" color="white">{children}</Text>
       </div>
     </div>
   );

@@ -174,7 +174,7 @@ export const SWIMS_INFO_2 = [
 export const TITLE =`Турнир 
  по плаванью 
  SPN `
-export const LABEL = "Турнир школы SPN это про \<\/\b\>силу духа\<\/\b\> и стремление к высоким <b>достижениям</b>"
+export const LABEL = "Турнир школы SPN это про силу духа и стремление к высоким достижениям"
 
 export const FAQ_TEXT = [{
 answer: "Что я получу на турнире школы SPN?",

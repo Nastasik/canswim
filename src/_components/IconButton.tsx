@@ -7,6 +7,7 @@ type IconButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function IconButton({
   icon,
+  
   onClick
 }: IconButtonProps) {
 

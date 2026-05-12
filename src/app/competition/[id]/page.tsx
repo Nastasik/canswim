@@ -19,6 +19,9 @@ import { ColoredButton } from "@/_components/ColoredButton";
 import { FAQCard } from "@/_components/FAQCard";
 import { IconCard2 } from "@/_components/IconCard2";
 import { TournamentCtaButton } from "@/_components/TournamentCtaButton";
+import { IconButton } from "@/_components/IconButton";
+import VK from "@/../public/icons/vk.svg";
+// import * as TELEGRAM from "@/../public/icons/telegram.svg";
 
 async function fakeFetchGreeting() {
   await new Promise((r) => setTimeout(r, 350));
@@ -72,6 +75,7 @@ const {place, age, date} = searchParams;
     <>
     <main className="mx-auto flex min-h-screen flex-col">
       <CustomSection background="white" className="h-[1500px]">
+         <div className="max-w-6xl mx-auto">
         <img src='/assets/logo.png' className="h-[72px]"/>
         <div className="flex items-center justify-between">
           <InfoCard title={date} text="11:30-14:30" />
@@ -84,26 +88,28 @@ const {place, age, date} = searchParams;
        
         <div className="flex justify-between items-end mt-[360px]">
           <div className="h-[207px] ml-[24px]">
-            <IconCard text="Крепкий ребенок" icon={Icon1} />
-            <IconCard text="Здоровые интересы" icon={Icon1} />
-            <IconCard text="Хорошая компания" icon={Icon1} />
+            <IconCard icon={Icon1} className="ml-2">Крепкий<br/>ребенок</IconCard>
+            <IconCard icon={Icon1} className="ml-2">Здоровые<br/>интересы</IconCard>
+            <IconCard icon={Icon1} className="ml-2">Хорошая<br/>компания</IconCard>
           </div>
           <div className="flex flex-col items-end">
+            <TournamentCtaButton href="/registration" containerClassName="mr-6 mt-12">
+              Зарегистрироваться
+            </TournamentCtaButton>
             <Button className="mr-6 mt-2" onClick={() => false}>
               Регламент
-            </Button>
-            <Button className="mr-6 mt-2" onClick={() => false}>
-              Зарегистрироваться
-            </Button>
+            </Button> 
           </div>        
         </div>
         <div className="flex flex-col items-center mt-[210px]">
           <Text size="md" color="white" position="center" className=" w-[495px]">{LABEL}</Text>
-          <TournamentCtaButton containerClassName="mr-6 mt-12" onClick={() => false} />
+          <TournamentCtaButton href="/registration" containerClassName="mr-6 mt-12" />
         </div>
+         </div>
         <img src="/assets/swimmer2.png" className="absolute bottom-0 w-full h-[1171px] -z-10"/>
       </CustomSection>
-      <div className="max-w-4xl mx-auto">
+     
+      <div className="max-w-6xl mx-auto">
 
       
       <CustomSection title="Выбери дистанцию" background="white">
@@ -129,9 +135,11 @@ const {place, age, date} = searchParams;
       <CustomSection title="FAQ">
         {FAQ_TEXT.map(({ answer, text }) => <FAQCard key={answer} text={text} answer={answer}/> )}
       </CustomSection>
-      <CustomSection title="Плавать здорово!" direction="row">
-        <div className="flex w-full mt-8">
-          {MOTIVATIONAL_TEXT.map(({title, text, icon}) => <IconCard2 className="mr-12c" icon={icon} key={title} text={text} title={title} /> )}
+      <CustomSection title="Плавать здорово!">
+        <div className="mt-8 grid w-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
+          {MOTIVATIONAL_TEXT.map(({ title, text, icon }) => (
+            <IconCard2 icon={icon} key={title} text={text} title={title} />
+          ))}
         </div>
       </CustomSection>
      </div>
@@ -146,7 +154,7 @@ const {place, age, date} = searchParams;
             </h2>
 
             <div>
-              <TournamentCtaButton />
+              <TournamentCtaButton href="/registration" />
             </div>
           </div>
 
@@ -188,17 +196,21 @@ const {place, age, date} = searchParams;
           >
             Политика обработки персональных данных
           </a>
-           <div className="flex items-center gap-3">
-              {["VK", "MAX", "TG"].map((network) => (
-                <a
-                  key={network}
-                  href="#"
-                  aria-label={network}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-white/10 text-xs font-bold uppercase tracking-wide transition hover:bg-white/25"
-                >
-                  {network}
-                </a>
-              ))}
+           <div className="flex items-center gap-3 float-left">
+            <button
+              type="button"
+              className="flex  shrink-0 items-center justify-center rounded-full border border-white/45 bg-white/10 transition hover:bg-white/25"
+              onClick={() => {}}
+              aria-label="VK"
+            ><VK className="h-[60px] w-[60px] [&_.fil0]:fill-white [&_.fil1]:fill-[#4054B2]" />
+            </button>
+             {/* <button
+              type="button"
+              className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full border border-white/45 bg-white/10 transition hover:bg-white/25"
+              onClick={() => {}}
+              aria-label="VK"
+            ><TELEGRAM className="h-3 w-3 [&_.fil0]:fill-white [&_.fil1]:fill-[#4054B2]" />
+            </button>   */}
             </div>
         </div>
       </footer>
