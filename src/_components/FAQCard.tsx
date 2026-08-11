@@ -7,13 +7,10 @@ type FAQCardProps = {
   text?: string;
   answer: string;
   className?: string;
+  // icon?: any//React.ComponentType<React.SVGProps<SVGSVGElement>>;
 };
 
-export function FAQCard({
-  className = "",
-  text,
-  answer,
-}: FAQCardProps) {
+export function FAQCard({ className = "", text, answer }: FAQCardProps) {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggle = useCallback(() => {

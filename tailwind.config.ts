@@ -12,26 +12,28 @@ const config: Config = {
       //   rubik: ['"Rubik One"', 'sans-serif'],
       // },
       spacing: {
-        '128': '32rem', // создает класс p-128, m-128, pt-128 и т.д.
-        '12c': '12px'
+        "128": "32rem", // создает класс p-128, m-128, pt-128 и т.д.
+        "12c": "12px",
       },
       colors: {
-        'custom-blue': '#4054B2',
-        'custom-cyan': "#60F5DD",
+        "custom-blue": "#4054B2",
+        "custom-cyan": "#60F5DD",
+        "custom-orange": "#f3760fff",
+        "custom-grey": "#e4e2e2ff",
       },
       keyframes: {
         "ticker-slow": {
-          "from": { transform: "translateX(0)" },
-          "to": { transform: "translateX(-100%)" },
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-100%)" },
         },
-         wiggle: {
-          '0%, 100%': { transform: 'rotate(-3deg)' },
-          '50%': { transform: 'rotate(3deg)' },
-        }
+        wiggle: {
+          "0%, 100%": { transform: "rotate(-3deg)" },
+          "50%": { transform: "rotate(3deg)" },
+        },
       },
-            animation: {
-        ticker3: 'ticker-slow 35s linear infinite',
-        wiggle: 'wiggle 1s ease-in-out infinite',
+      animation: {
+        ticker3: "ticker-slow 35s linear infinite",
+        wiggle: "wiggle 1s ease-in-out infinite",
       },
     },
   },
@@ -39,4 +41,3 @@ const config: Config = {
 };
 
 export default config;
-

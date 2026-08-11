@@ -6,7 +6,7 @@ type RepresentativeFormProps = {
   onUpdate: (
     representativeId: string,
     field: "fullName" | "email" | "phone" | "school",
-    value: string,
+    value: string
   ) => void;
 };
 
@@ -15,22 +15,26 @@ export function RepresentativeForm({
   onUpdate,
 }: RepresentativeFormProps) {
   const emailInvalid = Boolean(
-    representative.email.trim() && !isEmailValid(representative.email),
+    representative.email.trim() && !isEmailValid(representative.email)
   );
   const phoneInvalid = Boolean(
-    representative.phone.trim() && !isPhoneValid(representative.phone),
+    representative.phone.trim() && !isPhoneValid(representative.phone)
   );
 
   return (
     <fieldset className="space-y-4">
-      <legend className="text-base font-medium sm:text-lg">Представитель</legend>
+      <legend className="text-base font-medium sm:text-lg">
+        Представитель
+      </legend>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1 sm:col-span-2">
           <span className="text-sm text-slate-700">Фамилия Имя Отчество</span>
           <input
             type="text"
             value={representative.fullName}
-            onChange={(e) => onUpdate(representative.id, "fullName", e.target.value)}
+            onChange={(e) =>
+              onUpdate(representative.id, "fullName", e.target.value)
+            }
             className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
             placeholder="Иванова Анна Сергеевна"
           />
@@ -41,7 +45,9 @@ export function RepresentativeForm({
           <input
             type="email"
             value={representative.email}
-            onChange={(e) => onUpdate(representative.id, "email", e.target.value)}
+            onChange={(e) =>
+              onUpdate(representative.id, "email", e.target.value)
+            }
             className={[
               "rounded-lg bg-white px-3 py-2 outline-none transition focus:ring-2",
               emailInvalid
@@ -63,7 +69,11 @@ export function RepresentativeForm({
             type="tel"
             value={representative.phone}
             onChange={(e) =>
-              onUpdate(representative.id, "phone", formatPhoneRu(e.target.value))
+              onUpdate(
+                representative.id,
+                "phone",
+                formatPhoneRu(e.target.value)
+              )
             }
             className={[
               "rounded-lg bg-white px-3 py-2 outline-none transition focus:ring-2",
@@ -85,7 +95,9 @@ export function RepresentativeForm({
           <input
             type="text"
             value={representative.school}
-            onChange={(e) => onUpdate(representative.id, "school", e.target.value)}
+            onChange={(e) =>
+              onUpdate(representative.id, "school", e.target.value)
+            }
             list="school-options"
             className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
             placeholder="Название школы"

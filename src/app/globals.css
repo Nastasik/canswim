@@ -18,6 +18,18 @@ body {
   /* line-height: normal; */
 }
 
+@font-face {
+  font-family: 'Alumnisans'; /* Имя, которое будете использовать в Tailwind */
+  src: url('/fonts/alumnisans.woff2') format('woff2'); /* Путь к файлу */
+  line-height: 1;
+}
+
+@font-face {
+  font-family: 'Montserrat'; /* Имя, которое будете использовать в Tailwind */
+  src: url('/fonts/montserrat.woff2') format('woff2'); /* Путь к файлу */
+  /* line-height: 12px; */
+}
+
 @layer components {
   .border-wavy {
     position: relative;

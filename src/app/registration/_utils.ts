@@ -82,11 +82,11 @@ export function isPhoneValid(phone: string) {
 export function isRepresentativeComplete(representative: RepresentativeEntry) {
   return Boolean(
     representative.fullName.trim() &&
-      representative.email.trim() &&
-      isEmailValid(representative.email) &&
-      representative.phone.trim() &&
-      isPhoneValid(representative.phone) &&
-      representative.school.trim(),
+    representative.email.trim() &&
+    isEmailValid(representative.email) &&
+    representative.phone.trim() &&
+    isPhoneValid(representative.phone) &&
+    representative.school.trim()
   );
 }
 
@@ -96,7 +96,7 @@ export function isStudentComplete(student: StudentEntry) {
   const distancesValid =
     student.distances.length > 0 &&
     student.distances.every(
-      (distance) => distance.distance.trim() && distance.entryTime.trim(),
+      (distance) => distance.distance.trim() && distance.entryTime.trim()
     );
 
   return Boolean(profileValid && distancesValid);

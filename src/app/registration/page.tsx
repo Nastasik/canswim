@@ -8,15 +8,30 @@ import { EntityTabs } from "./_components/EntityTabs";
 import { PaymentSection } from "./_components/PaymentSection";
 import { RepresentativeForm } from "./_components/RepresentativeForm";
 import { StudentForm } from "./_components/StudentForm";
-import { createDistance, createRepresentative, createStudent, isRepresentativeComplete, isStudentComplete } from "./_utils";
-import { type ConsentState, type RepresentativeEntry, type StudentEntry, type TabKey } from "./_types";
+import {
+  createDistance,
+  createRepresentative,
+  createStudent,
+  isRepresentativeComplete,
+  isStudentComplete,
+} from "./_utils";
+import {
+  type ConsentState,
+  type RepresentativeEntry,
+  type StudentEntry,
+  type TabKey,
+} from "./_types";
 
 export default function RegistrationPage() {
-  const [representatives, setRepresentatives] = useState<RepresentativeEntry[]>([
-    createRepresentative("1"),
+  const [representatives, setRepresentatives] = useState<RepresentativeEntry[]>(
+    [createRepresentative("1")]
+  );
+  const [students, setStudents] = useState<StudentEntry[]>([
+    createStudent("1"),
   ]);
-  const [students, setStudents] = useState<StudentEntry[]>([createStudent("1")]);
-  const [activeTab, setActiveTab] = useState<TabKey>("representative:representative-1");
+  const [activeTab, setActiveTab] = useState<TabKey>(
+    "representative:representative-1"
+  );
   const [consents, setConsents] = useState<ConsentState>({
     regulation: false,
     policy: false,
@@ -26,12 +41,12 @@ export default function RegistrationPage() {
   const updateStudent = (
     studentId: string,
     field: "fullName" | "birthDate" | "rank",
-    value: string,
+    value: string
   ) => {
     setStudents((prev) =>
       prev.map((student) =>
-        student.id === studentId ? { ...student, [field]: value } : student,
-      ),
+        student.id === studentId ? { ...student, [field]: value } : student
+      )
     );
   };
 
@@ -39,7 +54,7 @@ export default function RegistrationPage() {
     studentId: string,
     distanceId: string,
     field: "distance" | "entryTime",
-    value: string,
+    value: string
   ) => {
     setStudents((prev) =>
       prev.map((student) => {
@@ -50,10 +65,12 @@ export default function RegistrationPage() {
         return {
           ...student,
           distances: student.distances.map((distance) =>
-            distance.id === distanceId ? { ...distance, [field]: value } : distance,
+            distance.id === distanceId
+              ? { ...distance, [field]: value }
+              : distance
           ),
         };
-      }),
+      })
     );
   };
 
@@ -67,9 +84,12 @@ export default function RegistrationPage() {
         const nextIndex = student.distances.length + 1;
         return {
           ...student,
-          distances: [...student.distances, createDistance(`${studentId}-${nextIndex}`)],
+          distances: [
+            ...student.distances,
+            createDistance(`${studentId}-${nextIndex}`),
+          ],
         };
-      }),
+      })
     );
   };
 
@@ -91,7 +111,9 @@ export default function RegistrationPage() {
 
   const removeRepresentative = (representativeId: string) => {
     setRepresentatives((prev) => {
-      const next = prev.filter((representative) => representative.id !== representativeId);
+      const next = prev.filter(
+        (representative) => representative.id !== representativeId
+      );
 
       if (next.length === 0) {
         const fallback = createRepresentative("1");
@@ -128,14 +150,14 @@ export default function RegistrationPage() {
   const updateRepresentative = (
     representativeId: string,
     field: "fullName" | "email" | "phone" | "school",
-    value: string,
+    value: string
   ) => {
     setRepresentatives((prev) =>
       prev.map((representative) =>
         representative.id === representativeId
           ? { ...representative, [field]: value }
-          : representative,
-      ),
+          : representative
+      )
     );
   };
 
@@ -144,8 +166,9 @@ export default function RegistrationPage() {
     : null;
 
   const activeRepresentative = activeRepresentativeId
-    ? representatives.find((representative) => representative.id === activeRepresentativeId) ??
-      representatives[0]
+    ? (representatives.find(
+        (representative) => representative.id === activeRepresentativeId
+      ) ?? representatives[0])
     : null;
 
   const activeStudentId = activeTab.startsWith("student:")
@@ -153,17 +176,25 @@ export default function RegistrationPage() {
     : null;
 
   const activeStudent = activeStudentId
-    ? students.find((student) => student.id === activeStudentId) ?? students[0]
+    ? (students.find((student) => student.id === activeStudentId) ??
+      students[0])
     : null;
 
-  const minuteOptions = useMemo(() => Array.from({ length: 60 }, (_, i) => i), []);
+  const minuteOptions = useMemo(
+    () => Array.from({ length: 60 }, (_, i) => i),
+    []
+  );
 
   const isFormValid = useMemo(() => {
     const representativeValid =
       representatives.length > 0 &&
-      representatives.every((representative) => isRepresentativeComplete(representative));
+      representatives.every((representative) =>
+        isRepresentativeComplete(representative)
+      );
 
-    const studentsValid = students.every((student) => isStudentComplete(student));
+    const studentsValid = students.every((student) =>
+      isStudentComplete(student)
+    );
 
     const consentsValid =
       consents.regulation && consents.policy && consents.personalData;
@@ -173,25 +204,24 @@ export default function RegistrationPage() {
 
   return (
     <Fragment>
-      
-       <header className="flex items-center justify-between py-2">
-          <div className="flex items-start gap-3 mx-auto min-w-[56rem] px-4 sm:px-6">
-      
-            <span className="text-lg font-semibold tracking-wide text-sky-900">
-              canswim
-            </span>
+      <header className="flex items-center justify-between py-2">
+        <div className="flex items-start gap-3 mx-auto min-w-[56rem] px-4 sm:px-6">
+          <span className="text-lg font-semibold tracking-wide text-sky-900">
+            canswim
+          </span>
 
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sky-700">
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="h-5 w-5 fill-current"
-              >
-                <path d="M12 2C8.9 6.2 6 9.2 6 13.1A6 6 0 0 0 12 19a6 6 0 0 0 6-5.9C18 9.2 15.1 6.2 12 2Z" />
-              </svg>
-            </div>
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-sky-100 text-sky-700">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-5 w-5 fill-current"
+            >
+              <path d="M12 2C8.9 6.2 6 9.2 6 13.1A6 6 0 0 0 12 19a6 6 0 0 0 6-5.9C18 9.2 15.1 6.2 12 2Z" />
+            </svg>
           </div>
-        </header>{/* <div
+        </div>
+      </header>
+      {/* <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 rounded-3xl"
       /> */}
@@ -206,7 +236,11 @@ export default function RegistrationPage() {
             className="max-w-[600px] mt-6 mx-auto text-center text-[64px] leading-none text-[#4054B2]"
             style={{ fontFamily: "'Rubik One', sans-serif" }}
           >
-            Турнир<br/>по плаванью<br/>SPN 
+            Турнир
+            <br />
+            по плаванью
+            <br />
+            SPN
           </h1>
           <h2 className="mt-6 mb-2 text-center text-lg font-bold text-[#4054B2]">
             Участвуй в здоровом будущем
@@ -249,7 +283,7 @@ export default function RegistrationPage() {
         </form>
       </section>
 
-     <div className="relative z-10 mx-auto -mb-18 max-w-4xl">
+      <div className="relative z-10 mx-auto -mb-18 max-w-4xl">
         <Image
           src="/assets/swimmer.png"
           alt="Плавательный бассейн"
@@ -260,9 +294,7 @@ export default function RegistrationPage() {
         />
       </div>
 
-      <footer className="-mt-36 bg-gradient-to-b from-[#62FFE0] to-[#4054B2] min-h-[360px]">
- 
-      </footer>
+      <footer className="-mt-36 bg-gradient-to-b from-[#62FFE0] to-[#4054B2] min-h-[360px]"></footer>
     </Fragment>
   );
 }

@@ -13,4 +13,3 @@ export const useCounterStore = create<CounterState>((set: any) => ({
   dec: () => set((s: any) => ({ count: s.count - 1 })),
   reset: () => set({ count: 0 }),
 }));
-

@@ -7,13 +7,13 @@ type StudentFormProps = {
   onUpdateStudent: (
     studentId: string,
     field: "fullName" | "birthDate" | "rank",
-    value: string,
+    value: string
   ) => void;
   onUpdateDistance: (
     studentId: string,
     distanceId: string,
     field: "distance" | "entryTime",
-    value: string,
+    value: string
   ) => void;
   onAddDistance: (studentId: string) => void;
 };
@@ -36,7 +36,9 @@ export function StudentForm({
             <input
               type="text"
               value={student.fullName}
-              onChange={(e) => onUpdateStudent(student.id, "fullName", e.target.value)}
+              onChange={(e) =>
+                onUpdateStudent(student.id, "fullName", e.target.value)
+              }
               className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
               placeholder="Петров Иван Олегович"
             />
@@ -47,7 +49,9 @@ export function StudentForm({
             <input
               type="date"
               value={student.birthDate}
-              onChange={(e) => onUpdateStudent(student.id, "birthDate", e.target.value)}
+              onChange={(e) =>
+                onUpdateStudent(student.id, "birthDate", e.target.value)
+              }
               className="rounded-lg border border-sky-200 bg-white px-3 py-2 outline-none ring-sky-300 transition focus:ring-2"
             />
           </label>
@@ -56,7 +60,9 @@ export function StudentForm({
             <span className="text-sm text-slate-700">Разряд</span>
             <select
               value={student.rank}
-              onChange={(e) => onUpdateStudent(student.id, "rank", e.target.value)}
+              onChange={(e) =>
+                onUpdateStudent(student.id, "rank", e.target.value)
+              }
               className="rounded-lg border border-sky-200 bg-white px-3 py-2 pr-10 outline-none ring-sky-300 transition focus:ring-2"
             >
               <option value="">Выберите разряд</option>
@@ -79,7 +85,12 @@ export function StudentForm({
                 <select
                   value={distance.distance}
                   onChange={(e) =>
-                    onUpdateDistance(student.id, distance.id, "distance", e.target.value)
+                    onUpdateDistance(
+                      student.id,
+                      distance.id,
+                      "distance",
+                      e.target.value
+                    )
                   }
                   className="rounded-lg border border-sky-200 bg-white px-3 py-2 pr-10 outline-none ring-sky-300 transition focus:ring-2"
                 >
@@ -96,38 +107,50 @@ export function StudentForm({
                 <span className="text-sm text-slate-700">Заявочное время</span>
                 <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-lg">
                   <select
-                    value={(distance.entryTime.split(":")[0] ?? "00").padStart(2, "0")}
+                    value={(distance.entryTime.split(":")[0] ?? "00").padStart(
+                      2,
+                      "0"
+                    )}
                     onChange={(e) =>
                       onUpdateDistance(
                         student.id,
                         distance.id,
                         "entryTime",
-                        `${e.target.value}:${(distance.entryTime.split(":")[1] ?? "00").padStart(2, "0")}`,
+                        `${e.target.value}:${(distance.entryTime.split(":")[1] ?? "00").padStart(2, "0")}`
                       )
                     }
                     className="rounded-lg border border-sky-200 bg-white px-2 py-2 pr-8 text-center outline-none ring-sky-300 focus:ring-2"
                   >
                     {minuteOptions.map((value) => (
-                      <option key={value} value={String(value).padStart(2, "0")}>
+                      <option
+                        key={value}
+                        value={String(value).padStart(2, "0")}
+                      >
                         {String(value).padStart(2, "0")}
                       </option>
                     ))}
                   </select>
                   <span className="text-lg font-semibold text-sky-900">:</span>
                   <select
-                    value={(distance.entryTime.split(":")[1] ?? "00").padStart(2, "0")}
+                    value={(distance.entryTime.split(":")[1] ?? "00").padStart(
+                      2,
+                      "0"
+                    )}
                     onChange={(e) =>
                       onUpdateDistance(
                         student.id,
                         distance.id,
                         "entryTime",
-                        `${(distance.entryTime.split(":")[0] ?? "00").padStart(2, "0")}:${e.target.value}`,
+                        `${(distance.entryTime.split(":")[0] ?? "00").padStart(2, "0")}:${e.target.value}`
                       )
                     }
                     className="rounded-lg border border-sky-200 bg-white px-2 py-2 pr-8 text-center outline-none ring-sky-300 focus:ring-2"
                   >
                     {minuteOptions.map((value) => (
-                      <option key={value} value={String(value).padStart(2, "0")}>
+                      <option
+                        key={value}
+                        value={String(value).padStart(2, "0")}
+                      >
                         {String(value).padStart(2, "0")}
                       </option>
                     ))}

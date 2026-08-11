@@ -9,7 +9,10 @@ type TournamentCtaButtonProps = {
   href?: string;
   children?: React.ReactNode;
   className?: string;
-} & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children" | "className">;
+} & Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "children" | "className"
+>;
 
 export function TournamentCtaButton({
   containerClassName = "",

@@ -31,16 +31,21 @@ export function DataTable<T>({
   const totalRows = rows.length;
   const pageSize = pagination?.pageSize ?? totalRows;
   const pageCount =
-    pagination && pageSize > 0 ? Math.max(1, Math.ceil(totalRows / pageSize)) : 1;
+    pagination && pageSize > 0
+      ? Math.max(1, Math.ceil(totalRows / pageSize))
+      : 1;
   const page = pagination
     ? Math.min(Math.max(1, pagination.page), pageCount)
     : 1;
   const startIndex = pagination ? (page - 1) * pageSize : 0;
   const endIndexExclusive = pagination ? startIndex + pageSize : totalRows;
-  const visibleRows = pagination ? rows.slice(startIndex, endIndexExclusive) : rows;
+  const visibleRows = pagination
+    ? rows.slice(startIndex, endIndexExclusive)
+    : rows;
 
   const handlePrev = () => pagination?.onPageChange(Math.max(1, page - 1));
-  const handleNext = () => pagination?.onPageChange(Math.min(pageCount, page + 1));
+  const handleNext = () =>
+    pagination?.onPageChange(Math.min(pageCount, page + 1));
 
   return (
     <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
@@ -76,10 +81,8 @@ export function DataTable<T>({
               visibleRows.map((row, idx) => (
                 <tr
                   key={
-                    getRowKey?.(
-                      row,
-                      pagination ? startIndex + idx : idx,
-                    ) ?? String(pagination ? startIndex + idx : idx)
+                    getRowKey?.(row, pagination ? startIndex + idx : idx) ??
+                    String(pagination ? startIndex + idx : idx)
                   }
                   className={[
                     "text-zinc-800 hover:bg-zinc-50",
@@ -110,7 +113,8 @@ export function DataTable<T>({
           <p className="text-xs text-zinc-500">
             Показано{" "}
             <span className="text-zinc-800">
-              {totalRows === 0 ? 0 : startIndex + 1}–{Math.min(endIndexExclusive, totalRows)}
+              {totalRows === 0 ? 0 : startIndex + 1}–
+              {Math.min(endIndexExclusive, totalRows)}
             </span>{" "}
             из <span className="text-zinc-800">{totalRows}</span>
           </p>
@@ -141,4 +145,3 @@ export function DataTable<T>({
     </div>
   );
 }
-
