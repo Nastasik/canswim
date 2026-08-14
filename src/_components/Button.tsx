@@ -7,8 +7,9 @@ type ButtonVariant =
   | "grey"
   | "colored"
   | "orange"
-  | "link";
-type ButtonSize = "sm" | "md";
+  | "link"
+  | "simple";
+type ButtonSize = "smm" | "sm" | "md";
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
@@ -36,9 +37,11 @@ export function Button({
       "border border-2 border-custom-blue text-custom-blue bg-opacity-40 bg-custom-cyan px-[24px]",
     orange: "text-white bg-custom-orange px-[24px]",
     link: "text-custom-blue bg-none px-[24px]",
+    simple: "text-black bg-none",
   };
 
   const sizes: Record<ButtonSize, string> = {
+    smm: "text-[16px]",
     sm: "px-3 py-2 text-[24px]",
     md: "px-3 py-2 text-[32px]",
   };

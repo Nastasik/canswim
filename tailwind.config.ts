@@ -17,7 +17,10 @@ const config: Config = {
       },
       colors: {
         "custom-blue": "#4054B2",
+        "custom-blue-light": "#488fe6ff",
         "custom-cyan": "#60F5DD",
+        "custom-green": "#39be4fff",
+        "custom-green-light": "#97f4a7ff",
         "custom-orange": "#f3760fff",
         "custom-grey": "#e4e2e2ff",
       },

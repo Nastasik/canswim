@@ -5,10 +5,6 @@ type DaysListProps = {
   days: any[];
   selectedDate2: Date;
   selectedDate: Date;
-  month: number;
-  year: number;
-  month2: number;
-  year2: number;
   monthSel: number;
   yearSel: number;
   onSelectDay: (e: any) => void;
@@ -31,10 +27,6 @@ export const DaysList = React.memo(
     days,
     selectedDate2,
     selectedDate,
-    month,
-    year,
-    month2,
-    year2,
     monthSel,
     yearSel,
     onSelectDay = () => false,
@@ -54,25 +46,21 @@ export const DaysList = React.memo(
         </thead>
         <tbody>
           {days.map((item: any, i: number) => (
-            <tr key={`${item.day}${item.name}${i}`}>
+            <tr key={`${item}${i}`}>
               {columns.map(({ id }: any, i: number) => (
                 <CustomTd
-                  key={`${item[id]}${i}`}
-                  cellValue={item[id]}
+                  key={`${item[id].day}${i}`}
+                  cellValue={item[id].day}
+                  disabled={item[id].disabled}
                   monthSel={monthSel}
                   yearSel={yearSel}
                   selectedDate2={selectedDate2}
                   selectedDate={selectedDate}
-                  month={month}
-                  year={year}
-                  month2={month2}
-                  year2={year2}
                   onSelectDay={onSelectDay}
                 />
               ))}
             </tr>
           ))}
-          )
         </tbody>
       </table>
     );

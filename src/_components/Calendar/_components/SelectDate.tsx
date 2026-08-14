@@ -38,6 +38,7 @@ export const SelectDate = React.memo(
     onChangeMonth = () => false,
     onChangeYear = () => false,
   }: SelectDateProps) => {
+    console.log("SelectDate");
     const days = React.useMemo(() => getDay({ year, month }), [year, month]);
 
     return (
