@@ -18,6 +18,7 @@ export function CustomSection({
 }: CustomSectionProps) {
   const DIRECTIONS: any = {
     row: "flex justify-between",
+    wrap: "flex flex-wrap gap-3",
     column: "",
   };
 
@@ -30,14 +31,14 @@ export function CustomSection({
   const isBorder = useMemo(
     () =>
       background === "border"
-        ? "rounded-2xl border border-zinc-200 bg-white mx-6"
+        ? "rounded-2xl border border-zinc-200 bg-white mx-auto"
         : "",
     [background]
   );
 
   return (
     <section className={`relative ${className} ${BACKGROUND[background]}`}>
-      <div className={`${isBorder} w-full p-5 my-12 opacity-80`}>
+      <div className={`${isBorder} w-full p-5 my-5 opacity-80`}>
         {title ? (
           <Text as="h2" size="xl" weight="bold" className="flex justify-center">
             {title}

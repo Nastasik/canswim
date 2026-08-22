@@ -22,6 +22,7 @@ const config: Config = {
         "custom-green": "#39be4fff",
         "custom-green-light": "#97f4a7ff",
         "custom-orange": "#f3760fff",
+        "custom-orange-light": "#ffd0a9ff",
         "custom-grey": "#e4e2e2ff",
       },
       keyframes: {
