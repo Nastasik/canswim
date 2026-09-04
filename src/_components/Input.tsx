@@ -1,11 +1,11 @@
-import React, { InputHTMLAttributes, memo } from "react";
+import React, { InputHTMLAttributes } from "react";
 
 type InputProps = InputHTMLAttributes<HTMLInputElement> & {
   label?: string;
   className?: string;
 };
 
-export const Input = memo(
+export const Input = 
   ({
     type = "text",
     placeholder,
@@ -28,4 +28,4 @@ export const Input = memo(
       </label>
     );
   }
-);
+;

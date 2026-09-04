@@ -1,5 +1,4 @@
 import * as React from "react";
-import { InfoCard } from "./InfoCard";
 import { Text } from "./Text";
 import { Button } from "./Button";
 

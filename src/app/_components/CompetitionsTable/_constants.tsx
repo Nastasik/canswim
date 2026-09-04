@@ -1,5 +1,5 @@
 import { UserRow } from "./_types";
-import { type DataTableColumn } from "@/_components/DataTable";
+import { type DataTableColumn } from "@/_components/DataTable/DataTable";
 
 export const COLUMNS: Array<DataTableColumn<UserRow>> = [
   {

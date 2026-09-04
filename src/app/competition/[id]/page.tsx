@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/_components/Button";
-import { DataTable, type DataTableColumn } from "@/_components/DataTable";
+import { DataTable, type DataTableColumn } from "@/_components/DataTable/DataTable";
 import { useCounterStore } from "@/store/counter";
 import { useState } from "react";
 import { useRouter } from "next/navigation";

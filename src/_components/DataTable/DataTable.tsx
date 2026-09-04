@@ -10,42 +10,44 @@ export type DataTableColumn<T> = {
 export type DataTableProps<T> = {
   columns: Array<DataTableColumn<T>>;
   rows: T[];
-  getRowKey?: (row: T, index: number) => string;
+  // getRowKey?: (row: T, index: number) => string;
   emptyState?: React.ReactNode;
+  // totalRows: number;
   onRowClick?: (row: T) => void;
-  pagination?: {
-    page: number;
-    pageSize: number;
-    onPageChange: (page: number) => void;
-  };
+  // pagination?: {
+  //   page: number;
+  //   offset: number;
+  //   onPageChange: (page: number) => void;
+  // };
 };
 
 export function DataTable<T>({
   columns,
-  rows,
-  getRowKey,
+  rows: visibleRows,
+  // getRowKey,
   emptyState = "Нет данных",
   onRowClick,
-  pagination,
+  // pagination,
+  // totalRows,
 }: DataTableProps<T>) {
-  const totalRows = rows.length;
-  const pageSize = pagination?.pageSize ?? totalRows;
-  const pageCount =
-    pagination && pageSize > 0
-      ? Math.max(1, Math.ceil(totalRows / pageSize))
-      : 1;
-  const page = pagination
-    ? Math.min(Math.max(1, pagination.page), pageCount)
-    : 1;
-  const startIndex = pagination ? (page - 1) * pageSize : 0;
-  const endIndexExclusive = pagination ? startIndex + pageSize : totalRows;
-  const visibleRows = pagination
-    ? rows.slice(startIndex, endIndexExclusive)
-    : rows;
-
-  const handlePrev = () => pagination?.onPageChange(Math.max(1, page - 1));
-  const handleNext = () =>
-    pagination?.onPageChange(Math.min(pageCount, page + 1));
+  // const totalRows = rows.length;
+  // const pageSize = pagination?.offset ?? totalRows;
+  // const pageCount =
+  //   pagination && pagination.offset > 0
+  //     ? Math.max(1, Math.ceil(totalRows / pagination.offset))
+  //     : 1;
+  // const page = pagination
+  //   ? Math.min(Math.max(0, pagination.page), pageCount)
+  //   : 1;
+  // const startIndex = pagination ? (page) * pagination.offset : 0;
+  // const endIndexExclusive = pagination ? startIndex + pagination.offset : totalRows;
+  // const visibleRows = pagination
+  //   ? rows.slice(startIndex, endIndexExclusive)
+  //   : rows;
+// const visibleRows = rows
+  // const handlePrev = () => pagination?.onPageChange(Math.max(0, page - 1));
+  // const handleNext = () =>
+  //   pagination?.onPageChange(Math.min(pageCount, page + 1));
 
   return (
     <div className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
@@ -68,7 +70,7 @@ export function DataTable<T>({
             </tr>
           </thead>
           <tbody className="bg-white">
-            {visibleRows.length === 0 ? (
+            {visibleRows && visibleRows.length === 0 ? (
               <tr>
                 <td
                   colSpan={columns.length}
@@ -78,12 +80,9 @@ export function DataTable<T>({
                 </td>
               </tr>
             ) : (
-              visibleRows.map((row, idx) => (
+              visibleRows && visibleRows.map((row: any, idx) => (
                 <tr
-                  key={
-                    getRowKey?.(row, pagination ? startIndex + idx : idx) ??
-                    String(pagination ? startIndex + idx : idx)
-                  }
+                  key={row.id}
                   className={[
                     "text-zinc-800 hover:bg-zinc-50",
                     onRowClick ? "cursor-pointer" : "",
@@ -94,7 +93,7 @@ export function DataTable<T>({
                     <td
                       key={c.key}
                       className={[
-                        "border-b border-zinc-100 px-4 py-3 align-middle",
+                        "border-t border-zinc-100 px-4 py-3 align-middle",
                         c.className ?? "",
                       ].join(" ")}
                     >
@@ -108,7 +107,7 @@ export function DataTable<T>({
         </table>
       </div>
 
-      {pagination && (
+      {/* {pagination && (
         <div className="flex flex-col gap-2 border-t border-zinc-200 bg-zinc-50 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-zinc-500">
             Показано{" "}
@@ -124,24 +123,24 @@ export function DataTable<T>({
               type="button"
               className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50"
               onClick={handlePrev}
-              disabled={page <= 1}
+              disabled={page <= 0}
             >
               Prev
             </button>
             <span className="text-xs text-zinc-600">
-              {page} / {pageCount}
+              {page+1} / {pageCount}
             </span>
             <button
               type="button"
               className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-xs font-medium text-zinc-700 hover:bg-zinc-100 disabled:cursor-not-allowed disabled:opacity-50"
               onClick={handleNext}
-              disabled={page >= pageCount}
+              disabled={page+1 >= pageCount}
             >
               Next
             </button>
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
 }

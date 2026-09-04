@@ -1,5 +1,5 @@
 "use client";
-import React, { memo, useCallback, useEffect, useState } from "react";
+import React, { memo } from "react";
 import { Button } from "@/_components/Button";
 
 type HeaderProps = {
