@@ -144,7 +144,7 @@ export const Calendar = React.memo(({ className = "" }: IconCard2Props) => {
             onChangeMonth={selectMonth}
           />
         )}
-        ---
+        <span className={`${className} text-custom-grey`}>---</span>
         {selectedDate2 && (
           <SelectDate
             day={selectedDate2.getDate()}

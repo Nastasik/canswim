@@ -62,9 +62,9 @@ app.get("/competitions", (req, res) => {
 });
 
 // Пример POST-запроса
-app.get("/api/login", (req, res) => {
-  res.json({ status: "success", token: "mock-token-123" });
-});
+// app.get("/api/login", (req, res) => {
+//   res.json({ status: "success", token: "mock-token-123" });
+// });
 
 app.post("/competition", (req, res) => {
   const receivedData = req.body; // Данные из запроса

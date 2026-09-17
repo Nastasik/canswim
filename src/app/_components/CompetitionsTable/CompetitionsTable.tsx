@@ -27,10 +27,8 @@ export const CompetitionsTable = memo(({ page }: CompetitionsTableProps) => {
     },
   });
 
-  const handleClickRow = (row: UserRow) => {
-    router.push(
-      `/competition/${row.id}?date=${row.date}&age=${row.age}&place=${row.place}`
-    );
+  const handleClickRow = ({ id, date, age, place }: UserRow) => {
+    router.push(`/competition/${id}?date=${date}&age=${age}&place=${place}`);
   };
 
   if (isLoading) return <div>Загрузка...</div>;
@@ -42,19 +40,21 @@ export const CompetitionsTable = memo(({ page }: CompetitionsTableProps) => {
         <h2 className="text-lg font-medium">Список соревнований</h2>
         <p className="text-xs text-zinc-500">Компонент: `DataTable`</p>
       </div>
-      <div className="mt-4 z-100">
-        <DataTable
-          columns={COLUMNS}
-          rows={data.rows}
-          onRowClick={handleClickRow}
-        />
-        <ClientPagination
-          totalRows={data.total}
-          page={numPage}
-          setPage={setNumPage}
-          offset={3}
-        />
-      </div>
+      {data && (
+        <div className="mt-4 z-100">
+          <DataTable
+            columns={COLUMNS}
+            rows={data.rows}
+            onRowClick={handleClickRow}
+          />
+          <ClientPagination
+            totalRows={data.total}
+            page={numPage}
+            setPage={setNumPage}
+            offset={3}
+          />
+        </div>
+      )}
     </Suspense>
   );
 });

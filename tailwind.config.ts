@@ -24,6 +24,8 @@ const config: Config = {
         "custom-orange": "#f3760fff",
         "custom-orange-light": "#ffd0a9ff",
         "custom-grey": "#e4e2e2ff",
+        "custom-grey-light": "rgb(244 244 245)",
+        "custom-grey-dark": "rgb(63 63 70)",
       },
       keyframes: {
         "ticker-slow": {

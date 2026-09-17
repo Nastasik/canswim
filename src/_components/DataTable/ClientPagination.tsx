@@ -44,15 +44,15 @@ export const ClientPagination = memo(
         window.history.pushState(null, "", `${pathname}?page=${page}`);
         setPage(page);
       },
-      [page]
+      [page, pathname]
     );
     const handlePrev = useCallback(
       () => onPageChange(Math.max(0, page - 1)),
-      []
+      [page]
     );
     const handleNext = useCallback(
       () => onPageChange(Math.min(pageCount - 1, page + 1)),
-      []
+      [page]
     );
 
     return (

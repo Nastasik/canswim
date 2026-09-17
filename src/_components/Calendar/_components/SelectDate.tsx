@@ -1,5 +1,6 @@
 import * as React from "react";
 import { getDay } from "../_utils";
+import { CustomSelect } from "./SelectDate/_components/CustomSelect";
 
 type SelectDateProps = {
   day: number;
@@ -42,28 +43,12 @@ export const SelectDate = React.memo(
     const days = React.useMemo(() => getDay({ year, month }), [year, month]);
 
     return (
-      <div className={`${className}`}>
-        <select value={day} onChange={onChangeDay}>
-          {days.map((day: number) => (
-            <option key={day} value={day}>
-              {day}
-            </option>
-          ))}
-        </select>
-        <select value={month} onChange={onChangeMonth}>
-          {MONTHS.map(({ name, id }: any) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <select value={year} onChange={onChangeYear}>
-          {YEARS.map((year: any) => (
-            <option key={year} value={year}>
-              {year}
-            </option>
-          ))}
-        </select>
+      <div
+        className={`${className} border-1 border-solid border-custom-grey-dark bg-custom-grey-light px-2 py-0.5 rounded-lg`}
+      >
+        <CustomSelect options={days} value={day} onChange={onChangeDay} />
+        <CustomSelect options={MONTHS} value={month} onChange={onChangeMonth} />
+        <CustomSelect options={YEARS} value={year} onChange={onChangeYear} />
       </div>
     );
   }
