@@ -1,5 +1,5 @@
 const express = require("express");
-const cors = require('cors');
+const cors = require("cors");
 const app = express();
 const port = 5000;
 
@@ -25,7 +25,7 @@ const DATA = [
     age: "6 - 14 лет",
     status: "active",
   },
-    {
+  {
     id: "u4",
     place: "Химки CК Родин2а",
     date: "1 февраля 2026",
@@ -53,11 +53,11 @@ app.use(cors());
 
 // Пример GET-запроса
 app.get("/competitions", (req, res) => {
-    // console.log(DATA)
-    const page = req.query.page;
-    const offset= 3;
-    const rows=DATA.slice(page*offset, page*offset+offset)
-    const total = DATA.length
+  // console.log(DATA)
+  const page = req.query.page;
+  const offset = 3;
+  const rows = DATA.slice(page * offset, page * offset + offset);
+  const total = DATA.length;
   res.json({ rows, total });
 });
 

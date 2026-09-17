@@ -5,20 +5,8 @@ import { Header } from "@/_components/Header/Header";
 import { InfoList } from "./_components/InfoList/InfoList";
 import ConnectedCompTable from "./_components/CompetitionsTable/ConnectedCompTable";
 
-// async function fakeFetchGreeting() {
-//   await new Promise((r) => setTimeout(r, 350));
-//   return { message: "Привет! React Query работает." };
-// }
-// export const revalidate = 60
-function HomePage({searchParams}: any) {
+function HomePage({ searchParams }: any) {
   console.log("HomePage");
-  // const { count, inc, dec, reset } = useCounterStore();
-  // const greeting = useQuery({
-  //   queryKey: ["greeting"],
-  //   queryFn: fakeFetchGreeting,
-  // });
-//   const searchParams = useSearchParams();
-// console.log(searchParams, 'searchParams')
   return (
     <div className="bg-custom-grey min-w-[500px] z-[-1]">
       <Header />
@@ -28,26 +16,17 @@ function HomePage({searchParams}: any) {
           <ConnectedCompRegForm />
         </CustomSection>
         <CustomSection background="border">
-          <ConnectedCompTable searchParams={searchParams}/>
+          <ConnectedCompTable searchParams={searchParams} />
         </CustomSection>
         <CustomSection direction="wrap">
           <InfoList />
         </CustomSection>
         <section className="rounded-2xl border border-zinc-200 bg-white p-5">
           <h2 className="text-lg font-medium">TanStack Query</h2>
-          {/* <div className="mt-3 text-zinc-700">
-            {greeting.isLoading && <p>Загрузка…</p>}
-            {greeting.isError && (
-              <p className="text-red-600">
-                Ошибка: {String(greeting.error?.message ?? greeting.error)}
-              </p>
-            )}
-            {greeting.data && <p>{greeting.data.message}</p>}
-          </div> */}
         </section>
       </main>
     </div>
   );
 }
 
-export default HomePage
+export default HomePage;
