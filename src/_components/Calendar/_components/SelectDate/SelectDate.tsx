@@ -1,6 +1,6 @@
 import * as React from "react";
-import { getDay } from "../_utils";
-import { CustomSelect } from "./SelectDate/_components/CustomSelect";
+import { getDay } from "../../_utils";
+import { CustomSelect } from "./_components/CustomSelect";
 
 type SelectDateProps = {
   day: number;

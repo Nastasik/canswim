@@ -21,7 +21,7 @@ export const CompetitionRegistrationForm = memo(
   }: CompetitionRegFormProps) => {
     console.log("CompetitionRegistrationForm");
     return (
-      <form className="border-none text-custom-blue w-full" onSubmit={onSubmit}>
+      <form className="border-none text-custom-grey-dark w-full" onSubmit={onSubmit}>
         <Input
           label="Место проведения"
           placeholder="Place"
@@ -35,9 +35,9 @@ export const CompetitionRegistrationForm = memo(
           onChange={onChangeDate}
           value={date}
         />
-        <div className="flex items-center justify-between">
-          <span className="">Возраст участников: </span>
-          <div className="flex justify-between">
+        <div className="flex flex-col items-start">
+          <div className="w-full font-bold">Возраст участников: </div>
+          <div className="flex font-bold bg-custom-grey-light rounded-lg justify-between px-4 py-1 my-2">
             <Input
               type="number"
               label="Минимальный"

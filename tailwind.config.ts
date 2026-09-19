@@ -22,7 +22,7 @@ const config: Config = {
         "custom-green": "#39be4fff",
         "custom-green-light": "#97f4a7ff",
         "custom-orange": "#f3760fff",
-        "custom-orange-light": "#ffd0a9ff",
+        "custom-orange-light": "#ffe2caff",
         "custom-grey": "#e4e2e2ff",
         "custom-grey-light": "rgb(244 244 245)",
         "custom-grey-dark": "rgb(63 63 70)",

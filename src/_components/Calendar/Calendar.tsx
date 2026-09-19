@@ -2,7 +2,7 @@ import * as React from "react";
 // import { SelectDate } from "./_components/SelectDate";
 import { DaysList } from "./_components/DaysList/DaysList";
 import { getMonth } from "./_utils";
-import { SelectDate } from "./_components/SelectDate";
+import { SelectDate } from "./_components/SelectDate/SelectDate";
 
 type IconCard2Props = {
   className?: string;
