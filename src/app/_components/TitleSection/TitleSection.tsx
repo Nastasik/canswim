@@ -47,14 +47,6 @@ export const TitleSection = memo(() => {
       <Text size="sm" font="montserrat" className="text-white">
         Плавание это по-любви
       </Text>
-      <div className="absolute bottom-[70px]">
-        <Button className="mr-6" variant="primary" onClick={() => false}>
-          Участвовать
-        </Button>
-        <Button variant="primary" onClick={() => false} className="mt-6">
-          Регламент
-        </Button>
-      </div>
     </section>
   ) : (
     <section className="m-auto relative py-20 flex items-between w-full h-auto">
@@ -76,14 +68,6 @@ export const TitleSection = memo(() => {
         <Text size="sm" font="montserrat" className="text-white">
           Плавание это по-любви
         </Text>
-      </div>
-      <div className="flex flex-col items-baseline justify-end p-5 mt-[250px]">
-        <Button className="mr-6" variant="primary" onClick={() => false}>
-          Участвовать
-        </Button>
-        <Button variant="primary" onClick={() => false} className="mt-6">
-          Регламент
-        </Button>
       </div>
     </section>
   );

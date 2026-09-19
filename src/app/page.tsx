@@ -18,7 +18,7 @@ function HomePage({ searchParams }: any) {
         <CustomSection background="border">
           <ConnectedCompTable searchParams={searchParams} />
         </CustomSection>
-        <CustomSection direction="wrap">
+        <CustomSection background="border">
           <InfoList />
         </CustomSection>
         <section className="rounded-2xl border border-zinc-200 bg-white p-5">

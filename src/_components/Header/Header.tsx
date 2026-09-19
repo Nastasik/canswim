@@ -32,8 +32,17 @@ export const Header = memo(({}: HeaderProps) => {
         <Button variant="link" size="sm">
           О нас
         </Button>
+        <Button variant="link" onClick={() => false} className="mt-6">
+          Регламент
+        </Button>
       </div>
-      <Button variant="orange">Контакты</Button>
+      <div>
+        <Button className="mr-6" variant="primary" onClick={() => false}>
+          Участвовать
+        </Button>
+
+        <Button variant="orange">Контакты</Button>
+      </div>
     </header>
   );
 });

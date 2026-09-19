@@ -20,6 +20,7 @@ const config: Config = {
         "custom-blue-light": "#488fe6ff",
         "custom-cyan": "#60F5DD",
         "custom-green": "#39be4fff",
+        "custom-green-dark": "#247932ff",
         "custom-green-light": "#97f4a7ff",
         "custom-orange": "#f3760fff",
         "custom-orange-light": "#ffe2caff",

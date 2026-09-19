@@ -21,7 +21,10 @@ export const CompetitionRegistrationForm = memo(
   }: CompetitionRegFormProps) => {
     console.log("CompetitionRegistrationForm");
     return (
-      <form className="border-none text-custom-grey-dark w-full" onSubmit={onSubmit}>
+      <form
+        className="border-none text-custom-grey-dark w-full"
+        onSubmit={onSubmit}
+      >
         <Input
           label="Место проведения"
           placeholder="Place"

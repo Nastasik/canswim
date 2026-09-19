@@ -3,7 +3,7 @@ import * as React from "react";
 type TextSize =
   "xxxs" | "xxs" | "xs" | "sm" | "md" | "lg" | "xl" | "xxl" | "xls";
 type TextWeight = "normal" | "medium" | "semibold" | "bold";
-type TextColor = "blue" | "white";
+type TextColor = "blue" | "white" | "grey";
 type TextPosition = "center" | "left";
 
 type TextProps = React.HTMLAttributes<HTMLElement> & {
@@ -19,7 +19,7 @@ export function Text({
   as = "div",
   size = "md",
   weight = "normal",
-  font = "standard",
+  font = "playpen",
   className = "",
   color = "blue",
   position = "left",
@@ -67,6 +67,7 @@ export function Text({
   const colors: any = {
     blue: "text-custom-blue",
     white: "text-white",
+    grey: "text-custom-grey-dark",
   };
 
   const positions: any = {

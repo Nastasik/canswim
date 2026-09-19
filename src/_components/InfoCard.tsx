@@ -3,7 +3,7 @@ import { Text } from "./Text";
 
 type InfoCardProps = {
   title?: string;
-  text?: string;
+  text?: string | React.ReactNode;
   titlePosition?: "between" | "center";
   textPosition?: "between" | "center";
   padding?: "0" | "8" | "16";
@@ -18,8 +18,8 @@ export function InfoCard({
   img,
   title,
   text,
-  padding = "0",
-  titlePosition = "between",
+  // padding = "0",
+  // titlePosition = "between",
   textPosition = "between",
   imgPosition = "absolute",
   imgSize = "180x80",
@@ -53,14 +53,16 @@ export function InfoCard({
   return (
     <div className={`relative p-2 w-full`}>
       <div
-        className={`${className} flex ${TEXT_POSITION[textPosition]} text-custom-blue  flex-col p-2`}
+        className={`flex ${TEXT_POSITION[textPosition]} text-custom-grey-dark  flex-col p-2 ${className}`}
       >
         {title ? (
-          <Text as="h2" size="md">
+          <Text as="h2" size="xs" color="grey" weight="bold">
             {title}
           </Text>
         ) : null}
-        <Text size="xs">{text}</Text>
+        <Text size="xxs" color="grey">
+          {text}
+        </Text>
       </div>
       {/* <div className={`${className} p-2`}> */}
       {img ? (

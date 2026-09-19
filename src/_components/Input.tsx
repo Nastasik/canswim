@@ -16,7 +16,9 @@ export const Input = ({
   console.log("Input");
   return (
     <label className={`${className} flex font-bold flex-col my-2`}>
-      {label && <span className="text-md text-custom-grey-dark mb-2">{label}</span>}
+      {label && (
+        <span className="text-md text-custom-grey-dark mb-2">{label}</span>
+      )}
       <input
         type={type}
         value={value}

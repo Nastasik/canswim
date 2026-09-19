@@ -35,7 +35,7 @@ export const COLUMNS: Array<DataTableColumn<UserRow>> = [
         className={[
           "rounded-md px-2 py-1 text-xs font-medium",
           r.status === "active"
-            ? "bg-emerald-100 text-emerald-700"
+            ? "bg-custom-green-light text-emerald-700"
             : "bg-amber-100 text-amber-700",
         ].join(" ")}
       >

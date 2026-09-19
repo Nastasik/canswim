@@ -1,6 +1,8 @@
 "use client";
 import React, { memo } from "react";
 import { Button } from "@/_components/Button";
+import { InfoCard } from "@/_components/InfoCard";
+import { INFO } from "./_constants";
 
 type InfoListProps = {
   [key: string]: any;
@@ -11,15 +13,15 @@ export const InfoList = memo(() => {
 
   return (
     <>
-      <Button variant="orange" onClick={() => false}>
-        Что нужно из документов?
-      </Button>
-      <Button variant="orange" onClick={() => false}>
-        Какие дистанции?
-      </Button>
-      <Button variant="orange" onClick={() => false}>
-        Это безопасно?
-      </Button>
+      {INFO.map(({ text, title, key }) => (
+        <InfoCard
+          key={key}
+          className=""
+          title={title}
+          text={text}
+          textPosition="center"
+        />
+      ))}
     </>
   );
 });
