@@ -1,5 +1,5 @@
 import { Text } from "@/_components/Text";
-import React, { useMemo } from "react";
+import React from "react";
 
 type CustomSectionProps = {
   children?: React.ReactNode;
@@ -28,17 +28,20 @@ export function CustomSection({
     border: "",
   };
 
-  const isBorder = useMemo(
-    () =>
-      background === "border"
-        ? "rounded-2xl border border-zinc-200 bg-white mx-auto"
-        : "",
-    [background]
-  );
+  const isBorder =
+    background === "border"
+      ? "rounded-2xl border border-zinc-200 bg-white mx-auto"
+      : "";
+
+  // const BORDER: any = {
+  //   border: "rounded-2xl border border-zinc-200 bg-white mx-auto",
+  //   colored: "",
+  //   white: ""
+  // }
 
   return (
     <section className={`relative ${className} ${BACKGROUND[background]}`}>
-      <div className={`${isBorder} w-full p-5 my-5 opacity-80`}>
+      <div className={` ${isBorder} w-full p-5 my-5 opacity-80`}>
         {title ? (
           <Text as="h2" size="xl" weight="bold" className="flex justify-center">
             {title}

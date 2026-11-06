@@ -9,6 +9,7 @@ import { UserRow } from "./_types";
 import { ClientPagination } from "@/_components/DataTable/ClientPagination";
 
 type CompetitionsTableProps = {
+  page: any;
   [key: string]: any;
 };
 

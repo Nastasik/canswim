@@ -1,7 +1,8 @@
+import React from "react";
 import type { Metadata } from "next";
 import "./globals.css";
 import { Providers } from "./providers";
-import HeaderBackground from "/Users/nastia/CODE/canswim2/public/icons/header.svg";
+// import HeaderBackground from "/Users/nastia/CODE/canswim2/public/icons/header.svg";
 export const metadata: Metadata = {
   title: "canswim2",
   description: "Next.js App Router + TS + Tailwind + React Query + Zustand",

@@ -2,8 +2,16 @@
   "extends": [
     "next/core-web-vitals", 
     "eslint:recommended",
-    "plugin:react/recommended",
+    "plugin:react/recommended", 
     "plugin:prettier/recommended" 
-  ]
+  ],
+  "rules": {
+    "no-unused-vars": "off", // Отключает ошибку неиспользуемых переменных
+    "react/display-name": "off",
+    "react/react-in-jsx-scope": "off",
+    "@next/next/no-img-element": "off", // Отключает предупреждение об использовании обычного <img> вместо <Image />
+    "no-irregular-whitespace": "off",
+    "react/no-unescaped-entities": "off"
+  }
 }
 

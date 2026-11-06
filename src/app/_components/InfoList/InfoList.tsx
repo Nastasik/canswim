@@ -1,14 +1,9 @@
-"use client";
-import React, { memo } from "react";
-import { Button } from "@/_components/Button";
+// "use client";
+import React from "react";
 import { InfoCard } from "@/_components/InfoCard";
 import { INFO } from "./_constants";
 
-type InfoListProps = {
-  [key: string]: any;
-};
-
-export const InfoList = memo(() => {
+export const InfoList = () => {
   console.log("InfoList");
 
   return (
@@ -24,4 +19,4 @@ export const InfoList = memo(() => {
       ))}
     </>
   );
-});
+};

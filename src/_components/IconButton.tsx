@@ -3,6 +3,7 @@ import { Text } from "./Text";
 
 type IconButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   icon?: any; //React.ComponentType<React.SVGProps<SVGSVGElement>>;
+  onClick: () => void;
 };
 
 export function IconButton({ icon, onClick }: IconButtonProps) {

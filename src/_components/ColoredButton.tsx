@@ -6,6 +6,8 @@ type ColoredButtonSize = "sm" | "md";
 type ColoredButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ColoredButtonVariant;
   size?: ColoredButtonSize;
+  className?: string;
+  type?: string;
   text: string;
 };
 
@@ -36,6 +38,7 @@ export function ColoredButton({
       className={[base, variants[variant], sizes[size], className].join(" ")}
       {...props}
     >
+      {text}
       {/* <span className="relative w-full px-5 py-2.5 transition-all ease-in duration-75 bg-white rounded-md group-hover:bg-opacity-0">
         {text}
       </span> */}

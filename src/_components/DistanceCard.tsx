@@ -31,6 +31,7 @@ export function DistanceCard({
         <div className="flex text-xs">
           {swimmingDistances.map((tag) => (
             <Button
+              key={tag}
               size="sm"
               className="mr-2"
               variant="outline-dark"

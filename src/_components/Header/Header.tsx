@@ -2,11 +2,11 @@
 import React, { memo } from "react";
 import { Button } from "@/_components/Button";
 
-type HeaderProps = {
-  [key: string]: any;
-};
+// type HeaderProps = {
+//   [key: string]: any;
+// };
 
-export const Header = memo(({}: HeaderProps) => {
+export const Header = memo(() => {
   console.log("Header");
 
   // const [isMobile, setIsMobile] = useState(false);
@@ -28,20 +28,20 @@ export const Header = memo(({}: HeaderProps) => {
   return (
     <header className="relative p-8 flex items-center justify-between">
       <img src="/assets/logo.png" className="h-[72px]" />
-      <div>
+      <div className="flex items-center justify-start">
         <Button variant="link" size="sm">
           О нас
         </Button>
-        <Button variant="link" onClick={() => false} className="mt-6">
+        <Button variant="link" size="sm" onClick={() => false}>
           Регламент
         </Button>
       </div>
-      <div>
-        <Button className="mr-6" variant="primary" onClick={() => false}>
+      <div className="flex items-center justify-between">
+        <Button className="mr-6" variant="orange" onClick={() => false}>
           Участвовать
         </Button>
 
-        <Button variant="orange">Контакты</Button>
+        <Button variant="primary">Контакты</Button>
       </div>
     </header>
   );

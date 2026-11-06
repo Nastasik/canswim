@@ -1,3 +1,4 @@
+import React from "react";
 import { CustomSection } from "@/_layouts/CustomSection";
 import { ConnectedCompRegForm } from "./_components/CompetitionRegistrationForm/ConnectedCompRegForm";
 import { TitleSection } from "./_components/TitleSection/TitleSection";

@@ -34,7 +34,7 @@ export const DaysList = React.memo(
     console.log("DaysList");
     console.log(days, "days");
     return (
-      <table>
+      <table className={className}>
         <thead>
           <tr>
             {columns.map(({ name, id }) => (

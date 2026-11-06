@@ -1,3 +1,5 @@
+import React from "react";
+
 const GREEN_TAG =
   "bg-custom-green-light rounded-lg border-2 border-solid border-custom-green text-custom-green-dark px-2";
 

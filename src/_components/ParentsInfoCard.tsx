@@ -36,7 +36,7 @@ export function ParentsInfoCard({
         {buttons && buttons.length ? (
           <div>
             {buttons.map((text: any) => (
-              <Button size="sm" variant="grey" className="mt-2 mr-2">
+              <Button key={text} size="sm" variant="grey" className="mt-2 mr-2">
                 {text}
               </Button>
             ))}

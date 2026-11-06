@@ -1,3 +1,4 @@
+import React from "react";
 import {
   dehydrate,
   HydrationBoundary,
@@ -30,6 +31,7 @@ export default async function ConnectedCompTable({ searchParams }: PageProps) {
           },
         }
       );
+      
       return res.json();
     },
   });

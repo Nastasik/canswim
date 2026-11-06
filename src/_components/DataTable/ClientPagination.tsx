@@ -1,4 +1,5 @@
 "use client";
+import React from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { memo, useCallback, useEffect, useMemo } from "react";
 import { Pagination } from "./_components/Pagination";

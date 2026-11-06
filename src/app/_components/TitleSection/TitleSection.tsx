@@ -1,13 +1,12 @@
 "use client";
-import React, { memo, useCallback, useEffect, useState } from "react";
+import React, { memo, useEffect, useState } from "react";
 import { Text } from "@/_components/Text";
-import { Button } from "@/_components/Button";
 import HeaderBackground from "../../../../public/icons/header.svg";
 import BigHeaderBackground from "../../../../public/icons/header-big.svg";
 
-type TitleSectionProps = {
-  [key: string]: any;
-};
+// type TitleSectionProps = {
+//   [key: string]: any;
+// };
 
 export const TitleSection = memo(() => {
   console.log("TitleSection");

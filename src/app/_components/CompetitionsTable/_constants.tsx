@@ -1,3 +1,4 @@
+import React from "react";
 import { UserRow } from "./_types";
 import { type DataTableColumn } from "@/_components/DataTable/DataTable";
 

@@ -4,11 +4,11 @@ import { useCompetitionsStore } from "@/store/competitions";
 import React, { memo, useCallback } from "react";
 import { CompetitionRegistrationForm } from "./CompetitionRegistrationForm";
 
-type CompetitionRegFormProps = React.FormHTMLAttributes<HTMLFormElement> & {
-  [key: string]: any;
-};
+// type CompetitionRegFormProps = React.FormHTMLAttributes<HTMLFormElement> & {
+//   [key: string]: any;
+// };
 
-export const ConnectedCompRegForm = memo(({}: CompetitionRegFormProps) => {
+export const ConnectedCompRegForm = memo(() => {
   console.log("ConCompetitionRegistrationForm");
   const {
     place,

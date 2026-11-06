@@ -14,6 +14,8 @@ type ButtonSize = "smm" | "sm" | "md";
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  className?: string;
+  type?: string;
 };
 
 export function Button({
