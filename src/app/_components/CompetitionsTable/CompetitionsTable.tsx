@@ -15,7 +15,7 @@ type CompetitionsTableProps = {
 
 export const CompetitionsTable = memo(({ page }: CompetitionsTableProps) => {
   console.log("CompetitionsTable");
-  
+
   const router = useRouter();
 
   const { data, isLoading } = useQuery({

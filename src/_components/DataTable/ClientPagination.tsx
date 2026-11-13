@@ -24,7 +24,7 @@ export const ClientPagination = memo(
       console.log(query, "query");
       if (Number(query) !== numPage) {
         // window.history.pushState(null, "", `${pathname}?page=${numPage}`);
-        router.push(`${pathname}?page=${numPage}`, { scroll: false })
+        router.push(`${pathname}?page=${numPage}`, { scroll: false });
       }
     }, []);
 
@@ -47,7 +47,7 @@ export const ClientPagination = memo(
       (page: number) => {
         //чтобы не было повторного перерендеринга всей страницы пишем так:
         // window.history.pushState(null, "", `${pathname}?page=${page}`);
-        router.push(`${pathname}?page=${page}`, { scroll: false })
+        router.push(`${pathname}?page=${page}`, { scroll: false });
         setNumPage(page);
       },
       [page, pathname]

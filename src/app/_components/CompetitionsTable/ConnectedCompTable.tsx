@@ -11,7 +11,7 @@ import { CompetitionsTable } from "./CompetitionsTable";
 type PageProps = {
   searchParams: Promise<{ page?: number }>;
 };
-
+//при загрузке из searchParams isr переключается на динамический рендеринг (ssr)
 export default async function ConnectedCompTable({ searchParams }: PageProps) {
   const queryClient = new QueryClient();
   const { page = 0 } = await searchParams;
@@ -31,7 +31,7 @@ export default async function ConnectedCompTable({ searchParams }: PageProps) {
           },
         }
       );
-      
+
       return res.json();
     },
   });
