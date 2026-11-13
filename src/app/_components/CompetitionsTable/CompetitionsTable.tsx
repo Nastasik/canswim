@@ -15,14 +15,14 @@ type CompetitionsTableProps = {
 
 export const CompetitionsTable = memo(({ page }: CompetitionsTableProps) => {
   console.log("CompetitionsTable");
-  const [numPage, setNumPage] = useState(Number(page));
+  
   const router = useRouter();
 
   const { data, isLoading } = useQuery({
-    queryKey: ["competitionsPage", { page: numPage }],
+    queryKey: ["competitionsPage", { page }],
     queryFn: async () => {
       const res = await fetch(
-        `http://localhost:5000/competitions?page=${numPage}`
+        `http://localhost:5000/competitions?page=${page}`
       );
       return res.json();
     },
@@ -50,8 +50,8 @@ export const CompetitionsTable = memo(({ page }: CompetitionsTableProps) => {
           />
           <ClientPagination
             totalRows={data.total}
-            page={numPage}
-            setPage={setNumPage}
+            page={page}
+            // setPage={setNumPage}
             offset={3}
           />
         </div>
