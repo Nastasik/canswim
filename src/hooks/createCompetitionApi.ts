@@ -24,7 +24,7 @@ export const useCreateCompetition = () => {
     mutationFn: createCompetitionApi,
     onSuccess: () => {
       // 2. Инвалидируем кэш списка дел, чтобы вызвать автоматический перезапрос
-      queryClient.invalidateQueries({ queryKey: ["competitionsPage"] });
+      // queryClient.invalidateQueries({ queryKey: ["competitionsPage"] });
     },
     onError: (error) => {
       alert(`Не удалось отправить форму: ${error.message}`);

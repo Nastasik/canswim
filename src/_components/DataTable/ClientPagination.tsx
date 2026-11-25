@@ -9,30 +9,31 @@ type ClientPaginationProps = {
   offset: number;
   page: number;
   totalRows: number;
-  setPage?: (page: number) => void;
+  params: any;
+  setPage: (params: any) => void;
 };
 
 export const ClientPagination = memo(
-  ({ offset, page = 0, totalRows, setPage }: ClientPaginationProps) => {
-    const [numPage, setNumPage] = useState(Number(page));
-    const pathname = usePathname();
-    const searchParams = useSearchParams();
-    const router = useRouter();
+  ({ offset, page = 0, totalRows, setPage, params }: ClientPaginationProps) => {
+    // const [numPage, setNumPage] = useState(Number(page));
+    // const pathname = usePathname();
+    // const searchParams = useSearchParams();
+    // const router = useRouter();
 
-    useEffect(() => {
-      const query = searchParams.get("page") || 0;
-      console.log(query, "query");
-      if (Number(query) !== numPage) {
-        // window.history.pushState(null, "", `${pathname}?page=${numPage}`);
-        router.push(`${pathname}?page=${numPage}`, { scroll: false });
-      }
-    }, []);
+    // useEffect(() => {
+    // const query = searchParams.get("page") || 0;
+    // console.log(query, "query");
+    // if (Number(query) !== page) {
+    //   // window.history.pushState(null, "", `${pathname}?page=${page}`);
+    //   router.push(`${pathname}?page=${page}`, { scroll: false });
+    // }
+    // }, []);
 
     const pageCount = useMemo(
       () => (offset > 0 ? Math.max(1, Math.ceil(totalRows / offset)) : 1),
       [totalRows, offset]
     );
-    const startIndex = useMemo(() => numPage * offset || 0, [numPage, offset]);
+    const startIndex = useMemo(() => page * offset || 0, [page, offset]);
     const endIndexExclusive = useMemo(
       () => startIndex + offset || totalRows,
       [startIndex, totalRows, offset]
@@ -47,23 +48,24 @@ export const ClientPagination = memo(
       (page: number) => {
         //чтобы не было повторного перерендеринга всей страницы пишем так:
         // window.history.pushState(null, "", `${pathname}?page=${page}`);
-        router.push(`${pathname}?page=${page}`, { scroll: false });
-        setNumPage(page);
+        // router.push(`${pathname}?page=${page}`, { scroll: false });
+        // setNumPage(page);
+        setPage({ ...params, page: Number(page) });
       },
-      [page, pathname]
+      [page, params]
     );
     const handlePrev = useCallback(
-      () => onPageChange(Math.max(0, numPage - 1)),
-      [numPage]
+      () => onPageChange(Math.max(0, page - 1)),
+      [page]
     );
     const handleNext = useCallback(
-      () => onPageChange(Math.min(pageCount - 1, numPage + 1)),
-      [numPage]
+      () => onPageChange(Math.min(pageCount - 1, page + 1)),
+      [page]
     );
 
     return (
       <Pagination
-        page={numPage}
+        page={page}
         pageCount={pageCount}
         visibleRowsNumbers={visibleRowsNumbers}
         totalRows={totalRows}

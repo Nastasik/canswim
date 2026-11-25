@@ -6,7 +6,9 @@ import { Header } from "@/_components/Header/Header";
 import { InfoList } from "./_components/InfoList/InfoList";
 import ConnectedCompTable from "./_components/CompetitionsTable/ConnectedCompTable";
 
-function HomePage({ searchParams }: any) {
+// export const revalidate = 60;
+
+function HomePage() {
   console.log("HomePage");
   return (
     <div className="bg-custom-grey min-w-[500px] z-[-1]">
@@ -17,7 +19,7 @@ function HomePage({ searchParams }: any) {
           <ConnectedCompRegForm />
         </CustomSection>
         <CustomSection background="border">
-          <ConnectedCompTable searchParams={searchParams} />
+          <ConnectedCompTable />
         </CustomSection>
         <CustomSection background="border">
           <InfoList />
