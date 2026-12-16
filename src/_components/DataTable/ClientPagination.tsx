@@ -1,6 +1,11 @@
 "use client";
 import React, { useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import {
+  useParams,
+  usePathname,
+  useRouter,
+  useSearchParams,
+} from "next/navigation";
 import { memo, useCallback, useEffect, useMemo } from "react";
 import { Pagination } from "./_components/Pagination";
 // import { useRouter } from "next/router";
@@ -16,15 +21,15 @@ export const ClientPagination = memo(
   ({ offset, page = 0, totalRows, setPage }: ClientPaginationProps) => {
     const [numPage, setNumPage] = useState(Number(page));
     const pathname = usePathname();
-    const searchParams = useSearchParams();
+    const params = useParams<{ page: string }>();
     const router = useRouter();
 
     useEffect(() => {
-      const query = searchParams.get("page") || 0;
+      const query = params.page || 0;
       console.log(query, "query");
       if (Number(query) !== numPage) {
         // window.history.pushState(null, "", `${pathname}?page=${numPage}`);
-        router.push(`${pathname}?page=${numPage}`, { scroll: false });
+        router.push(`/${numPage}`, { scroll: false });
       }
     }, []);
 
@@ -47,7 +52,7 @@ export const ClientPagination = memo(
       (page: number) => {
         //чтобы не было повторного перерендеринга всей страницы пишем так:
         // window.history.pushState(null, "", `${pathname}?page=${page}`);
-        router.push(`${pathname}?page=${page}`, { scroll: false });
+        router.push(`/${page}`, { scroll: false });
         setNumPage(page);
       },
       [page, pathname]

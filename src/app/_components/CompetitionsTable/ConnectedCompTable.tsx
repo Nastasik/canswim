@@ -6,15 +6,15 @@ import {
 } from "@tanstack/react-query";
 import { CompetitionsTable } from "./CompetitionsTable";
 
-// export const revalidate = 60
+export const revalidate = 60;
 
 type PageProps = {
-  searchParams: Promise<{ page?: number }>;
+  params: Promise<{ page?: number }>;
 };
-//при загрузке из searchParams isr переключается на динамический рендеринг (ssr)
-export default async function ConnectedCompTable({ searchParams }: PageProps) {
+
+export default async function ConnectedCompTable({ params }: PageProps) {
   const queryClient = new QueryClient();
-  const { page = 0 } = await searchParams;
+  const { page = 0 } = await params;
 
   // Формируем уникальный ключ, зависящий от query-параметров
   const queryKey = ["competitionsPage", { page }];
