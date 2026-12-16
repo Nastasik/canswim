@@ -7,6 +7,8 @@ import {
 import { CompetitionsTable } from "./CompetitionsTable";
 import { tableQueries } from "./tableQueries";
 
+export const revalidate = 60;
+
 type PageProps = {
   searchParams: Promise<{ page?: number }>;
 };
@@ -14,7 +16,7 @@ type PageProps = {
 export default async function ConnectedCompTable() {
   const queryClient = new QueryClient();
 
-  const initialParams = { page: 1, limit: 10 };
+  const initialParams = { page: 0, limit: 10 };
 
   // Предзагрузка данных на сервере
   await queryClient.prefetchQuery(tableQueries.list(initialParams));
