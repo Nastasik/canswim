@@ -11,7 +11,7 @@ import { TableParams, tableQueries } from "./tableQueries";
 
 type CompetitionsTableProps = {
   page?: any;
-  initialParams: any;
+  initialParams: TableParams;
   [key: string]: any;
 };
 
